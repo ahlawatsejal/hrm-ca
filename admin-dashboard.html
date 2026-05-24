@@ -1,0 +1,3939 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduReward — Premium Futuristic HR/Admin Dashboard</title>
+  
+  <!-- SEO Best Practices -->
+  <meta name="description" content="AI-Powered Faculty Compensation & Recognition platform HR/Admin Dashboard. Secure enterprise SaaS management portal.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2322C55E'/><path d='M30 35 L50 20 L70 35 L60 70 L40 70 Z' fill='white'/></svg>">
+
+  <!-- Premium Typography and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Zero-Flash Blocking Theme Script -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <style>
+    /* ========================================================================
+       PREMIUM DESIGN SYSTEM TOKENS & RESET
+       ======================================================================== */
+    :root {
+      /* Font Families */
+      --font-primary: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+
+      /* EASE ANIMATIONS */
+      --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-standard: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* LIGHT THEME (STREVA DESIGN SYSTEM) */
+      --dash-bg: #F8F9FA;
+      --dash-sidebar-bg: #FFFFFF;
+      --dash-right-bg: #134E4A; /* Deep Teal Green */
+      --dash-card-bg: #FFFFFF;
+      --dash-card-border: #EAEAEA;
+      
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+      --text-white: #FFFFFF;
+
+      --green-accent: #22C55E;
+      --green-hover: #16A34A;
+      --gold-primary: #D97706;
+      --gold-accent: #E5A93C;
+
+      --status-active-bg: #D1FAE5;
+      --status-active-text: #065F46;
+      --status-pending-bg: #FEF3C7;
+      --status-pending-text: #92400E;
+      --status-inactive-bg: #F3F4F6;
+      --status-inactive-text: #374151;
+
+      --dash-glow: rgba(34, 197, 94, 0.12);
+    }
+
+    [data-theme="dark"] {
+      /* DARK THEME (CYBER OBSIDIAN SaaS HUD) */
+      --dash-bg: #0B0F19; /* Obsidian Slate */
+      --dash-sidebar-bg: #111827; /* Dark Grey-slate */
+      --dash-right-bg: #061B1B; /* Dark Cyber-teal */
+      --dash-card-bg: rgba(17, 24, 39, 0.7);
+      --dash-card-border: rgba(6, 182, 212, 0.15); /* Glowing cyan tint */
+
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-light: #6B7280;
+      
+      --green-accent: #22C55E;
+      --green-hover: #4ADE80;
+      --gold-primary: #E5A93C;
+      --gold-accent: #F59E0B;
+
+      --status-active-bg: rgba(16, 185, 129, 0.15);
+      --status-active-text: #34D399;
+      --status-pending-bg: rgba(245, 158, 11, 0.15);
+      --status-pending-text: #FBBF24;
+      --status-inactive-bg: rgba(107, 114, 128, 0.15);
+      --status-inactive-text: #9CA3AF;
+
+      --dash-glow: rgba(6, 182, 212, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--dash-bg);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--text-light);
+      border-radius: 99px;
+    }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb {
+      background: var(--dash-card-border);
+    }
+
+    /* Floating success/error toast */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-left: 5px solid var(--green-accent);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transform: translateY(100px);
+      opacity: 0;
+      animation: slideIn 0.4s var(--ease-fluid) forwards;
+      color: #111827;
+      font-weight: 500;
+      min-width: 320px;
+    }
+
+    [data-theme="dark"] .toast-card {
+      background: rgba(17, 24, 39, 0.95);
+      border-left-color: var(--gold-primary);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      color: var(--text-main);
+    }
+
+    .toast-card.success {
+      border-left-color: #10B981;
+    }
+
+    @keyframes slideIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ========================================================================
+       MAIN DASHBOARD CONTAINER (3-COLUMN LAYOUT)
+       ======================================================================== */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 260px 1fr 340px;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Special override when complaints view is active and we want to hide right sidebar */
+    .dashboard-container.hide-right-sidebar {
+      grid-template-columns: 260px 1fr !important;
+    }
+    .dashboard-container.hide-right-sidebar .right-sidebar-panel {
+      display: none !important;
+    }
+
+    @media (max-width: 1200px) {
+      .dashboard-container {
+        grid-template-columns: 240px 1fr;
+      }
+      .right-sidebar-panel {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      .left-sidebar {
+        transform: translateX(-100%);
+        position: fixed;
+        z-index: 1000;
+      }
+      .left-sidebar.mobile-open {
+        transform: translateX(0);
+      }
+    }
+
+    /* ========================================================================
+       COLUMN 1: LEFT SIDEBAR
+       ======================================================================== */
+    .left-sidebar {
+      background: var(--dash-sidebar-bg);
+      border-right: 1px solid var(--dash-card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      box-sizing: border-box;
+      padding: 1.75rem 1.25rem;
+      transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ease-fluid);
+      overflow-y: auto;
+    }
+
+    .sidebar-top-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-left: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+    }
+
+    [data-theme="dark"] .logo-icon {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.2);
+    }
+
+    .logo-area .logo-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-area .logo-text span {
+      background: linear-gradient(to right, var(--green-accent), var(--gold-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .sidebar-item {
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar-item-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .sidebar-item-link i,
+    .sidebar-item-link svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-item:hover .sidebar-item-link {
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    [data-theme="dark"] .sidebar-item:hover .sidebar-item-link {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .sidebar-item:hover i {
+      transform: scale(1.1);
+    }
+
+    /* Active State (Editorial Green Pill / Dark Gold Glow) */
+    .sidebar-item.active {
+      background: var(--green-accent);
+    }
+
+    .sidebar-item.active .sidebar-item-link {
+      color: #FFFFFF !important;
+    }
+
+    [data-theme="dark"] .sidebar-item.active {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      box-shadow: 0 4px 15px var(--dash-glow);
+    }
+
+    /* Admin Badge tag */
+    .badge-pro {
+      font-size: 0.7rem;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green-accent);
+      padding: 2px 6px;
+      border-radius: 30px;
+      margin-left: auto;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    [data-theme="dark"] .badge-pro {
+      background: rgba(6, 182, 212, 0.15);
+      color: #06B6D4;
+    }
+
+    .sidebar-bottom-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Admin Desk Card styled after premium box in image */
+    .sidebar-cta-box {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 20px;
+      padding: 1.25rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .sidebar-cta-box {
+      background: linear-gradient(135deg, #1E1B4B 0%, #0F172A 100%);
+      border: 1px solid var(--dash-card-border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar-cta-box h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .sidebar-cta-box p {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      line-height: 1.35;
+      margin-bottom: 0.85rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .sidebar-cta-btn {
+      background: #FFFFFF;
+      color: var(--green-accent);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    .sidebar-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] .sidebar-cta-btn {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+    }
+
+    .sidebar-cta-illustration {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 75px;
+      height: 75px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .logout-item {
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .logout-item a {
+      color: #EF4444 !important;
+    }
+
+    .logout-item a:hover {
+      background: rgba(239, 68, 68, 0.05) !important;
+    }
+
+    /* ========================================================================
+       COLUMN 2: MIDDLE MAIN CONTENT (WARM IVORY BACKGROUND)
+       ======================================================================== */
+    .middle-content-area {
+      background: var(--dash-bg);
+      padding: 2rem 2.25rem;
+      overflow-y: auto;
+      height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Top Content Header Row */
+    .content-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      height: 50px;
+      flex-shrink: 0;
+    }
+
+    .student-greetings p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .student-greetings h1 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+      letter-spacing: -0.3px;
+    }
+
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Elegant Responsive Search Input */
+    .search-wrapper {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-wrapper i,
+    .search-wrapper svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      height: 38px;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 99px;
+      padding: 0 1rem 0 2.5rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-wrapper input:focus {
+      border-color: var(--green-accent);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.1);
+    }
+
+    [data-theme="dark"] .search-wrapper input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(229, 169, 60, 0.15);
+    }
+
+    .circle-action-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .circle-action-btn:hover {
+      color: var(--text-main);
+      transform: scale(1.05);
+      border-color: var(--text-light);
+    }
+
+    .circle-action-btn .btn-badge-dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--green-accent);
+      border: 2px solid var(--dash-sidebar-bg);
+      border-radius: 50%;
+    }
+
+    /* Red Logout Hover Cue */
+    .logout-action-btn:hover {
+      color: #EF4444 !important;
+      border-color: rgba(239, 68, 68, 0.4) !important;
+      box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1) !important;
+    }
+
+    /* Hamburguer Mobile trigger */
+    .mobile-nav-trigger {
+      display: none;
+    }
+
+    @media (max-width: 992px) {
+      .mobile-nav-trigger {
+        display: flex;
+      }
+    }
+
+    /* ========================================================================
+       DYNAMIC PANELS AND SWITCHABLE VIEWS
+       ======================================================================== */
+    .dashboard-view-box {
+      display: none;
+      flex-direction: column;
+      gap: 2rem;
+      animation: fadeUp 0.5s var(--ease-fluid) forwards;
+    }
+
+    .dashboard-view-box.active-view-box {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 1. Onboarding Banner precisely designed after shared image */
+    .green-hero-banner {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 24px;
+      padding: 2.25rem 2.5rem;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .green-hero-banner {
+      background: linear-gradient(135deg, #111827 0%, #0F172A 100%);
+      border: 1px solid var(--dash-card-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-banner-content {
+      max-width: 60%;
+      z-index: 2;
+    }
+
+    .hero-banner-content .tag-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    [data-theme="dark"] .hero-banner-content .tag-label {
+      background: rgba(229, 169, 60, 0.15);
+      color: var(--gold-accent);
+    }
+
+    .hero-banner-content h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 1rem;
+      line-height: 1.25;
+    }
+
+    .hero-banner-content p {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+      line-height: 1.45;
+    }
+
+    .hero-banner-btn {
+      margin-top: 1.25rem;
+      background: #FFFFFF;
+      color: var(--green-accent);
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+    }
+
+    .hero-banner-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    [data-theme="dark"] .hero-banner-btn {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+    }
+
+    .hero-banner-vector {
+      position: absolute;
+      right: 2rem;
+      bottom: 0;
+      width: 240px;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .green-hero-banner {
+        padding: 1.75rem;
+      }
+      .hero-banner-content {
+        max-width: 100%;
+      }
+      .hero-banner-vector {
+        display: none;
+      }
+    }
+
+    /* ========================================================================
+       MODULE 1: DASHBOARD HOME & OVERVIEW SECTION
+       ======================================================================== */
+    .system-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .overview-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+      transition: var(--transition-standard);
+    }
+
+    .overview-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+      border-color: var(--text-light);
+    }
+
+    [data-theme="dark"] .overview-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .overview-icon-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* Soft Pastel Background Colors for Icons */
+    .ov-1 { background-color: #ECFEFF; color: #06B6D4; }
+    .ov-2 { background-color: #FFF7ED; color: #F97316; }
+    .ov-3 { background-color: #F5F3FF; color: #8B5CF6; }
+    .ov-4 { background-color: #F0FDF4; color: #22C55E; }
+
+    [data-theme="dark"] .ov-1 { background-color: rgba(6, 182, 212, 0.15); color: #06B6D4; }
+    [data-theme="dark"] .ov-2 { background-color: rgba(249, 115, 22, 0.15); color: #F97316; }
+    [data-theme="dark"] .ov-3 { background-color: rgba(139, 92, 246, 0.15); color: #8B5CF6; }
+    [data-theme="dark"] .ov-4 { background-color: rgba(34, 197, 94, 0.15); color: #22C55E; }
+
+    .overview-details h3 {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .overview-details .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Structured Section Headings */
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title-row h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Common Card Styling */
+    .dashboard-inner-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+      transition: border-color 0.4s ease, background-color 0.4s ease;
+    }
+
+    [data-theme="dark"] .dashboard-inner-card {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Realistic Empty State style */
+    .empty-state-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .empty-state-card i,
+    .empty-state-card svg {
+      width: 48px;
+      height: 48px;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .empty-state-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .empty-state-card p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      max-width: 280px;
+      margin-top: 0.25rem;
+    }
+
+    /* ========================================================================
+       MODULE 2: EMPLOYEE MANAGEMENT
+       ======================================================================== */
+    .filter-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-filter-input {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-filter-input input {
+      width: 100%;
+      height: 40px;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 10px;
+      padding: 0 1rem 0 2.5rem;
+      font-size: 0.85rem;
+      outline: none;
+      color: var(--text-main);
+      transition: all 0.3s ease;
+    }
+
+    .search-filter-input input:focus {
+      border-color: var(--green-accent);
+      background: var(--dash-sidebar-bg);
+    }
+
+    .search-filter-input i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-light);
+    }
+
+    .pills-filter-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pill-filter-item {
+      padding: 0.45rem 1rem;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-filter-item:hover {
+      color: var(--text-main);
+      border-color: var(--text-light);
+    }
+
+    .pill-filter-item.active {
+      background: var(--green-accent);
+      color: #FFFFFF;
+      border-color: var(--green-accent);
+    }
+
+    [data-theme="dark"] .pill-filter-item.active {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+      border-color: var(--gold-primary);
+    }
+
+    /* Standard Responsive Table System */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .premium-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .premium-data-table th {
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--dash-card-border);
+    }
+
+    .premium-data-table td {
+      padding: 1rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--dash-card-border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    .employee-profile-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .employee-avatar {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-accent) 0%, var(--gold-primary) 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .employee-info-text h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .employee-info-text p {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.active {
+      background: var(--status-active-bg);
+      color: var(--status-active-text);
+    }
+
+    .status-badge.pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+    }
+
+    .status-badge.inactive {
+      background: var(--status-inactive-bg);
+      color: var(--status-inactive-text);
+    }
+
+    /* Form and Inline Inputs */
+    .table-actions-row {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .action-btn-pill {
+      border: 1px solid var(--dash-card-border);
+      background: var(--dash-bg);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-btn-pill:hover {
+      background: var(--dash-sidebar-bg);
+      color: var(--text-main);
+      border-color: var(--text-light);
+    }
+
+    .action-btn-pill.btn-approve {
+      background: rgba(16, 185, 129, 0.1);
+      color: #059669;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .action-btn-pill.btn-approve:hover {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .action-btn-pill.btn-reject {
+      background: rgba(239, 68, 68, 0.1);
+      color: #DC2626;
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .action-btn-pill.btn-reject:hover {
+      background: #EF4444;
+      color: #FFFFFF;
+    }
+
+    /* Modal Overlay for Inline Edits */
+    .edit-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .edit-modal-card {
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 24px;
+      width: 90%;
+      max-width: 460px;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    /* Floating Labels form grid */
+    .modal-close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .admin-form-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-form-group input,
+    .admin-form-group select,
+    .admin-form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--dash-card-border);
+      background: var(--dash-bg);
+      color: var(--text-main);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .admin-form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.2rem;
+    }
+
+    .admin-form-group input:focus,
+    .admin-form-group select:focus,
+    .admin-form-group textarea:focus {
+      border-color: var(--green-accent);
+      background: var(--dash-sidebar-bg);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .admin-form-group input:focus,
+    [data-theme="dark"] .admin-form-group select:focus,
+    [data-theme="dark"] .admin-form-group textarea:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(229, 169, 60, 0.2);
+    }
+
+    .admin-form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .modal-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(34, 197, 94, 0.25);
+    }
+
+    [data-theme="dark"] .modal-submit-btn {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+      box-shadow: 0 6px 15px var(--dash-glow);
+    }
+
+    /* ========================================================================
+       MODULE 3: ASSIGN REWARD POINTS
+       ======================================================================== */
+    .form-assign-inner {
+      max-width: 600px;
+    }
+
+    /* ========================================================================
+       MODULE 7: COMPLAINTS & GRIEVANCES INBOX UI (HIGH DENSITY SPLIT PANEL)
+       ======================================================================== */
+    .grievance-inbox-container {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 1.5rem;
+      height: calc(100vh - 180px);
+      min-height: 520px;
+    }
+
+    .pane-filter-bar {
+      transition: background-color 0.3s ease;
+    }
+    [data-theme="dark"] .pane-filter-bar {
+      background: rgba(255,255,255,0.02) !important;
+    }
+    .filter-tab-btn {
+      transition: all 0.25s ease;
+      font-family: var(--font-primary);
+    }
+    .filter-tab-btn:hover {
+      background: rgba(0,0,0,0.04) !important;
+    }
+    [data-theme="dark"] .filter-tab-btn:hover {
+      background: rgba(255,255,255,0.04) !important;
+    }
+    .filter-tab-btn.active {
+      background: var(--dash-card-bg) !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      color: var(--text-main) !important;
+    }
+    [data-theme="dark"] .filter-tab-btn.active {
+      background: var(--dash-bg) !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 992px) {
+      .grievance-inbox-container {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    .grievance-list-pane {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+    }
+
+    .grievance-list-pane .pane-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--dash-card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.01);
+    }
+
+    [data-theme="dark"] .grievance-list-pane .pane-header {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .grievance-list-pane .pane-title {
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: var(--font-primary);
+    }
+
+    .grievance-list-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Inbox List Item Card */
+    .inbox-list-item {
+      padding: 1rem;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition-standard);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .inbox-list-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--text-light);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .inbox-list-item.active-item {
+      border-left: 4px solid var(--green-accent);
+      background: var(--dash-card-bg);
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.05);
+      border-color: var(--green-accent);
+    }
+
+    [data-theme="dark"] .inbox-list-item.active-item {
+      border-left-color: var(--gold-primary);
+      box-shadow: 0 4px 15px rgba(229, 169, 60, 0.15);
+      border-color: var(--gold-primary);
+    }
+
+    .inbox-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .inbox-item-sender {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .inbox-item-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .inbox-item-subject {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inbox-item-snippet {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
+    .inbox-item-badges {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
+    /* Detail Pane Styling */
+    .grievance-detail-pane {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+      position: relative;
+    }
+
+    .empty-detail-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    .empty-detail-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .empty-detail-state p {
+      font-size: 0.85rem;
+      max-width: 320px;
+      line-height: 1.45;
+    }
+
+    .detail-pane-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--dash-card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(0, 0, 0, 0.01);
+    }
+
+    [data-theme="dark"] .detail-pane-header {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .detail-sender-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .detail-avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .detail-avatar-circle {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      box-shadow: 0 4px 10px rgba(229, 169, 60, 0.2);
+    }
+
+    .detail-sender-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .detail-sender-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .detail-pane-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .detail-ticket-section {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .detail-section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.75rem;
+    }
+
+    .detail-subject-line {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-desc-bubble {
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .detail-action-panel {
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* ========================================================================
+       MODULE 8: ANNOUNCEMENTS BULLETIN LIST
+       ======================================================================== */
+    .announcement-bulletin-card {
+      border: 1px dashed var(--dash-card-border);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .announcement-bulletin-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .announcement-bulletin-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      line-height: 1.4;
+    }
+
+    .announcement-bulletin-card .delete-bulletin-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: #EF4444;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s ease;
+    }
+
+    .announcement-bulletin-card .delete-bulletin-btn:hover {
+      opacity: 1;
+    }
+
+    /* ========================================================================
+       COLUMN 3: RIGHT PANEL (DEEP TEAL SIDEBAR)
+       ======================================================================== */
+    .right-sidebar-panel {
+      background: var(--dash-right-bg);
+      padding: 2.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      box-sizing: border-box;
+      color: #FFFFFF;
+      overflow-y: auto;
+      transition: background-color 0.4s ease;
+    }
+
+    .right-sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .right-sidebar-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    /* Pre-built White Container card in image */
+    .participation-stats-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 1.5rem;
+      color: #111827;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* SVG Semicircular progress gauge inside stats card precisely matching image */
+    .gauge-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .gauge-svg-container {
+      width: 180px;
+      height: 110px;
+      position: relative;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .gauge-value-box {
+      position: absolute;
+      bottom: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gauge-value-box span.num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -1px;
+    }
+
+    .gauge-value-box span.label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.5px;
+      margin-top: -3px;
+    }
+
+    /* Gauge Legend mapping image */
+    .gauge-legend-list {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .legend-dot-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dot-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background-color: #EF4444; }
+    .dot-yellow { background-color: #FBBF24; }
+    .dot-teal { background-color: #0D9488; }
+
+    /* Side Tasks Progress lists */
+    .sidebar-task-progress-card {
+      border: 1px solid #F3F4F6;
+      background: #FAFAFA;
+      padding: 0.85rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .task-progress-details h5 {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .task-progress-details p {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .score-percentage-badge {
+      background: #ECFEFF;
+      color: #0891B2;
+      padding: 4px 8px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Premium Symmetrical Botanical SVG Scene at the bottom of deep teal sidebar */
+    .botanical-sidebar-scene {
+      width: 100%;
+      height: 180px;
+      margin-top: 2rem;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Global Transitions & Keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- ==================================================
+         COLUMN 1: LEFT SIDEBAR
+         ================================================== -->
+    <aside class="left-sidebar" id="dashboardSidebar">
+      
+      <div class="sidebar-top-group">
+        <!-- Logo Area -->
+        <div class="logo-area">
+          <div class="logo-icon"><i data-lucide="award"></i></div>
+          <a href="#" class="logo-text">Edu<span>Reward</span></a>
+        </div>
+
+        <!-- Sidebar Navigation List -->
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-item active" data-view="home">
+            <a class="sidebar-item-link"><i data-lucide="layout-dashboard"></i> Dashboard Home</a>
+          </li>
+          <li class="sidebar-item" data-view="employees">
+            <a class="sidebar-item-link"><i data-lucide="users"></i> Faculty Management</a>
+          </li>
+          <li class="sidebar-item" data-view="assign-points">
+            <a class="sidebar-item-link"><i data-lucide="gift"></i> Assign Reward Points</a>
+          </li>
+          <li class="sidebar-item" data-view="redemptions">
+            <a class="sidebar-item-link">
+              <i data-lucide="shopping-bag"></i> Redemptions
+              <span class="badge-count badge-pro" id="redemptBadge" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="attendance">
+            <a class="sidebar-item-link"><i data-lucide="clock"></i> Attendance logs</a>
+          </li>
+          <li class="sidebar-item" data-view="feedback">
+            <a class="sidebar-item-link"><i data-lucide="heart-handshake"></i> Student Feedbacks</a>
+          </li>
+          <li class="sidebar-item" data-view="complaints">
+            <a class="sidebar-item-link">
+              <i data-lucide="alert-circle"></i> Complaints Panel
+              <span class="badge-count badge-pro" id="complBadge" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="announcements">
+            <a class="sidebar-item-link"><i data-lucide="megaphone"></i> Bulletin Notice Board</a>
+          </li>
+          <li class="sidebar-item" data-view="reports">
+            <a class="sidebar-item-link"><i data-lucide="file-text"></i> System Reports <span class="badge-pro">PRO</span></a>
+          </li>
+          <li class="sidebar-item" data-view="settings">
+            <a class="sidebar-item-link"><i data-lucide="settings"></i> Profile Settings</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-bottom-group">
+        <!-- Admin Tasks Card -->
+        <div class="sidebar-cta-box">
+          <h4>HR Administrator</h4>
+          <p>Optimize incentive distribution to support outstanding university educators.</p>
+          <button class="sidebar-cta-btn" id="cardQuickReportBtn">Notice Center</button>
+          
+          <!-- Desk SVG Workspace illustration -->
+          <svg class="sidebar-cta-illustration" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="60" width="70" height="5" rx="2" fill="white"/>
+            <rect x="25" y="30" width="30" height="30" rx="2" fill="white"/>
+            <circle cx="65" cy="50" r="10" fill="white"/>
+            <line x1="65" y1="60" x2="65" y2="70" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Logout Item -->
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-item logout-item" id="logoutSidebarBtn">
+            <a class="sidebar-item-link"><i data-lucide="log-out"></i> Log Out</a>
+          </li>
+        </ul>
+      </div>
+      
+    </aside>
+
+    <!-- ==================================================
+         COLUMN 2: MIDDLE MAIN CONTENT (WARM IVORY BACKGROUND)
+         ================================================== -->
+    <main class="middle-content-area">
+      
+      <!-- Top Content Header Row -->
+      <section class="content-header-row">
+        <!-- Greetings text -->
+        <div class="student-greetings">
+          <p>Welcome Back,</p>
+          <h1 id="adminGreetingName">HR Administrator</h1>
+        </div>
+
+        <!-- Symmetrical Header action pill items -->
+        <div class="header-actions-group">
+          <!-- Search Pill -->
+          <div class="search-wrapper">
+            <i data-lucide="search"></i>
+            <input type="text" id="globalHeaderSearch" placeholder="Search system resources...">
+          </div>
+
+          <!-- Hamburger mobile menu trigger -->
+          <button class="circle-action-btn mobile-nav-trigger" id="mobileNavTrigger" aria-label="Menu" title="Menu">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <!-- Notification circular button -->
+          <button class="circle-action-btn" id="notifCenterBtn" aria-label="Notifications" title="System Notifications">
+            <i data-lucide="bell"></i>
+            <span class="btn-badge-dot" id="headerNotifDot" style="display: none;"></span>
+          </button>
+
+          <!-- Theme switcher circular button -->
+          <button class="circle-action-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Switch Theme Mode">
+            <i data-lucide="sun" class="sun-icon" style="display: block;"></i>
+            <i data-lucide="moon" class="moon-icon" style="display: none;"></i>
+          </button>
+
+          <!-- Logout circular button -->
+          <button class="circle-action-btn logout-action-btn" id="logoutHeaderBtn" aria-label="Log Out" title="Log Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- DYNAMIC VIEWS BLOCK -->
+      
+      <!-- ================= VIEW 1: HOME VIEW ================= -->
+      <div class="dashboard-view-box active-view-box" id="view-home">
+        
+        <!-- Premium Onboarding Banner -->
+        <div class="green-hero-banner">
+          <div class="hero-banner-content">
+            <span class="tag-label">Compensation Hub</span>
+            <h2>AI-Powered incentive <br>Faculty Recognition</h2>
+            <p>Empower educators by rewarding excellence through student feedback alignment, attendance checkpoints, and peer evaluations.</p>
+            <button class="hero-banner-btn" id="bannerQuickPointsBtn">Award Points Now</button>
+          </div>
+          <!-- Admin SaaS SVG Workstation illustration -->
+          <svg class="hero-banner-vector" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="110" width="160" height="8" rx="4" fill="white" opacity="0.4"/>
+            <rect x="40" y="40" width="120" height="70" rx="6" fill="white" opacity="0.15"/>
+            <rect x="50" y="50" width="100" height="50" rx="3" fill="white" opacity="0.3"/>
+            <!-- Semicircular mini visual arc -->
+            <path d="M75 90 A 25 25 0 0 1 125 90" stroke="white" stroke-width="4" fill="none" opacity="0.8"/>
+            <circle cx="100" cy="90" r="6" fill="white"/>
+            <!-- Floating leaves -->
+            <path d="M15 30 Q 25 15 30 30 T 45 30" stroke="white" stroke-width="2" fill="none" opacity="0.4"/>
+            <path d="M175 40 Q 185 25 190 40 T 205 40" stroke="white" stroke-width="2" fill="none" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <!-- 4-Card Overview Statistics Grid -->
+        <section class="system-overview-grid" id="homeOverviewGrid">
+          <div class="overview-card">
+            <div class="overview-icon-container ov-1">
+              <i data-lucide="users"></i>
+            </div>
+            <div class="overview-details">
+              <h3>Faculty staff</h3>
+              <div class="stat-value" id="statFacultyCount">0</div>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-icon-container ov-2">
+              <i data-lucide="shopping-bag"></i>
+            </div>
+            <div class="overview-details">
+              <h3>Pending Tiers</h3>
+              <div class="stat-value" id="statRedemptCount">0</div>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-icon-container ov-3">
+              <i data-lucide="alert-circle"></i>
+            </div>
+            <div class="overview-details">
+              <h3>Open Tickets</h3>
+              <div class="stat-value" id="statComplCount">0</div>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-icon-container ov-4">
+              <i data-lucide="heart-handshake"></i>
+            </div>
+            <div class="overview-details">
+              <h3>Feedbacks</h3>
+              <div class="stat-value" id="statFeedbackCount">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic administrative action logs timeline -->
+        <div class="section-title-row">
+          <h2>Administrative Action Logs</h2>
+        </div>
+        <div class="dashboard-inner-card" id="homeLogsCard">
+          <!-- Populated dynamically via JS -->
+          <div class="empty-state-card" id="homeLogsEmptyState">
+            <i data-lucide="history"></i>
+            <h3>No records available yet.</h3>
+            <p>Recent incentive logs will be recorded dynamically as you manage reward points.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= VIEW 2: FACULTY STAFF MANAGEMENT ================= -->
+      <div class="dashboard-view-box" id="view-employees">
+        <div class="section-title-row">
+          <h2>Faculty Staff Database</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <!-- Text Search and Category Filters Row -->
+          <div class="filter-actions-bar">
+            <div class="search-filter-input">
+              <i data-lucide="search"></i>
+              <input type="text" id="employeeSearchInput" placeholder="Search staff members by name or department...">
+            </div>
+            <div class="pills-filter-group" id="employeeCategoryFilters">
+              <button class="pill-filter-item active" data-cat="all">All Staff</button>
+              <button class="pill-filter-item" data-cat="academic">Academic</button>
+              <button class="pill-filter-item" data-cat="administrative">Administrative</button>
+              <button class="pill-filter-item" data-cat="support">Support</button>
+            </div>
+          </div>
+
+          <!-- Dynamic employee Table -->
+          <div class="table-container">
+            <table class="premium-data-table" id="employeeTable">
+              <thead>
+                <tr>
+                  <th>Employee Profile</th>
+                  <th>Designation</th>
+                  <th>Department</th>
+                  <th>Category</th>
+                  <th>Wallet Balance</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody">
+                <!-- Dynamically inserted via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 3: ASSIGN REWARD POINTS ================= -->
+      <div class="dashboard-view-box" id="view-assign-points">
+        <div class="section-title-row">
+          <h2>Assign Faculty Incentive Reward Points</h2>
+        </div>
+
+        <div class="dashboard-inner-card form-assign-inner">
+          <form id="assignPointsForm" class="form-group-grid">
+            
+            <div class="admin-form-group">
+              <label for="assignSelectEmployee">Select Faculty Employee</label>
+              <select id="assignSelectEmployee" required>
+                <option value="" disabled selected hidden>Choose an active faculty staff...</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="assignCriteria">Evaluation Criteria</label>
+              <select id="assignCriteria" required>
+                <option value="Attendance">Attendance Checkpoint</option>
+                <option value="Student Feedback">Outstanding Student Feedback</option>
+                <option value="Extra Responsibilities">Extra Pedagogical Responsibilities</option>
+                <option value="Workshop Participation">Symposium / Workshop Participation</option>
+                <option value="Punctuality">Perfect Classroom Punctuality</option>
+                <option value="Course Completion">Syllabus Course Completion</option>
+                <option value="Discipline">Campus Code Discipline</option>
+                <option value="Contribution">Research Contribution / Paper Publish</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="assignPoints">Reward Merit Points</label>
+              <input type="number" id="assignPoints" min="10" max="1000" placeholder="Enter points (e.g. 150)" required>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="assignReason">Evaluation Comments / Justification</label>
+              <textarea id="assignReason" rows="4" placeholder="Describe the concrete reason for allocating these points..." required></textarea>
+            </div>
+
+            <button type="submit" class="modal-submit-btn">
+              <span>Allocate Reward Tokens</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 4: REWARD REDEMPTIONS ================= -->
+      <div class="dashboard-view-box" id="view-redemptions">
+        <div class="section-title-row">
+          <h2>Faculty Reward Redemption Requests</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <div class="table-container">
+            <table class="premium-data-table" id="redemptionsTable">
+              <thead>
+                <tr>
+                  <th>Faculty Member</th>
+                  <th>Requested Tier Benefit</th>
+                  <th>Required Points</th>
+                  <th>Request Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="redemptionsTableBody">
+                <!-- Dynamic redemption items -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 5: ATTENDANCE MONITORING ================= -->
+      <div class="dashboard-view-box" id="view-attendance">
+        <div class="section-title-row">
+          <h2>Faculty Attendance Monitor logs</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <div class="filter-actions-bar">
+            <div class="pills-filter-group" id="attendanceDeptFilters">
+              <button class="pill-filter-item active" data-dept="all">All Departments</button>
+              <button class="pill-filter-item" data-dept="cse">Computer Science (CSE)</button>
+              <button class="pill-filter-item" data-dept="mth">Mathematics (MTH)</button>
+              <button class="pill-filter-item" data-dept="phy">Physics (PHY)</button>
+              <button class="pill-filter-item" data-dept="ece">Electrical (ECE)</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="premium-data-table" id="attendanceTable">
+              <thead>
+                <tr>
+                  <th>Faculty Staff Name</th>
+                  <th>Department</th>
+                  <th>Check-In Time</th>
+                  <th>Punctuality Status</th>
+                  <th>Merit Rating</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <!-- Dynamically generated logs -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 6: FACULTY FEEDBACK ================= -->
+      <div class="dashboard-view-box" id="view-feedback">
+        <div class="section-title-row">
+          <h2>Student Evaluations & Faculty Reviews</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <div class="table-container">
+            <table class="premium-data-table" id="feedbackTable">
+              <thead>
+                <tr>
+                  <th>Target Instructor</th>
+                  <th>Course Title</th>
+                  <th>Student Evaluation Code</th>
+                  <th>Calculated Score</th>
+                  <th>Constructive Review Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTableBody">
+                <!-- Populated dynamically via storage reviews -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 7: COMPLAINTS PANEL ================= -->
+      <div class="dashboard-view-box" id="view-complaints">
+        <div class="section-title-row">
+          <h2>Staff Grievances & Grievance Tickets</h2>
+        </div>
+
+        <div class="grievance-inbox-container">
+          <!-- Left Pane: Compact Ticket List -->
+          <div class="grievance-list-pane">
+            <div class="pane-header" style="border-bottom: none;">
+              <span class="pane-title">Grievance Inbox</span>
+              <span id="grievanceCountBadge" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: var(--green-accent); color: white; border-radius: 20px; font-weight: 700;">0 Tickets</span>
+            </div>
+            
+            <!-- SaaS-style Filter Tabs for Inbox -->
+            <div class="pane-filter-bar" style="display: flex; border-bottom: 1px solid var(--dash-card-border); background: rgba(0,0,0,0.02); padding: 0.25rem; gap: 0.25rem;">
+              <button id="filterActiveGrievances" class="filter-tab-btn active" style="flex: 1; border: none; background: none; padding: 0.5rem; font-size: 0.78rem; font-weight: 700; border-radius: 8px; cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <i data-lucide="inbox" style="width: 14px; height: 14px;"></i>
+                Active (<span id="activeGrievanceCount">0</span>)
+              </button>
+              <button id="filterResolvedGrievances" class="filter-tab-btn" style="flex: 1; border: none; background: none; padding: 0.5rem; font-size: 0.78rem; font-weight: 700; border-radius: 8px; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <i data-lucide="check-circle-2" style="width: 14px; height: 14px;"></i>
+                Resolved (<span id="resolvedGrievanceCount">0</span>)
+              </button>
+            </div>
+
+            <div class="grievance-list-scroll" id="grievanceInboxList">
+              <!-- Dynamically populated vertical cards -->
+            </div>
+          </div>
+
+          <!-- Right Pane: Full Focused Details & Response Portal -->
+          <div class="grievance-detail-pane" id="grievanceDetailPane">
+            <div class="empty-detail-state">
+              <i data-lucide="mail-open" style="width: 40px; height: 40px; color: var(--text-muted); opacity: 0.5; margin-bottom: 0.75rem;"></i>
+              <h3>Select a Ticket</h3>
+              <p>Click any grievance card on the left list to review detailed history, write responses, and manage ticket status.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 8: BULLETIN NOTICE BOARD ================= -->
+      <div class="dashboard-view-box" id="view-announcements">
+        <div class="section-title-row">
+          <h2>Bulletin Announcement Notice Board</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem;">
+          
+          <!-- Notice Creator -->
+          <div class="dashboard-inner-card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Publish New Bulletin</h3>
+            <form id="announcementForm" class="form-group-grid">
+              
+              <div class="admin-form-group">
+                <label for="noticeTitle">Bulletin Title</label>
+                <input type="text" id="noticeTitle" placeholder="e.g. Preferred Timetables Open" required>
+              </div>
+
+              <div class="admin-form-group">
+                <label for="noticeCategory">Category</label>
+                <select id="noticeCategory" required>
+                  <option value="Reward Announcement">Reward Benefit Announcement</option>
+                  <option value="Institutional Update">Institutional Update</option>
+                  <option value="General Notice">General Notice</option>
+                </select>
+              </div>
+
+              <div class="admin-form-group">
+                <label for="noticeMessage">Notice Message</label>
+                <textarea id="noticeMessage" rows="5" placeholder="Write the bulletin message details clearly..." required></textarea>
+              </div>
+
+              <button type="submit" class="modal-submit-btn">
+                <span>Publish Notice</span>
+              </button>
+
+            </form>
+          </div>
+
+          <!-- Notice Board Live Feed -->
+          <div class="dashboard-inner-card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Published Notices</h3>
+            <div id="noticeBoardFeed">
+              <!-- announcements feed populates here -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= VIEW 9: SYSTEM REPORTS ================= -->
+      <div class="dashboard-view-box" id="view-reports">
+        <div class="section-title-row">
+          <h2>EduReward Analytics Reports</h2>
+        </div>
+
+        <div class="dashboard-inner-card" id="reportsCard">
+          <!-- Formatted dynamically based on data -->
+          <div class="empty-state-card" id="reportsEmptyState" style="display: none;">
+            <i data-lucide="file-text"></i>
+            <h3>No reports available yet.</h3>
+            <p>System reports will be compiled automatically when active evaluations exist.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;" id="reportsMainContent">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+              <div class="sidebar-task-progress-card">
+                <div class="task-progress-details">
+                  <h5>Faculty Incentive Distribution Report</h5>
+                  <p>Aggregates total incentive reward tokens allocated across all staff members.</p>
+                </div>
+                <button class="action-btn-pill btn-approve" onclick="generateReport('distribution')">Generate</button>
+              </div>
+              <div class="sidebar-task-progress-card">
+                <div class="task-progress-details">
+                  <h5>Staff Attendance Punctuality Report</h5>
+                  <p>Details campus punctuality metrics and department performance ratings.</p>
+                </div>
+                <button class="action-btn-pill btn-approve" onclick="generateReport('attendance')">Generate</button>
+              </div>
+              <div class="sidebar-task-progress-card">
+                <div class="task-progress-details">
+                  <h5>Student Teaching Feedback Summary</h5>
+                  <p>Compiles averaged instructional ratings from student feedback evaluations.</p>
+                </div>
+                <button class="action-btn-pill btn-approve" onclick="generateReport('feedback')">Generate</button>
+              </div>
+              <div class="sidebar-task-progress-card">
+                <div class="task-progress-details">
+                  <h5>Redemptions & Grievances Ledger</h5>
+                  <p>Audits all resolved redemptions benefits and employee complaints.</p>
+                </div>
+                <button class="action-btn-pill btn-approve" onclick="generateReport('redemptions')">Generate</button>
+              </div>
+            </div>
+
+            <!-- Print report shell block -->
+            <div id="reportPrintShell" style="display: none; border-top: 1px solid var(--dash-card-border); padding-top: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 id="reportShellTitle" style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700;">distribution Report</h3>
+                <button class="action-btn-pill" onclick="window.print()"><i data-lucide="printer"></i> Print Report</button>
+              </div>
+              <div id="reportShellDataBox" style="background: var(--dash-bg); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--dash-card-border); font-family: monospace; font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap;">
+                <!-- printed content -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 10: SETTINGS ================= -->
+      <div class="dashboard-view-box" id="view-settings">
+        <div class="section-title-row">
+          <h2>Profile & System Settings</h2>
+        </div>
+
+        <div class="dashboard-inner-card form-assign-inner">
+          <form id="adminSettingsForm" class="form-group-grid">
+            
+            <div class="admin-form-group">
+              <label for="settingsName">HR Admin Name</label>
+              <input type="text" id="settingsName" value="shubham" required>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="settingsEmail">Authorized Admin Email</label>
+              <input type="email" id="settingsEmail" value="shubhampolist151104@gmail.com" readonly style="opacity: 0.7; cursor: not-allowed;">
+              <p style="font-size: 0.72rem; color: var(--text-light); margin-top: 4px;">Authorized HR Email cannot be modified due to access control rules.</p>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="settingsPassword">Update Password</label>
+              <input type="password" id="settingsPassword" value="shubham@01" required>
+            </div>
+
+            <button type="submit" class="modal-submit-btn">
+              <span>Save System Settings</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==================================================
+         COLUMN 3: RIGHT PROGRESS SIDEBAR (DEEP TEAL)
+         ================================================== -->
+    <aside class="right-sidebar-panel">
+      
+      <div class="right-sidebar-top">
+        <div class="right-sidebar-header">
+          <h2>System Operations</h2>
+          <div class="badge-pro" style="background: rgba(255,255,255,0.2); color: #FFFFFF;">Live Metrics</div>
+        </div>
+
+        <!-- Semicircular gauge stats card in white container matching image -->
+        <div class="participation-stats-card">
+          
+          <div class="gauge-wrapper">
+            <h3 style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Pending tasks</h3>
+            <div class="gauge-svg-container">
+              <svg class="gauge-svg" viewBox="0 0 100 60">
+                <!-- Background Arc -->
+                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#F3F4F6" stroke-width="8" stroke-linecap="round"/>
+                <!-- Colored Progress Arcs (representing tasks completion ratio) -->
+                <path id="gaugeProgressArc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gaugeGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="125" stroke-dashoffset="125" style="transition: stroke-dashoffset 0.8s ease-out;"/>
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#EF4444"/>
+                    <stop offset="50%" stop-color="#FBBF24"/>
+                    <stop offset="100%" stop-color="#0D9488"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="gauge-value-box">
+                <span class="num" id="gaugeMainValue">0</span>
+                <span class="label">Completed</span>
+              </div>
+            </div>
+            
+            <div class="gauge-legend-list">
+              <div class="legend-dot-item"><div class="dot-bullet dot-teal"></div>Active</div>
+              <div class="legend-dot-item"><div class="dot-bullet dot-yellow"></div>Pending</div>
+              <div class="legend-dot-item"><div class="dot-bullet dot-red"></div>Locked</div>
+            </div>
+          </div>
+
+          <!-- Secondary operations indicators -->
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="sidebar-task-progress-card">
+              <div class="task-progress-details">
+                <h5>Faculty Registration approvals</h5>
+                <p>Verify newly registered instructors profiles</p>
+              </div>
+              <span class="score-percentage-badge" id="tasksRegCount">0</span>
+            </div>
+            <div class="sidebar-task-progress-card">
+              <div class="task-progress-details">
+                <h5>Redemptions requests</h5>
+                <p>Audits claims for Leave deductions Tiers</p>
+              </div>
+              <span class="score-percentage-badge" id="tasksRedCount">0</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Symmetrical Botanical Illustrative vector graphic matching student-dashboard -->
+      <svg class="botanical-sidebar-scene" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Floor Pot -->
+        <rect x="85" y="125" width="30" height="25" rx="3" fill="#A78BFA" opacity="0.4"/>
+        <path d="M75 125 L125 125 L120 150 L80 150 Z" fill="#8B5CF6" opacity="0.6"/>
+        <!-- Plants and leaves -->
+        <path d="M100 125 Q 90 90 60 95" stroke="#10B981" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M100 125 Q 110 80 140 85" stroke="#10B981" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M100 125 Q 100 60 100 50" stroke="#34D399" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Hanging planters -->
+        <circle cx="40" cy="50" r="12" fill="#E2E8F0" opacity="0.2"/>
+        <path d="M40 0 L40 38" stroke="white" stroke-width="1" stroke-dasharray="2"/>
+        <path d="M30 38 Q 40 45 50 38" stroke="white" stroke-width="2" fill="none"/>
+        <path d="M40 38 Q 20 20 40 10" fill="#059669" opacity="0.5"/>
+        <path d="M40 38 Q 60 20 40 15" fill="#10B981" opacity="0.6"/>
+      </svg>
+      
+    </aside>
+
+  </div>
+
+  <!-- Inline Dynamic Edit Modal Form Overlay -->
+  <div class="edit-modal-backdrop" id="editEmployeeModal">
+    <div class="edit-modal-card">
+      <div class="modal-close-btn" id="modalCloseBtn"><i data-lucide="x"></i></div>
+      <h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700;">Edit Staff Details</h3>
+      <form id="editEmployeeForm" class="form-group-grid">
+        <input type="hidden" id="editEmployeeEmail">
+        
+        <div class="admin-form-group">
+          <label for="editEmployeeName">Full Name</label>
+          <input type="text" id="editEmployeeName" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="editEmployeeDept">Department</label>
+          <input type="text" id="editEmployeeDept" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="editEmployeeDesignation">Designation</label>
+          <input type="text" id="editEmployeeDesignation" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="editEmployeeCategory">Role Category</label>
+          <select id="editEmployeeCategory" required>
+            <option value="Academic Staff">Academic Staff</option>
+            <option value="Administrative Staff">Administrative Staff</option>
+            <option value="Support Staff">Support Staff</option>
+          </select>
+        </div>
+
+        <button type="submit" class="modal-submit-btn">
+          <span>Apply Changes</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating secure notifications alerts hub -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // Native SHA-256 Hashing Utility
+      async function hashPassword(password) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(password);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // ========================================================================
+      // 1. ACCESS CONTROL AND SESSION ROUTING SECURITY GUARD
+      // ========================================================================
+      const currentAdmin = JSON.parse(localStorage.getItem("current_admin_session"));
+      if (!currentAdmin || !currentAdmin.email) {
+        alert("Access Denied: Please log in to continue.");
+        window.location.href = "index.html#login";
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+      const matchedUser = users.find(u => u.email === currentAdmin.email.toLowerCase().trim());
+      if (!matchedUser || matchedUser.role !== "admin") {
+        localStorage.removeItem("current_admin_session");
+        alert("Access Denied: Invalid session or role mismatch.");
+        window.location.href = "index.html#login";
+        return;
+      }
+
+      // Update name text
+      const greetingName = document.getElementById("adminGreetingName");
+      if (greetingName) {
+        greetingName.textContent = currentAdmin.name || "shubham";
+      }
+
+      // Load current settings values dynamically
+      const loadSettingsForm = () => {
+        const activeSession = JSON.parse(localStorage.getItem("current_admin_session"));
+        if (activeSession) {
+          const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          const adminInDb = users.find(u => u.email === "shubhampolist151104@gmail.com");
+          
+          const nameInput = document.getElementById("settingsName");
+          const passInput = document.getElementById("settingsPassword");
+          
+          if (nameInput) {
+            nameInput.value = activeSession.name || "shubham";
+          }
+          if (passInput) {
+            passInput.value = adminInDb ? adminInDb.password : "shubham@01";
+          }
+        }
+      };
+      loadSettingsForm();
+
+      // Initialize Lucide Vector Icons
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+
+      // ========================================================================
+      // 2. DYNAMIC PRE-SEEDED DATABASE INJECTOR
+      // ========================================================================
+      const seedDatabase = () => {
+        const seedEmails = [
+          "vance@streva.edu", "chen@streva.edu", "brody@streva.edu", "alice@streva.edu",
+          "vance@edureward.com", "chen@edureward.com", "jenkins@edureward.com", "baker@edureward.com"
+        ];
+
+        // Active cleanup of mock/fake seed data from localStorage
+        // 1. Clean users
+        let users = [];
+        try {
+          users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          if (!Array.isArray(users)) users = [];
+        } catch (e) {
+          users = [];
+        }
+        let cleanedUsers = users.filter(u => !seedEmails.includes(u.email) || u.isCustomUser === true);
+        if (users.length !== cleanedUsers.length) {
+          localStorage.setItem("edureward_users", JSON.stringify(cleanedUsers));
+        }
+
+        // 2. Clean redemptions
+        let redemptions = [];
+        try {
+          redemptions = JSON.parse(localStorage.getItem("edureward_redemptions") || "[]");
+          if (!Array.isArray(redemptions)) redemptions = [];
+        } catch (e) {
+          redemptions = [];
+        }
+        let cleanedRedemptions = redemptions.filter(r => !seedEmails.includes(r.email) || r.isCustomData === true);
+        if (redemptions.length !== cleanedRedemptions.length) {
+          localStorage.setItem("edureward_redemptions", JSON.stringify(cleanedRedemptions));
+        }
+
+        // 3. Clean grievances
+        let grievances = [];
+        try {
+          grievances = JSON.parse(localStorage.getItem("edureward_grievances") || "[]");
+          if (!Array.isArray(grievances)) grievances = [];
+        } catch (e) {
+          grievances = [];
+        }
+        let cleanedGrievances = grievances.filter(g => !seedEmails.includes(g.email) || g.isCustomData === true);
+        if (grievances.length !== cleanedGrievances.length) {
+          localStorage.setItem("edureward_grievances", JSON.stringify(cleanedGrievances));
+        }
+
+        // Seed Announcements bulletin
+        let bulletins = [];
+        try {
+          bulletins = JSON.parse(localStorage.getItem("edureward_announcements") || "[]");
+          if (!Array.isArray(bulletins)) bulletins = [];
+        } catch (e) {
+          bulletins = [];
+        }
+        if (bulletins.length === 0) {
+          bulletins.push({
+            id: "BUL-54",
+            title: "Q2 Performance Reward Cycles Open",
+            category: "Reward Announcement",
+            message: "Faculty members can submit peer reviews and class logs to accrue merit points until June 15.",
+            date: "2026-05-19"
+          });
+          localStorage.setItem("edureward_announcements", JSON.stringify(bulletins));
+        }
+      };
+
+      // Run Seed Database
+      seedDatabase();
+
+      // ========================================================================
+      // 3. TOAST MESSAGES FEEDBACK SYSTEM
+      // ========================================================================
+      const showToast = (message, isSuccess = true) => {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+
+        const card = document.createElement("div");
+        card.className = `toast-card ${isSuccess ? 'success' : ''}`;
+        card.innerHTML = `
+          <i class="${isSuccess ? 'lucide-check-circle' : 'lucide-alert-triangle'}" style="color: ${isSuccess ? '#10B981' : '#EF4444'};"></i>
+          <span>${message}</span>
+        `;
+        container.appendChild(card);
+
+        // Auto remove
+        setTimeout(() => {
+          card.style.animation = "slideOut 0.4s var(--ease-fluid) forwards";
+          setTimeout(() => card.remove(), 400);
+        }, 3500);
+      };
+
+      // ========================================================================
+      // 4. THEME SWITCHER SYNCHRONIZATION
+      // ========================================================================
+      const initTheme = () => {
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (!themeBtn) return;
+
+        const sunIcon = themeBtn.querySelector(".sun-icon");
+        const moonIcon = themeBtn.querySelector(".moon-icon");
+
+        const updateIcons = (theme) => {
+          if (theme === "dark") {
+            if (sunIcon) sunIcon.style.display = "none";
+            if (moonIcon) moonIcon.style.display = "block";
+          } else {
+            if (sunIcon) sunIcon.style.display = "block";
+            if (moonIcon) moonIcon.style.display = "none";
+          }
+        };
+
+        const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+        updateIcons(currentTheme);
+
+        themeBtn.addEventListener("click", () => {
+          const theme = document.documentElement.getAttribute("data-theme") || "light";
+          const newTheme = theme === "dark" ? "light" : "dark";
+          
+          document.documentElement.setAttribute("data-theme", newTheme);
+          localStorage.setItem("theme", newTheme);
+          updateIcons(newTheme);
+          showToast(`Theme switched to ${newTheme} mode!`, true);
+        });
+      };
+      initTheme();
+
+      // ========================================================================
+      // 5. VIEW TAB NAVIGATION MANAGEMENT (SINGLE-PAGE MULTI-VIEW)
+      // ========================================================================
+      const initNavigation = () => {
+        const sidebarItems = document.querySelectorAll(".sidebar-item[data-view]");
+        const viewBoxes = document.querySelectorAll(".dashboard-view-box");
+        const sidebar = document.getElementById("dashboardSidebar");
+
+        // Helper to show/hide right sidebar depending on view
+        const toggleRightSidebar = (viewId) => {
+          const container = document.querySelector(".dashboard-container");
+          if (container) {
+            if (viewId === "complaints") {
+              container.classList.add("hide-right-sidebar");
+            } else {
+              container.classList.remove("hide-right-sidebar");
+            }
+          }
+        };
+
+        sidebarItems.forEach(item => {
+          item.addEventListener("click", () => {
+            const targetViewId = item.getAttribute("data-view");
+            const targetView = document.getElementById(`view-${targetViewId}`);
+
+            if (targetView) {
+              // Reset active tabs
+              sidebarItems.forEach(s => s.classList.remove("active"));
+              viewBoxes.forEach(v => v.classList.remove("active-view-box"));
+
+              // Enable selected tab
+              item.classList.add("active");
+              targetView.classList.add("active-view-box");
+
+              // Toggle right sidebar based on view
+              toggleRightSidebar(targetViewId);
+
+              // Mobile collapse
+              if (sidebar) sidebar.classList.remove("mobile-open");
+
+              // Trigger view-specific loads
+              if (targetViewId === "employees") loadEmployeeTable();
+              if (targetViewId === "assign-points") populateEmployeeDropdown();
+              if (targetViewId === "redemptions") loadRedemptionsTable();
+              if (targetViewId === "attendance") loadAttendanceLogs();
+              if (targetViewId === "feedback") loadFeedbackTable();
+              if (targetViewId === "complaints") loadComplaintsGrievances();
+              if (targetViewId === "announcements") loadAnnouncementsBulletins();
+              if (targetViewId === "reports") loadReportsDashboard();
+              if (targetViewId === "settings") loadSettingsForm();
+            }
+          });
+        });
+
+        // Initialize right sidebar state for current active tab
+        const initialActiveItem = document.querySelector(".sidebar-item.active");
+        if (initialActiveItem) {
+          const initialView = initialActiveItem.getAttribute("data-view");
+          toggleRightSidebar(initialView);
+        }
+
+        // Banner quick triggers
+        const bannerPointsBtn = document.getElementById("bannerQuickPointsBtn");
+        if (bannerPointsBtn) {
+          bannerPointsBtn.addEventListener("click", () => {
+            const tab = document.querySelector(".sidebar-item[data-view='assign-points']");
+            if (tab) tab.click();
+          });
+        }
+
+        const quickReportBtn = document.getElementById("cardQuickReportBtn");
+        if (quickReportBtn) {
+          quickReportBtn.addEventListener("click", () => {
+            const tab = document.querySelector(".sidebar-item[data-view='announcements']");
+            if (tab) tab.click();
+          });
+        }
+      };
+      initNavigation();
+
+      // ========================================================================
+      // 6. MODULE 1: COMPILATION & SUMMARY STATS ENGINE
+      // ========================================================================
+      const updateDashboardStats = () => {
+        let users = [];
+        let redemptions = [];
+        let grievances = [];
+        let feedbacks = [];
+
+        try {
+          users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          if (!Array.isArray(users)) users = [];
+        } catch (e) { users = []; }
+
+        try {
+          redemptions = JSON.parse(localStorage.getItem("edureward_redemptions") || "[]");
+          if (!Array.isArray(redemptions)) redemptions = [];
+        } catch (e) { redemptions = []; }
+
+        try {
+          grievances = reconcileGrievances();
+        } catch (e) { grievances = []; }
+
+        try {
+          feedbacks = JSON.parse(localStorage.getItem("edureward_evaluations") || "[]");
+          if (!Array.isArray(feedbacks)) feedbacks = [];
+        } catch (e) { feedbacks = []; }
+        
+        // Dynamic Counts
+        const facultyCount = users.filter(u => u.role === "faculty").length;
+        const pendingRedempt = redemptions.filter(r => r.status === "pending").length;
+        const pendingGriev = grievances.filter(g => g.status === "pending").length;
+
+        // Count Evaluations/Student Feedbacks
+        const feedbackCount = feedbacks.length;
+
+        // Render counters in home view
+        const statFaculty = document.getElementById("statFacultyCount");
+        const statRedempt = document.getElementById("statRedemptCount");
+        const statCompl = document.getElementById("statComplCount");
+        const statFeedback = document.getElementById("statFeedbackCount");
+
+        if (statFaculty) statFaculty.textContent = facultyCount;
+        if (statRedempt) statRedempt.textContent = pendingRedempt;
+        if (statCompl) statCompl.textContent = pendingGriev;
+        if (statFeedback) statFeedback.textContent = feedbackCount;
+
+        // Update badge counts in left sidebar
+        const redBadge = document.getElementById("redemptBadge");
+        const complBadge = document.getElementById("complBadge");
+
+        if (redBadge) {
+          if (pendingRedempt > 0) {
+            redBadge.textContent = pendingRedempt;
+            redBadge.style.display = "inline-block";
+          } else {
+            redBadge.style.display = "none";
+          }
+        }
+
+        if (complBadge) {
+          if (pendingGriev > 0) {
+            complBadge.textContent = pendingGriev;
+            complBadge.style.display = "inline-block";
+          } else {
+            complBadge.style.display = "none";
+          }
+        }
+
+        // Semicircular Gauge Calculations (Pending Actions Completed Ratio)
+        const totalPendingItems = pendingRedempt + pendingGriev;
+        const resolvedItems = redemptions.filter(r => r.status !== "pending").length + grievances.filter(g => g.status !== "pending").length;
+        const totalOperationsCount = totalPendingItems + resolvedItems;
+        
+        let completionRatio = 100;
+        if (totalOperationsCount > 0) {
+          completionRatio = Math.round((resolvedItems / totalOperationsCount) * 100);
+        }
+
+        const gaugeMainVal = document.getElementById("gaugeMainValue");
+        const progressArc = document.getElementById("gaugeProgressArc");
+
+        if (gaugeMainVal) gaugeMainVal.textContent = completionRatio + "%";
+
+        if (progressArc) {
+          // Dashoffset bounds 0 to 125. 125 represents 0%, 0 represents 100%
+          const offset = 125 - ((completionRatio / 100) * 125);
+          progressArc.style.strokeDashoffset = offset;
+        }
+
+        // Secondary operations tags
+        const taskReg = document.getElementById("tasksRegCount");
+        const taskRed = document.getElementById("tasksRedCount");
+
+        const unapprovedRegsCount = users.filter(u => u.role === "faculty" && u.status === "pending").length;
+        if (taskReg) taskReg.textContent = unapprovedRegsCount;
+        if (taskRed) taskRed.textContent = pendingRedempt;
+
+        // Load Activity logs into Timeline
+        loadActionLogs();
+      };
+
+      const loadActionLogs = () => {
+        const homeLogs = document.getElementById("homeLogsCard");
+        const emptyState = document.getElementById("homeLogsEmptyState");
+        const logs = JSON.parse(localStorage.getItem("edureward_admin_logs") || "[]");
+
+        if (!homeLogs) return;
+
+        // Clear existing injected logs
+        const loggedCards = homeLogs.querySelectorAll(".announcement-bulletin-card");
+        loggedCards.forEach(c => c.remove());
+
+        if (logs.length === 0) {
+          if (emptyState) emptyState.style.display = "flex";
+        } else {
+          if (emptyState) emptyState.style.display = "none";
+          // Render recent logs in reverse chronological order
+          logs.slice(-5).reverse().forEach(log => {
+            const card = document.createElement("div");
+            card.className = "announcement-bulletin-card";
+            card.innerHTML = `
+              <h4><i class="lucide-activity" style="color: var(--green-accent); width: 16px; height: 16px;"></i> ${log.action}</h4>
+              <p>${log.details}</p>
+              <span style="font-size: 0.72rem; color: var(--text-light); display: block; margin-top: 4px;">${log.date}</span>
+            `;
+            homeLogs.appendChild(card);
+          });
+        }
+      };
+
+      const writeAdminLog = (action, details) => {
+        const logs = JSON.parse(localStorage.getItem("edureward_admin_logs") || "[]");
+        const newLog = {
+          id: "LOG-" + Math.floor(Math.random() * 900 + 100),
+          action,
+          details,
+          date: new Date().toISOString().split("T")[0] + " " + new Date().toTimeString().split(" ")[0].slice(0, 5)
+        };
+        logs.push(newLog);
+        localStorage.setItem("edureward_admin_logs", JSON.stringify(logs));
+        updateDashboardStats();
+      };
+
+      // ========================================================================
+      // 7. MODULE 2: STAFF LIST DATABASE & ACTIONS (SEARCH/FILTERS/APPROVAL)
+      // ========================================================================
+      const loadEmployeeTable = () => {
+        const tableBody = document.getElementById("employeeTableBody");
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const searchVal = document.getElementById("employeeSearchInput").value.toLowerCase().trim();
+        
+        // Find active filter category
+        const activePill = document.querySelector("#employeeCategoryFilters .pill-filter-item.active");
+        const categoryFilter = activePill ? activePill.getAttribute("data-cat") : "all";
+
+        if (!tableBody) return;
+        tableBody.innerHTML = "";
+
+        const facultyUsers = users.filter(u => u.role === "faculty");
+
+        let filtered = facultyUsers.filter(u => {
+          const matchName = u.name.toLowerCase().includes(searchVal);
+          const matchDept = (u.department || "").toLowerCase().includes(searchVal);
+          const matchId = (u.employeeId || "").toLowerCase().includes(searchVal);
+          
+          return matchName || matchDept || matchId;
+        });
+
+        if (categoryFilter !== "all") {
+          filtered = filtered.filter(u => {
+            const cat = (u.facultyCategory || "").toLowerCase();
+            return cat.includes(categoryFilter);
+          });
+        }
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                No employees matched your criteria.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        filtered.forEach(emp => {
+          const tr = document.createElement("tr");
+          
+          // Helper for profile initials
+          const initials = emp.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+          const wallet = emp.rewardWallet !== undefined ? emp.rewardWallet : 0;
+          const status = emp.status || "pending";
+
+          let statusClass = "pending";
+          if (status === "active") statusClass = "active";
+          if (status === "inactive" || status === "suspended") statusClass = "inactive";
+
+          // Actions options row
+          let actionsHtml = `<div class="table-actions-row">`;
+          
+          if (status === "pending") {
+            actionsHtml += `
+              <button class="action-btn-pill btn-approve" onclick="approveFaculty('${emp.email}', true)">Approve</button>
+              <button class="action-btn-pill btn-reject" onclick="approveFaculty('${emp.email}', false)">Reject</button>
+            `;
+          } else {
+            actionsHtml += `
+              <button class="action-btn-pill" onclick="openEditModal('${emp.email}')"><i class="lucide-edit-2" style="width: 12px; height: 12px;"></i> Edit</button>
+              <button class="action-btn-pill" style="color: #EF4444; border-color: rgba(239,68,68,0.15);" onclick="toggleDeactivateFaculty('${emp.email}')">
+                ${status === 'active' ? 'Deactivate' : 'Activate'}
+              </button>
+            `;
+          }
+          actionsHtml += `</div>`;
+
+          tr.innerHTML = `
+            <td>
+              <div class="employee-profile-cell">
+                <div class="employee-avatar">${initials}</div>
+                <div class="employee-info-text">
+                  <h4>${emp.name}</h4>
+                  <p>${emp.email}</p>
+                </div>
+              </div>
+            </td>
+            <td>${emp.facultyDesignation || "Mentor"}</td>
+            <td>${emp.department || "Faculty Dept"}</td>
+            <td>${emp.facultyCategory || "Academic Staff"}</td>
+            <td><strong>${wallet} Tokens</strong></td>
+            <td><span class="status-badge ${statusClass}">${status.toUpperCase()}</span></td>
+            <td>${actionsHtml}</td>
+          `;
+
+          tableBody.appendChild(tr);
+        });
+
+        // Initialize any newly injected micro-icons
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      };
+
+      // Search & Filters inputs triggers
+      const empSearch = document.getElementById("employeeSearchInput");
+      if (empSearch) {
+        empSearch.addEventListener("input", loadEmployeeTable);
+      }
+
+      const categoryPills = document.querySelectorAll("#employeeCategoryFilters .pill-filter-item");
+      categoryPills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          categoryPills.forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          loadEmployeeTable();
+        });
+      });
+
+      // Actions Callbacks
+      window.approveFaculty = (email, isApproved) => {
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const idx = users.findIndex(u => u.email === email);
+        if (idx > -1) {
+          if (isApproved) {
+            users[idx].status = "active";
+            showToast(`Approved ${users[idx].name} as an active faculty staff!`);
+            writeAdminLog("Employee Registration Approved", `Approved profile registration for ${users[idx].name} (${users[idx].email})`);
+          } else {
+            showToast(`Rejected registration for ${users[idx].name}`, false);
+            writeAdminLog("Employee Registration Rejected", `Rejected registration profile for ${users[idx].name} (${users[idx].email})`);
+            users.splice(idx, 1); // remove
+          }
+          localStorage.setItem("edureward_users", JSON.stringify(users));
+          loadEmployeeTable();
+          updateDashboardStats();
+        }
+      };
+
+      window.toggleDeactivateFaculty = (email) => {
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const idx = users.findIndex(u => u.email === email);
+        if (idx > -1) {
+          const currentStatus = users[idx].status || "active";
+          const nextStatus = currentStatus === "active" ? "inactive" : "active";
+          users[idx].status = nextStatus;
+          
+          showToast(`Employee ${users[idx].name} set to ${nextStatus.toUpperCase()}!`, nextStatus === "active");
+          writeAdminLog(`Employee Account ${nextStatus === 'active' ? 'Activated' : 'Deactivated'}`, `Toggled account status for ${users[idx].name} to ${nextStatus.toUpperCase()}`);
+          
+          localStorage.setItem("edureward_users", JSON.stringify(users));
+          loadEmployeeTable();
+          updateDashboardStats();
+        }
+      };
+
+      // Modal Controls
+      const modal = document.getElementById("editEmployeeModal");
+      const modalClose = document.getElementById("modalCloseBtn");
+      const editForm = document.getElementById("editEmployeeForm");
+
+      window.openEditModal = (email) => {
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const emp = users.find(u => u.email === email);
+        if (emp && modal) {
+          document.getElementById("editEmployeeEmail").value = emp.email;
+          document.getElementById("editEmployeeName").value = emp.name;
+          document.getElementById("editEmployeeDept").value = emp.department || "";
+          document.getElementById("editEmployeeDesignation").value = emp.facultyDesignation || "";
+          document.getElementById("editEmployeeCategory").value = emp.facultyCategory || "Academic Staff";
+          
+          modal.style.display = "flex";
+        }
+      };
+
+      if (modalClose) {
+        modalClose.addEventListener("click", () => {
+          if (modal) modal.style.display = "none";
+        });
+      }
+
+      if (editForm) {
+        editForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("editEmployeeEmail").value;
+          const name = document.getElementById("editEmployeeName").value;
+          const dept = document.getElementById("editEmployeeDept").value;
+          const des = document.getElementById("editEmployeeDesignation").value;
+          const cat = document.getElementById("editEmployeeCategory").value;
+
+          const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          const idx = users.findIndex(u => u.email === email);
+          if (idx > -1) {
+            users[idx].name = name;
+            users[idx].department = dept;
+            users[idx].facultyDesignation = des;
+            users[idx].facultyCategory = cat;
+
+            localStorage.setItem("edureward_users", JSON.stringify(users));
+            showToast("Employee details successfully updated!");
+            writeAdminLog("Employee Profile Updated", `Modified profile details for ${name} (${email})`);
+            
+            if (modal) modal.style.display = "none";
+            loadEmployeeTable();
+          }
+        });
+      }
+
+      // ========================================================================
+      // 8. MODULE 3: REWARD POINTS ASSIGNMENT INCENTIVES
+      // ========================================================================
+      const populateEmployeeDropdown = () => {
+        const select = document.getElementById("assignSelectEmployee");
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        if (!select) return;
+
+        select.innerHTML = '<option value="" disabled selected hidden>Choose an active faculty staff...</option>';
+        
+        // Only load active approved instructors (non-inactive, non-suspended)
+        const activeInstructors = users.filter(u => u.role === "faculty" && u.status !== "inactive" && u.status !== "suspended");
+        
+        activeInstructors.forEach(emp => {
+          const opt = document.createElement("option");
+          opt.value = emp.email;
+          opt.textContent = `${emp.name} — ${emp.department || 'General'}`;
+          select.appendChild(opt);
+        });
+      };
+
+      const assignForm = document.getElementById("assignPointsForm");
+      if (assignForm) {
+        assignForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("assignSelectEmployee").value;
+          const criteria = document.getElementById("assignCriteria").value;
+          const points = parseInt(document.getElementById("assignPoints").value);
+          const reason = document.getElementById("assignReason").value;
+
+          const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          const idx = users.findIndex(u => u.email === email);
+
+          if (idx > -1) {
+            const currentWallet = users[idx].rewardWallet || 0;
+            users[idx].rewardWallet = currentWallet + points;
+            localStorage.setItem("edureward_users", JSON.stringify(users));
+
+            // Sync with dashboard-specific transactions
+            const cat = users[idx].facultyCategory || "";
+            const formattedCat = cat.trim().toLowerCase();
+            
+            if (formattedCat === "academic staff") {
+              const txs = JSON.parse(localStorage.getItem("faculty_wallet_transactions") || "[]");
+              txs.unshift({
+                id: "tx_" + Date.now(),
+                type: "earned",
+                points: points,
+                description: `Awarded by HR: ${criteria} (${reason})`,
+                date: new Date().toISOString()
+              });
+              localStorage.setItem("faculty_wallet_transactions", JSON.stringify(txs));
+            } else if (formattedCat === "administrative staff") {
+              const txs = JSON.parse(localStorage.getItem("adminstaff_wallet_transactions") || "[]");
+              txs.unshift({
+                id: "tx_" + Date.now(),
+                type: "earned",
+                points: points,
+                description: `Awarded by HR: ${criteria} (${reason})`,
+                date: new Date().toISOString()
+              });
+              localStorage.setItem("adminstaff_wallet_transactions", JSON.stringify(txs));
+            } else if (formattedCat === "support staff") {
+              const wallet = JSON.parse(localStorage.getItem("supportstaff_wallet") || '{"balance":0,"earned":0,"redeemed":0,"transactions":[]}');
+              wallet.balance += points;
+              wallet.earned += points;
+              wallet.transactions.unshift({
+                id: "tx_" + Date.now(),
+                type: "earned",
+                points: points,
+                description: `Awarded by HR: ${criteria} (${reason})`,
+                date: new Date().toISOString()
+              });
+              localStorage.setItem("supportstaff_wallet", JSON.stringify(wallet));
+            }
+
+            showToast(`Allocated ${points} incentive points to ${users[idx].name}!`, true);
+            writeAdminLog("Incentive Points Awarded", `Allocated +${points} reward tokens to ${users[idx].name} under criteria "${criteria}" (${reason})`);
+            
+            assignForm.reset();
+            updateDashboardStats();
+          }
+        });
+      }
+
+      // ========================================================================
+      // 9. MODULE 4: REWARD REDEMPTION CLASSIFIER
+      // ========================================================================
+      const loadRedemptionsTable = () => {
+        const tableBody = document.getElementById("redemptionsTableBody");
+        const redemptions = JSON.parse(localStorage.getItem("edureward_redemptions") || "[]");
+        if (!tableBody) return;
+
+        tableBody.innerHTML = "";
+
+        if (redemptions.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                No redemption requests available.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        redemptions.forEach(req => {
+          const tr = document.createElement("tr");
+
+          let statusClass = "pending";
+          if (req.status === "approved") statusClass = "active";
+          if (req.status === "rejected") statusClass = "inactive";
+
+          let actionsHtml = `<div class="table-actions-row">`;
+          if (req.status === "pending") {
+            actionsHtml += `
+              <button class="action-btn-pill btn-approve" onclick="resolveRedemption('${req.id}', true)">Approve</button>
+              <button class="action-btn-pill btn-reject" onclick="resolveRedemption('${req.id}', false)">Reject</button>
+            `;
+          } else {
+            actionsHtml += `<span style="font-size: 0.78rem; color: var(--text-light); font-weight:700;">CLOSED</span>`;
+          }
+          actionsHtml += `</div>`;
+
+          tr.innerHTML = `
+            <td><strong>${req.name}</strong><br><span style="font-size: 0.72rem; color: var(--text-light);">${req.email}</span></td>
+            <td><span class="badge-pro" style="margin-left: 0; font-size: 0.75rem;">${req.rewardType}</span></td>
+            <td><strong>${req.pointsCost} Tokens</strong></td>
+            <td>${req.date}</td>
+            <td><span class="status-badge ${statusClass}">${req.status.toUpperCase()}</span></td>
+            <td>${actionsHtml}</td>
+          `;
+
+          tableBody.appendChild(tr);
+        });
+      };
+
+      window.resolveRedemption = (id, isApproved) => {
+        const redemptions = JSON.parse(localStorage.getItem("edureward_redemptions") || "[]");
+        const req = redemptions.find(r => r.id === id);
+        
+        if (req) {
+          // Check employee balance
+          const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          const idx = users.findIndex(u => u.email === req.email);
+
+          if (isApproved) {
+            if (idx > -1) {
+              const balance = users[idx].rewardWallet || 0;
+              if (balance < req.pointsCost) {
+                showToast("Insufficient faculty reward token balance!", false);
+                return;
+              }
+              users[idx].rewardWallet = balance - req.pointsCost;
+              localStorage.setItem("edureward_users", JSON.stringify(users));
+            }
+            req.status = "approved";
+            showToast(`Approved redemption benefit of "${req.rewardType}" for ${req.name}!`);
+            writeAdminLog("Redemption Approved", `Approved redemption for ${req.name} cost ${req.pointsCost} tokens: "${req.rewardType}"`);
+          } else {
+            req.status = "rejected";
+            showToast(`Rejected redemption benefit for ${req.name}`, false);
+            writeAdminLog("Redemption Rejected", `Rejected redemption request for ${req.name}: "${req.rewardType}"`);
+          }
+
+          localStorage.setItem("edureward_redemptions", JSON.stringify(redemptions));
+          loadRedemptionsTable();
+          updateDashboardStats();
+        }
+      };
+
+      // ========================================================================
+      // 10. MODULE 5: ATTENDANCE MONITORING DYNAMIC LOGS
+      // ========================================================================
+      const loadAttendanceLogs = () => {
+        const tableBody = document.getElementById("attendanceTableBody");
+        const activeDeptPill = document.querySelector("#attendanceDeptFilters .pill-filter-item.active");
+        const deptFilter = activeDeptPill ? activeDeptPill.getAttribute("data-dept") : "all";
+
+        if (!tableBody) return;
+        tableBody.innerHTML = "";
+
+        // Query active approved employees
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const activeStaff = users.filter(u => u.role === "faculty" && u.status === "active");
+
+        if (activeStaff.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                No attendance records available.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        let filtered = activeStaff;
+        if (deptFilter !== "all") {
+          filtered = activeStaff.filter(u => {
+            const d = (u.department || "").toLowerCase();
+            return d.includes(deptFilter);
+          });
+        }
+
+        filtered.forEach(staff => {
+          const tr = document.createElement("tr");
+          
+          // Mock stable check-in details using name lengths to ensure stable testing
+          const charLen = staff.name.length;
+          const isLate = charLen % 3 === 0;
+          const checkIn = isLate ? "09:22 AM" : "08:50 AM";
+
+          tr.innerHTML = `
+            <td><strong>${staff.name}</strong><br><span style="font-size: 0.72rem; color: var(--text-light);">${staff.email}</span></td>
+            <td>${staff.department || "General"}</td>
+            <td>${checkIn}</td>
+            <td>
+              <span class="status-badge ${isLate ? 'inactive' : 'active'}">
+                ${isLate ? 'LATE' : 'ON TIME'}
+              </span>
+            </td>
+            <td><strong>${isLate ? '7/10' : '10/10'}</strong></td>
+          `;
+
+          tableBody.appendChild(tr);
+        });
+      };
+
+      const attendancePills = document.querySelectorAll("#attendanceDeptFilters .pill-filter-item");
+      attendancePills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          attendancePills.forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          loadAttendanceLogs();
+        });
+      });
+
+      // ========================================================================
+      // 11. MODULE 6: FACULTY STUDENT FEEDBACK REVIEWS
+      // ========================================================================
+      const loadFeedbackTable = () => {
+        const tableBody = document.getElementById("feedbackTableBody");
+        const reviews = JSON.parse(localStorage.getItem("edureward_evaluations") || "[]");
+        if (!tableBody) return;
+
+        tableBody.innerHTML = "";
+
+        if (reviews.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2.5rem 1rem;">
+                <i class="lucide-heart-handshake" style="display:block; margin: 0 auto 0.75rem; width:36px; height:36px; opacity:0.5;"></i>
+                Feedback analytics will appear after verified submissions.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        reviews.forEach(rev => {
+          const tr = document.createElement("tr");
+
+          // Calculate average review score
+          const score = ((rev.teachingQuality + rev.communication + rev.punctuality + rev.supportiveness + rev.classroomMgmt + rev.engagement) / 6).toFixed(1);
+
+          tr.innerHTML = `
+            <td><strong>${rev.facultyName}</strong></td>
+            <td>${rev.course}</td>
+            <td><span class="badge-pro" style="margin-left:0;">${rev.id}</span></td>
+            <td><strong>${score} / 10</strong></td>
+            <td><span style="font-style: italic; font-size: 0.82rem; color: var(--text-muted);">"${rev.comment || 'Outstanding academic support'}"</span></td>
+          `;
+
+          tableBody.appendChild(tr);
+        });
+      };
+
+      const checkProtocolDiagnostics = () => {
+        if (window.location.protocol === 'file:') {
+          const viewComplaints = document.getElementById("view-complaints");
+          if (viewComplaints && !document.getElementById("originWarningBanner")) {
+            const banner = document.createElement("div");
+            banner.id = "originWarningBanner";
+            banner.style.cssText = "display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem; border-radius: 16px; background: rgba(245, 158, 11, 0.08); border: 1px dashed rgba(245, 158, 11, 0.3); margin-bottom: 1.5rem; margin-top: 0.5rem; text-align: left;";
+            banner.innerHTML = `
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle" style="flex-shrink: 0; margin-top: 0.1rem;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <div style="font-size: 0.88rem; line-height: 1.45; color: var(--text-primary);">
+                <strong style="color: #F59E0B; font-weight: 700;">Testing via File Protocol (file://) Detected:</strong>
+                <span style="color: var(--text-muted);">
+                  Your browser's Same-Origin Policy strictly isolates LocalStorage when loading files directly. 
+                  Because of this, complaints submitted by faculty on other protocols or ports (e.g. localhost:3000) will 
+                  not show up here. For data to flow seamlessly, please open all dashboards on the exact same port/server 
+                  (e.g., serve this directory using a local server, and open <a href="./index.html" style="color: var(--gold-primary); text-decoration: underline; font-weight: 600;">index.html</a> at <span style="font-family: monospace; background: rgba(255,255,255,0.05); padding: 0.1rem 0.3rem; border-radius: 4px;">http://localhost:3000/</span>).
+                </span>
+              </div>
+            `;
+            const ticketContainer = document.querySelector(".grievance-inbox-container");
+            if (ticketContainer) {
+              viewComplaints.insertBefore(banner, ticketContainer);
+            }
+          }
+        }
+      };
+
+      // ========================================================================
+      // 12. MODULE 7: GRIEVANCES AND TICKETS MANAGEMENT
+      // ========================================================================
+      let selectedGrievanceId = null;
+      let currentGrievanceFilter = 'active';
+
+      const reconcileGrievances = () => {
+        let grievances = [];
+        try {
+          grievances = JSON.parse(localStorage.getItem("edureward_grievances") || "[]");
+          if (!Array.isArray(grievances)) grievances = [];
+        } catch (e) {
+          grievances = [];
+        }
+
+        let users = [];
+        try {
+          users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+          if (!Array.isArray(users)) users = [];
+        } catch (e) {
+          users = [];
+        }
+
+        let updated = false;
+        ['faculty_complaints', 'adminstaff_complaints', 'supportstaff_complaints'].forEach(key => {
+          try {
+            let roleComplaints = JSON.parse(localStorage.getItem(key) || "[]");
+            if (Array.isArray(roleComplaints)) {
+              roleComplaints.forEach(c => {
+                if (!grievances.some(g => g.id === c.id)) {
+                  let targetRole = "faculty";
+                  let targetCat = "Academic Staff";
+                  if (key === 'adminstaff_complaints') {
+                    targetCat = "Administrative Staff";
+                  } else if (key === 'supportstaff_complaints') {
+                    targetCat = "Support Staff";
+                  }
+
+                  let matchedUser = users.find(u => u.role === targetRole && u.facultyCategory === targetCat && u.isCustomUser === true);
+                  if (!matchedUser && key === 'faculty_complaints') {
+                    matchedUser = users.find(u => u.role === "faculty" && u.isCustomUser === true);
+                  }
+
+                  const reconstructed = {
+                    id: c.id,
+                    name: c.name || (matchedUser ? matchedUser.name : key === 'faculty_complaints' ? 'Varshi' : key === 'adminstaff_complaints' ? 'Administrative Staff' : 'Support Staff'),
+                    email: c.email || (matchedUser ? matchedUser.email : key === 'faculty_complaints' ? 'varshi@gmail.com' : key === 'adminstaff_complaints' ? 'adminstaff@edureward.com' : 'supportstaff@edureward.com'),
+                    role: c.role || (matchedUser && matchedUser.facultyCategory ? matchedUser.facultyCategory : targetCat),
+                    category: c.category || 'Workload Concern',
+                    subject: c.subject || 'Complaint',
+                    grievance: c.description || c.grievance || '',
+                    description: c.description || c.grievance || '',
+                    date: c.date ? new Date(c.date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Today',
+                    timestamp: c.date || new Date().toISOString(),
+                    status: (c.status || 'pending').toLowerCase(),
+                    reply: c.reply || '',
+                    hrReply: c.reply || '',
+                    dashboardKey: key,
+                    isCustomData: true
+                  };
+                  grievances.unshift(reconstructed);
+                  updated = true;
+                }
+              });
+            }
+          } catch (err) {
+            console.error(`Reconciliation error for key ${key}:`, err);
+          }
+        });
+
+        if (updated) {
+          localStorage.setItem("edureward_grievances", JSON.stringify(grievances));
+        }
+        return grievances;
+      };
+
+      const initGrievanceFilters = () => {
+        const btnActive = document.getElementById("filterActiveGrievances");
+        const btnResolved = document.getElementById("filterResolvedGrievances");
+
+        if (btnActive && btnResolved && !btnActive.dataset.filterBound) {
+          btnActive.dataset.filterBound = "true";
+          btnActive.addEventListener("click", () => {
+            currentGrievanceFilter = 'active';
+            btnActive.classList.add("active");
+            btnResolved.classList.remove("active");
+            loadComplaintsGrievances();
+          });
+
+          btnResolved.addEventListener("click", () => {
+            currentGrievanceFilter = 'resolved';
+            btnResolved.classList.add("active");
+            btnActive.classList.remove("active");
+            loadComplaintsGrievances();
+          });
+        }
+      };
+
+      const loadComplaintsGrievances = () => {
+        // Perform developer diagnostics
+        checkProtocolDiagnostics();
+
+        // Bind filter event listeners if not already done
+        initGrievanceFilters();
+
+        let grievances = [];
+        try {
+          grievances = reconcileGrievances();
+        } catch (e) {
+          console.error("Error reading grievances:", e);
+          grievances = [];
+        }
+
+        // Calculate and update the filter tab counts dynamically
+        const activeCount = grievances.filter(g => (g.status || 'pending').toLowerCase() !== "resolved").length;
+        const resolvedCount = grievances.filter(g => (g.status || 'pending').toLowerCase() === "resolved").length;
+
+        const activeCountSpan = document.getElementById("activeGrievanceCount");
+        const resolvedCountSpan = document.getElementById("resolvedGrievanceCount");
+        if (activeCountSpan) activeCountSpan.textContent = activeCount;
+        if (resolvedCountSpan) resolvedCountSpan.textContent = resolvedCount;
+
+        // Total count badge on All Tickets (overall count)
+        const countBadge = document.getElementById("grievanceCountBadge");
+        if (countBadge) {
+          countBadge.textContent = `${grievances.length} Total`;
+        }
+
+        // Filter the grievances list based on selected tab filter
+        const filteredGrievances = grievances.filter(g => {
+          const isResolved = (g.status || 'pending').toLowerCase() === "resolved";
+          return currentGrievanceFilter === 'resolved' ? isResolved : !isResolved;
+        });
+
+        const listScroll = document.getElementById("grievanceInboxList");
+        if (!listScroll) return;
+        listScroll.innerHTML = "";
+
+        const detailPane = document.getElementById("grievanceDetailPane");
+
+        if (filteredGrievances.length === 0) {
+          const emptyMsg = currentGrievanceFilter === 'resolved' 
+            ? "No resolved grievances found."
+            : "No active grievances submitted.";
+          const emptySub = currentGrievanceFilter === 'resolved'
+            ? "Resolved and closed tickets will appear here once handled."
+            : "Employee grievances and tickets will display here once logged.";
+
+          listScroll.innerHTML = `
+            <div class="empty-state-card" style="padding: 2rem 1rem; text-align: center; color: var(--text-muted);">
+              <i data-lucide="alert-circle" style="width: 32px; height: 32px; color: var(--text-muted); opacity: 0.5; margin-bottom: 0.5rem; margin-left: auto; margin-right: auto;"></i>
+              <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--text-main);">${emptyMsg}</h3>
+              <p style="font-size: 0.78rem; max-width: 220px; margin: 0 auto; line-height: 1.45;">${emptySub}</p>
+            </div>
+          `;
+          if (detailPane) {
+            detailPane.innerHTML = `
+              <div class="empty-detail-state">
+                <i data-lucide="mail-open" style="width: 40px; height: 40px; color: var(--text-muted); opacity: 0.5; margin-bottom: 0.75rem;"></i>
+                <h3>No Tickets Selected</h3>
+                <p>Grievances submitted by faculty or staff members will be listed in the left pane.</p>
+              </div>
+            `;
+          }
+          if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+          }
+          return;
+        }
+
+        // Keep active selection valid within the filtered list
+        const activeGrievanceExists = filteredGrievances.some(g => g.id === selectedGrievanceId);
+        if (!selectedGrievanceId || !activeGrievanceExists) {
+          selectedGrievanceId = filteredGrievances[0].id;
+        }
+
+        // Render Left vertical compact list cards
+        filteredGrievances.forEach(g => {
+          const item = document.createElement("div");
+          const isActive = g.id === selectedGrievanceId;
+          item.className = `inbox-list-item${isActive ? ' active-item' : ''}`;
+          item.style.padding = "1rem";
+          item.style.cursor = "pointer";
+          item.onclick = () => {
+            selectedGrievanceId = g.id;
+            loadComplaintsGrievances();
+          };
+
+          const fullDesc = g.grievance || g.description || 'No description provided.';
+          const shortDesc = fullDesc.substring(0, 55);
+          const snippet = fullDesc.length > 55 ? shortDesc + '...' : shortDesc;
+
+          let statusBadgeStyle = "background: #FEF3C7; color: #D97706;"; // pending
+          if ((g.status || 'pending').toLowerCase() === "resolved") statusBadgeStyle = "background: #D1FAE5; color: #059669;";
+          else if ((g.status || 'pending').toLowerCase() === "under_review") statusBadgeStyle = "background: #DBEAFE; color: #2563EB;";
+
+          item.innerHTML = `
+            <div class="inbox-item-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="inbox-item-sender" style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;">${g.name || 'Anonymous Staff'}</span>
+              <span class="inbox-item-date" style="font-size: 0.72rem; color: var(--text-muted);">${g.date || 'Today'}</span>
+            </div>
+            <div class="inbox-item-subject" style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.25rem;">${g.subject || 'Complaint Ticket'}</div>
+            <div class="inbox-item-snippet" style="font-size: 0.78rem; color: var(--text-light); line-height: 1.35; margin-bottom: 0.5rem; word-break: break-word;">${snippet}</div>
+            <div class="inbox-item-badges" style="display: flex; gap: 0.4rem; align-items: center;">
+              <span style="font-size: 0.65rem; padding: 0.15rem 0.4rem; background: var(--dash-bg); border: 1px solid var(--dash-card-border); color: var(--text-muted); border-radius: 4px; font-weight: 600;">${g.role || 'Academic Staff'}</span>
+              <span style="font-size: 0.65rem; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 700; ${statusBadgeStyle}">${(g.status || 'pending').toUpperCase().replace('_', ' ')}</span>
+            </div>
+          `;
+          listScroll.appendChild(item);
+        });
+
+        // Render Right Detailed reading pane
+        if (detailPane) {
+          const activeG = filteredGrievances.find(g => g.id === selectedGrievanceId);
+          if (!activeG) {
+            detailPane.innerHTML = `
+              <div class="empty-detail-state">
+                <i data-lucide="mail-open" style="width: 40px; height: 40px; color: var(--text-muted); opacity: 0.5; margin-bottom: 0.75rem;"></i>
+                <h3>Select a Ticket</h3>
+                <p>Click any grievance card on the left list to review detailed history, write responses, and manage ticket status.</p>
+              </div>
+            `;
+          } else {
+            // Get initials for avatar
+            const initials = (activeG.name || 'AS')
+              .split(' ')
+              .map(n => n[0])
+              .join('')
+              .substring(0, 2)
+              .toUpperCase();
+
+            let statusBadgeStyle = "background: #FEF3C7; color: #D97706;"; // pending
+            if ((activeG.status || 'pending').toLowerCase() === "resolved") statusBadgeStyle = "background: #D1FAE5; color: #059669;";
+            else if ((activeG.status || 'pending').toLowerCase() === "under_review") statusBadgeStyle = "background: #DBEAFE; color: #2563EB;";
+
+            let resolutionSectionHtml = "";
+            if ((activeG.status || 'pending').toLowerCase() === "resolved") {
+              // Hide reply textarea and hide pending/under_review action buttons entirely
+              resolutionSectionHtml = `
+                <div class="detail-action-panel" style="border-top: 1px solid var(--dash-card-border); padding-top: 1.25rem;">
+                  <div class="detail-section-title" style="margin-bottom: 0.5rem;">Institutional HR Resolution</div>
+                  <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); padding: 1.25rem; border-radius: 12px; display: flex; align-items: flex-start; gap: 0.75rem;">
+                    <i data-lucide="check-circle" style="width: 20px; height: 20px; color: #10B981; flex-shrink: 0; margin-top: 1px;"></i>
+                    <div style="flex: 1;">
+                      <h5 style="font-size: 0.88rem; font-weight: 700; color: #10B981; margin: 0 0 0.35rem 0; display: flex; align-items: center; gap: 4px;">
+                        Grievance Ticket Resolved & Closed
+                      </h5>
+                      <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin: 0; font-style: italic; word-break: break-word;">
+                        "${activeG.reply || activeG.hrReply}"
+                      </p>
+                      <div style="margin-top: 0.75rem; font-size: 0.72rem; color: var(--text-light);">
+                        Closed on: ${activeG.date || 'Today'} · Handled by Administrative HR
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            } else {
+              // Ticket is pending or under review: show response textarea and status transitions
+              resolutionSectionHtml = `
+                <div class="detail-action-panel" style="border-top: 1px solid var(--dash-card-border); padding-top: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
+                  <div class="detail-section-title">Institutional HR Response</div>
+                  <div style="font-size: 0.8rem; margin-bottom: 0.25rem;">
+                    <strong>Current Stored Response:</strong> ${activeG.reply || activeG.hrReply ? `<span style="color: var(--text-muted); font-style: italic;">"${activeG.reply || activeG.hrReply}"</span>` : `<span style="color: var(--text-light); font-style: italic;">None logged yet</span>`}
+                  </div>
+                  
+                  <div class="admin-form-group" style="margin-bottom: 0.5rem; display: flex; flex-direction: column;">
+                    <textarea id="replyText-${activeG.id}" rows="3" placeholder="Type the official HR resolution or response message here..." style="font-family: inherit; resize: vertical; width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--dash-card-border); background: var(--dash-bg); color: var(--text-main); border-radius: 10px; font-size: 0.88rem; outline: none; transition: all 0.3s ease;">${activeG.reply || activeG.hrReply || ''}</textarea>
+                  </div>
+
+                  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button onclick="resolveGrievance('${activeG.id}', 'resolved')" style="display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.2rem; font-size: 0.82rem; border-radius: 8px; background: #10B981; color: white; border: none; cursor: pointer; font-weight: 600; transition: opacity 0.2s;"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Mark Resolved</button>
+                    <button onclick="resolveGrievance('${activeG.id}', 'under_review')" style="display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.2rem; font-size: 0.82rem; border-radius: 8px; background: #F59E0B; color: white; border: none; cursor: pointer; font-weight: 600; transition: opacity 0.2s;"><i data-lucide="eye" style="width: 14px; height: 14px;"></i> Under Review</button>
+                    <button onclick="resolveGrievance('${activeG.id}', 'pending')" style="display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.2rem; font-size: 0.82rem; border-radius: 8px; background: #6B7280; color: white; border: none; cursor: pointer; font-weight: 600; transition: opacity 0.2s;"><i data-lucide="clock" style="width: 14px; height: 14px;"></i> Set Pending</button>
+                  </div>
+                </div>
+              `;
+            }
+
+            detailPane.innerHTML = `
+              <div class="detail-pane-header" style="padding: 1.5rem; border-bottom: 1px solid var(--dash-card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: rgba(0,0,0,0.01);">
+                <div class="detail-sender-profile" style="display: flex; align-items: center; gap: 0.85rem;">
+                  <div class="detail-avatar-circle" style="width: 44px; height: 44px; border-radius: 50%; color: #FFFFFF; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(34, 197, 94, 0.15);">${initials}</div>
+                  <div class="detail-sender-info">
+                    <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin: 0;">${activeG.name || 'Anonymous Staff'}</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 0 0;">${activeG.email || 'no-email'} · <strong>${activeG.role || 'Faculty'}</strong></p>
+                  </div>
+                </div>
+                <span style="font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-weight: 700; ${statusBadgeStyle}">
+                  ${(activeG.status || 'pending').toUpperCase().replace('_', ' ')}
+                </span>
+              </div>
+              <div class="detail-pane-scroll" style="flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="detail-ticket-section" style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); border-radius: 16px; padding: 1.25rem;">
+                  <div class="detail-section-title" style="font-size: 0.75rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem;">Grievance Ticket Details</div>
+                  <div class="detail-subject-line" style="font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">${activeG.subject || 'Complaint'}</div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                    <strong>Category:</strong> ${activeG.category || 'General'} | <strong>Submitted:</strong> ${activeG.date || 'Today'}
+                  </div>
+                  <div class="detail-desc-bubble" style="background: var(--dash-sidebar-bg); border: 1px solid var(--dash-card-border); border-radius: 12px; padding: 1rem 1.25rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; font-style: italic; word-break: break-word;">
+                    "${activeG.grievance || activeG.description || 'No description provided.'}"
+                  </div>
+                </div>
+
+                ${resolutionSectionHtml}
+              </div>
+            `;
+          }
+        }
+
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      };;
+
+      window.resolveGrievance = (id, targetStatus) => {
+        let grievances = [];
+        try {
+          grievances = reconcileGrievances();
+        } catch (e) {
+          grievances = [];
+        }
+        const idx = grievances.findIndex(g => g.id === id);
+        
+        if (idx > -1) {
+          const replyVal = document.getElementById(`replyText-${id}`).value.trim();
+          if (targetStatus === "resolved" && !replyVal) {
+            showToast("Please enter a response to resolve the grievance!", false);
+            return;
+          }
+
+          grievances[idx].status = targetStatus || "resolved";
+          grievances[idx].reply = replyVal;
+          grievances[idx].hrReply = replyVal;
+          localStorage.setItem("edureward_grievances", JSON.stringify(grievances));
+
+          // Determine status text casing for individual user dashboard keys
+          let dbStatus = "Pending";
+          if (targetStatus === "resolved") dbStatus = "Resolved";
+          else if (targetStatus === "under_review") dbStatus = "Under Review";
+          else dbStatus = "Pending";
+
+          // PROPAGATE BACK TO LOCAL USER DASHBOARD LOCALSTORAGE KEYS
+          const userGrievance = grievances[idx];
+          const dbKey = userGrievance.dashboardKey || "";
+
+          if (dbKey) {
+            let userComplaints = [];
+            try {
+              userComplaints = JSON.parse(localStorage.getItem(dbKey) || "[]");
+              if (!Array.isArray(userComplaints)) userComplaints = [];
+            } catch (e) {
+              userComplaints = [];
+            }
+            const uIdx = userComplaints.findIndex(c => c.id === id);
+            if (uIdx > -1) {
+              userComplaints[uIdx].status = dbStatus;
+              userComplaints[uIdx].reply = replyVal;
+              userComplaints[uIdx].hrReply = replyVal;
+              localStorage.setItem(dbKey, JSON.stringify(userComplaints));
+            }
+          } else {
+            // Fallback: If dashboardKey is missing, try matching across all three lists
+            ['faculty_complaints', 'adminstaff_complaints', 'supportstaff_complaints'].forEach(key => {
+              let userComplaints = [];
+              try {
+                userComplaints = JSON.parse(localStorage.getItem(key) || "[]");
+                if (!Array.isArray(userComplaints)) userComplaints = [];
+              } catch (e) {
+                userComplaints = [];
+              }
+              const uIdx = userComplaints.findIndex(c => c.id === id);
+              if (uIdx > -1) {
+                userComplaints[uIdx].status = dbStatus;
+                userComplaints[uIdx].reply = replyVal;
+                userComplaints[uIdx].hrReply = replyVal;
+                localStorage.setItem(key, JSON.stringify(userComplaints));
+              }
+            });
+          }
+
+          showToast(`Grievance status updated to "${dbStatus.toUpperCase()}"!`);
+          writeAdminLog("Grievance Status Updated", `Updated complaint ticket ${id} from ${grievances[idx].name} to ${dbStatus} with reply: "${replyVal}"`);
+          
+          loadComplaintsGrievances();
+          updateDashboardStats();
+        }
+      };
+
+      // ========================================================================
+      // 13. MODULE 8: BULLETIN NOTICE BOARD PUBLISHING
+      // ========================================================================
+      const loadAnnouncementsBulletins = () => {
+        const feed = document.getElementById("noticeBoardFeed");
+        const bulletins = JSON.parse(localStorage.getItem("edureward_announcements") || "[]");
+        if (!feed) return;
+
+        feed.innerHTML = "";
+
+        if (bulletins.length === 0) {
+          feed.innerHTML = `
+            <p style="font-size:0.85rem; color: var(--text-muted); text-align:center; padding: 1.5rem;">
+              No notices published on the notice board yet.
+            </p>
+          `;
+          return;
+        }
+
+        bulletins.slice().reverse().forEach(b => {
+          const card = document.createElement("div");
+          card.className = "announcement-bulletin-card";
+          card.innerHTML = `
+            <h4>
+              <i class="lucide-tag" style="color: var(--green-accent); width:14px; height:14px;"></i>
+              ${b.title} <span class="badge-pro" style="margin-left: 0.5rem; font-size: 0.65rem;">${b.category}</span>
+            </h4>
+            <p>${b.message}</p>
+            <span style="font-size: 0.72rem; color: var(--text-light); display:block; margin-top:0.4rem;">Published on: ${b.date}</span>
+            <span class="delete-bulletin-btn" onclick="deleteBulletin('${b.id}')"><i class="lucide-trash-2" style="width: 14px; height: 14px;"></i></span>
+          `;
+          feed.appendChild(card);
+        });
+
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      };
+
+      const announcementForm = document.getElementById("announcementForm");
+      if (announcementForm) {
+        announcementForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const title = document.getElementById("noticeTitle").value;
+          const category = document.getElementById("noticeCategory").value;
+          const message = document.getElementById("noticeMessage").value;
+
+          const bulletins = JSON.parse(localStorage.getItem("edureward_announcements") || "[]");
+          const newNotice = {
+            id: "BUL-" + Math.floor(Math.random() * 900 + 100),
+            title,
+            category,
+            message,
+            date: new Date().toISOString().split("T")[0]
+          };
+
+          bulletins.push(newNotice);
+          localStorage.setItem("edureward_announcements", JSON.stringify(bulletins));
+
+          showToast("Bulletin notice published successfully!");
+          writeAdminLog("Bulletin Published", `Published new bulletin notice board item: "${title}"`);
+
+          announcementForm.reset();
+          loadAnnouncementsBulletins();
+        });
+      }
+
+      window.deleteBulletin = (id) => {
+        const bulletins = JSON.parse(localStorage.getItem("edureward_announcements") || "[]");
+        const filtered = bulletins.filter(b => b.id !== id);
+        localStorage.setItem("edureward_announcements", JSON.stringify(filtered));
+        showToast("Bulletin notice removed from feed", false);
+        loadAnnouncementsBulletins();
+      };
+
+      // ========================================================================
+      // 14. MODULE 9: SYSTEM REPORTS COMPILER
+      // ========================================================================
+      const loadReportsDashboard = () => {
+        const empty = document.getElementById("reportsEmptyState");
+        const main = document.getElementById("reportsMainContent");
+        
+        // Hide print layout on load
+        document.getElementById("reportPrintShell").style.display = "none";
+
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const faculty = users.filter(u => u.role === "faculty");
+
+        if (faculty.length === 0) {
+          if (empty) empty.style.display = "flex";
+          if (main) main.style.display = "none";
+        } else {
+          if (empty) empty.style.display = "none";
+          if (main) main.style.display = "flex";
+        }
+      };
+
+      window.generateReport = (type) => {
+        const shell = document.getElementById("reportPrintShell");
+        const title = document.getElementById("reportShellTitle");
+        const box = document.getElementById("reportShellDataBox");
+
+        if (!shell || !box) return;
+
+        shell.style.display = "block";
+        title.textContent = `SYSTEM REPORT: ${type.toUpperCase()} COMPILATION`;
+
+        let content = `====================================================================\n`;
+        content += `                     EDUREWARD ENTERPRISE REPORTS\n`;
+        content += `                 Report Type: ${type.toUpperCase()}\n`;
+        content += `                 Generated Date: ${new Date().toISOString().split('T')[0]}\n`;
+        content += `====================================================================\n\n`;
+
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const faculty = users.filter(u => u.role === "faculty" && u.status === "active");
+
+        if (type === "distribution") {
+          content += `SUMMARY: Total reward tokens distributed across approved staff.\n\n`;
+          content += `STAFF NAME                   EMAIL                    WALLET BALANCE\n`;
+          content += `--------------------------------------------------------------------\n`;
+          faculty.forEach(f => {
+            const nStr = f.name.padEnd(28, " ");
+            const eStr = f.email.padEnd(25, " ");
+            const wStr = `${f.rewardWallet || 0} Tokens`;
+            content += `${nStr} ${eStr} ${wStr}\n`;
+          });
+        } else if (type === "attendance") {
+          content += `SUMMARY: Punch logs and campus punctuality status.\n\n`;
+          content += `STAFF NAME                   DEPARTMENT            CHECK-IN    PUNCTUALITY\n`;
+          content += `--------------------------------------------------------------------\n`;
+          faculty.forEach(f => {
+            const isLate = f.name.length % 3 === 0;
+            const nStr = f.name.padEnd(28, " ");
+            const dStr = (f.department || "General").padEnd(21, " ");
+            const time = isLate ? "09:22 AM" : "08:50 AM";
+            const punct = isLate ? "LATE" : "ON TIME";
+            content += `${nStr} ${dStr} ${time}    ${punct}\n`;
+          });
+        } else if (type === "feedback") {
+          content += `SUMMARY: Aggregated ratings from students feedback evaluations.\n\n`;
+          const reviews = JSON.parse(localStorage.getItem("edureward_evaluations") || "[]");
+          if (reviews.length === 0) {
+            content += `No verified student evaluations logged in this cycle.\n`;
+          } else {
+            content += `INSTRUCTOR NAME              COURSE                SCORE    REMARKS\n`;
+            content += `--------------------------------------------------------------------\n`;
+            reviews.forEach(r => {
+              const score = ((r.teachingQuality + r.communication + r.punctuality + r.supportiveness + r.classroomMgmt + r.engagement) / 6).toFixed(1);
+              const nStr = r.facultyName.padEnd(28, " ");
+              const cStr = r.course.padEnd(21, " ");
+              content += `${nStr} ${cStr} ${score}/10   "${r.comment || 'Excellent'}"\n`;
+            });
+          }
+        } else if (type === "redemptions") {
+          content += `SUMMARY: Audited lists of claimed incentives benefits.\n\n`;
+          const redempts = JSON.parse(localStorage.getItem("edureward_redemptions") || "[]");
+          if (redempts.length === 0) {
+            content += `No incentive redemptions recorded.\n`;
+          } else {
+            content += `REQUEST ID     STAFF NAME               BENEFIT TYPE                 STATUS\n`;
+            content += `--------------------------------------------------------------------\n`;
+            redempts.forEach(r => {
+              const id = r.id.padEnd(14, " ");
+              const nStr = r.name.padEnd(24, " ");
+              const type = r.rewardType.padEnd(28, " ");
+              content += `${id} ${nStr} ${type} ${r.status.toUpperCase()}\n`;
+            });
+          }
+        }
+
+        content += `\n\n====================================================================\n`;
+        content += `                   Report End of Document [SECURE]\n`;
+        box.textContent = content;
+      };
+
+      // ========================================================================
+      // 15. MODULE 10: ADMIN PROFILE & PASSWORD SETTINGS UPDATE
+      // ========================================================================
+      const adminForm = document.getElementById("adminSettingsForm");
+      if (adminForm) {
+        adminForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("settingsName").value.trim();
+          const pass = document.getElementById("settingsPassword").value;
+
+          const activeSession = JSON.parse(localStorage.getItem("current_admin_session"));
+          if (activeSession) {
+            activeSession.name = name;
+            localStorage.setItem("current_admin_session", JSON.stringify(activeSession));
+
+            // Also check users database to update profile match
+            const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+            const idx = users.findIndex(u => u.email === "shubhampolist151104@gmail.com");
+            const hashedPass = (pass.length === 64) ? pass : await hashPassword(pass);
+
+            if (idx > -1) {
+              users[idx].name = name;
+              users[idx].password = hashedPass;
+            } else {
+              // Pre-create admin in users list too
+              users.push({
+                name: name,
+                email: "shubhampolist151104@gmail.com",
+                password: hashedPass,
+                role: "admin",
+                institution: "Streva University"
+              });
+            }
+            localStorage.setItem("edureward_users", JSON.stringify(users));
+
+            greetingName.textContent = name;
+            showToast("HR Administrator profile successfully updated!");
+            writeAdminLog("Profile settings changed", `Updated HR Administrator name to ${name} and updated credentials.`);
+          }
+        });
+      }
+
+      // ========================================================================
+      // 16. LOGOUT EVENT ROUTING
+      // ========================================================================
+      const handleLogout = (e) => {
+        e.preventDefault();
+        localStorage.removeItem("current_admin_session");
+        showToast("Logging out...", true);
+        setTimeout(() => {
+          window.location.href = "index.html#login";
+        }, 1000);
+      };
+
+      const logoutSidebar = document.getElementById("logoutSidebarBtn");
+      if (logoutSidebar) {
+        logoutSidebar.addEventListener("click", handleLogout);
+      }
+
+      const logoutHeader = document.getElementById("logoutHeaderBtn");
+      if (logoutHeader) {
+        logoutHeader.addEventListener("click", handleLogout);
+      }
+
+      // Mobile Hamburger Actions
+      const menuTrigger = document.getElementById("mobileNavTrigger");
+      const sidebarPanel = document.getElementById("dashboardSidebar");
+      if (menuTrigger && sidebarPanel) {
+        menuTrigger.addEventListener("click", () => {
+          sidebarPanel.classList.toggle("mobile-open");
+        });
+      }
+
+      // Init load calls
+      updateDashboardStats();
+
+    });
+  </script>
+</body>
+</html>

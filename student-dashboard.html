@@ -1,0 +1,3436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  
+  <title>EduReward — Premium Student Feedback Portal</title>
+  
+  <!-- Link global style.css for core theme variables -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* ========================================================================
+       STUDENT DASHBOARD SPECIFIC STYLES - PREMIUM 3-COLUMN EDITORIAL DESIGN
+       ======================================================================== */
+    
+    :root {
+      /* Palette based precisely on user screenshot */
+      --green-accent: #22C55E;
+      --green-glow: rgba(34, 197, 94, 0.15);
+      --teal-accent: #1D5C5A;
+      --teal-deep: #134E4A;
+      --lime-light: #C5E1A5;
+      --lime-accent: #BEF264;
+      
+      /* Light Mode Premium Editorial */
+      --dash-bg: #F9F9FB; /* Warm Ivory-grey background for middle column */
+      --dash-card-bg: #FFFFFF;
+      --dash-card-border: rgba(229, 231, 235, 0.8);
+      --dash-sidebar-bg: #FFFFFF; /* Pure white sidebar background */
+      --dash-right-bg: #134E4A; /* Deep teal right sidebar background */
+      
+      --text-main: #111827;
+      --text-sub: #4B5563;
+      --text-muted-dash: #9CA3AF;
+      --dash-gauge-track: #E5E7EB;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark Futuristic Premium Editorial */
+      --dash-bg: #0B0F19; /* Cyber-dark background */
+      --dash-card-bg: rgba(17, 24, 39, 0.7);
+      --dash-card-border: rgba(6, 182, 212, 0.15);
+      --dash-sidebar-bg: #111827; /* Deep slate left sidebar */
+      --dash-right-bg: #082F2F; /* Luxurious dark cyber-teal right sidebar */
+      
+      --text-main: #F9FAFB;
+      --text-sub: #D1D5DB;
+      --text-muted-dash: #6B7280;
+      --dash-gauge-track: #1F2937;
+    }
+
+    body {
+      background-color: var(--dash-bg) !important;
+      color: var(--text-main) !important;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* 3-Column Layout Wrapper */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 260px 1fr 340px;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* ==========================================
+       COLUMN 1: LEFT SIDEBAR (WHITE BACKGROUND)
+       ========================================== */
+    .left-sidebar {
+      background: var(--dash-sidebar-bg);
+      border-right: 1px solid var(--dash-card-border);
+      padding: 2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      box-sizing: border-box;
+      z-index: 10;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      padding-left: 0.5rem;
+    }
+
+    .logo-area .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--green-accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+    }
+
+    .logo-area .logo-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo-area .logo-text span {
+      color: var(--green-accent);
+    }
+
+    .sidebar-menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sidebar-item-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .sidebar-item-link:hover {
+      color: var(--green-accent);
+      background: rgba(34, 197, 94, 0.05);
+      transform: translateX(3px);
+    }
+
+    .sidebar-item-link i,
+    .sidebar-item-link svg {
+      width: 18px !important;
+      height: 18px !important;
+      flex-shrink: 0;
+    }
+
+    /* Vibrant Green Active Menu Item Capsule */
+    .sidebar-menu-list .active .sidebar-item-link {
+      background: var(--green-accent) !important;
+      color: #FFFFFF !important;
+      font-weight: 600;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.25);
+    }
+
+    .sidebar-menu-list .active .sidebar-item-link:hover {
+      transform: none;
+    }
+
+    .sidebar-menu-list .active .sidebar-item-link i,
+    .sidebar-menu-list .active .sidebar-item-link svg {
+      color: #FFFFFF !important;
+    }
+
+    .badge-count {
+      background: var(--green-accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-left: auto;
+    }
+
+    .badge-pro {
+      background: var(--lime-light);
+      color: #134E4A;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+      text-transform: uppercase;
+    }
+
+    /* Green Sidebar Premium CTA Card */
+    .sidebar-cta-box {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #4ADE80 100%);
+      border-radius: 20px;
+      padding: 1.25rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      margin-top: 1.5rem;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.15);
+    }
+
+    .sidebar-cta-box h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-cta-box p {
+      margin: 0 0 1rem 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-cta-btn {
+      background: var(--lime-light);
+      border: none;
+      color: #134E4A;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-cta-btn:hover {
+      background: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    /* Laptop and Mug Illustration inside Sidebar CTA Card */
+    .sidebar-cta-illustration {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 70px;
+      height: 70px;
+      opacity: 0.18;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .logout-item {
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .logout-item a {
+      color: #EF4444;
+    }
+
+    .logout-item a:hover {
+      background: rgba(239, 68, 68, 0.05);
+      color: #DC2626;
+    }
+
+    /* ==================================================
+       COLUMN 2: MIDDLE MAIN CONTENT (WARM IVORY BACKGROUND)
+       ================================================== */
+    .middle-content-area {
+      background: var(--dash-bg);
+      padding: 2rem 2.25rem;
+      overflow-y: auto;
+      height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Content Header Section */
+    .content-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .student-greetings h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .student-greetings p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Custom Pill Search Bar */
+    .search-pill-box {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 99px;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      width: 260px;
+      height: 40px;
+      transition: all 0.3s ease;
+    }
+
+    .search-pill-box:focus-within {
+      border-color: var(--green-accent);
+      box-shadow: 0 0 10px var(--green-glow);
+      width: 300px;
+    }
+
+    .search-pill-box i,
+    .search-pill-box svg {
+      color: var(--text-muted-dash);
+      width: 16px;
+      height: 16px;
+      margin-right: 0.5rem;
+    }
+
+    .search-pill-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      width: 100%;
+      padding: 0;
+    }
+
+    /* Minimal Circular Action Buttons */
+    .circle-action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: all 0.3s ease;
+      position: relative;
+      outline: none;
+      padding: 0;
+    }
+
+    .circle-action-btn:hover {
+      color: var(--green-accent);
+      border-color: var(--green-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .logout-action-btn:hover {
+      color: #EF4444 !important;
+      border-color: rgba(239, 68, 68, 0.4) !important;
+      box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1) !important;
+    }
+
+    .circle-action-btn i,
+    .circle-action-btn svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .circle-action-btn .btn-badge-dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      border: 2px solid var(--dash-card-bg);
+    }
+
+    .sun-icon { display: block; }
+    .moon-icon { display: none; }
+    [data-theme="dark"] .sun-icon { display: none; }
+    [data-theme="dark"] .moon-icon { display: block; }
+
+    /* Dynamic View Section Wrapper */
+    .dashboard-view-box {
+      display: none;
+      animation: viewFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dashboard-view-box.active-view-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       SUB-VIEW: HOME
+       ========================================== */
+    
+    /* Orange-Red Gradient Hero Banner */
+    .green-hero-banner {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 24px;
+      padding: 2.25rem;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.12);
+    }
+
+    .hero-banner-content {
+      max-width: 60%;
+      z-index: 2;
+    }
+
+    .hero-banner-content .tag-label {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-banner-content h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-banner-content p {
+      margin: 0 0 1.5rem 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .hero-action-btn {
+      background: var(--lime-light);
+      color: #134E4A;
+      border: none;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .hero-action-btn:hover {
+      background: #FFFFFF;
+      transform: scale(1.03);
+    }
+
+    /* CSS/SVG Student Vector Illustration */
+    .hero-student-vector {
+      position: relative;
+      width: 180px;
+      height: 160px;
+      z-index: 2;
+    }
+
+    /* Pedagogical Metric Circular Categories */
+    .metric-categories-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .section-title-dash {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .metric-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+
+    .category-circle-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .category-circle-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .category-circle-wrapper {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s ease;
+    }
+
+    .category-circle-card:hover .category-circle-wrapper {
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .category-circle-wrapper i,
+    .category-circle-wrapper svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .category-circle-card span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Pending Evaluations Grid (Featured Course style) */
+    .active-surveys-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .active-surveys-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .active-surveys-header .see-all-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-accent);
+      text-decoration: none;
+    }
+
+    .active-surveys-header .see-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .active-surveys-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* Teal Pending Card */
+    .survey-card-teal {
+      background: var(--teal-accent);
+      border-radius: 20px;
+      padding: 1.5rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 170px;
+      box-shadow: 0 8px 20px rgba(29, 92, 90, 0.1);
+    }
+
+    /* Lime Pending Card */
+    .survey-card-lime {
+      background: var(--lime-light);
+      border-radius: 20px;
+      padding: 1.5rem;
+      color: #134E4A;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 170px;
+      box-shadow: 0 8px 20px rgba(197, 225, 165, 0.15);
+    }
+
+    .survey-card-header .survey-tag {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .survey-card-teal .survey-tag { background: rgba(255, 255, 255, 0.15); color: #FFFFFF; }
+    .survey-card-lime .survey-tag { background: rgba(19, 78, 74, 0.08); color: #134E4A; }
+
+    .survey-card-header h3 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .survey-card-header p {
+      margin: 0;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .survey-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .survey-card-reward {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .survey-card-reward span {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.8;
+      display: block;
+    }
+
+    .survey-card-btn {
+      background: #111827;
+      color: #FFFFFF;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .survey-card-teal .survey-card-btn {
+      background: #FFFFFF;
+      color: var(--teal-deep);
+    }
+
+    .survey-card-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Mock Card Art Line Design */
+    .survey-card-art {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 100px;
+      height: 100px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    /* Continue Evaluation / Recent Activity wide card */
+    .recent-activity-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .activity-wide-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .activity-wide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.03);
+      border-color: var(--green-accent);
+    }
+
+    .activity-wide-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    .activity-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(29, 92, 90, 0.08);
+      color: var(--teal-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .activity-icon-box i,
+    .activity-icon-box svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .activity-text-info h4 {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .activity-text-info p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .activity-progress-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 160px;
+      flex-shrink: 0;
+    }
+
+    .activity-progress-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 10px;
+      background: var(--dash-gauge-track);
+      overflow: hidden;
+    }
+
+    .activity-progress-fill {
+      height: 100%;
+      background: var(--lime-light);
+      border-radius: 10px;
+      width: 58%;
+    }
+
+    .activity-progress-percent {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      width: 30px;
+      text-align: right;
+    }
+
+    .activity-caret-box {
+      color: var(--text-muted-dash);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activity-caret-box i,
+    .activity-caret-box svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    /* ==========================================
+       SUB-VIEWS IMPLEMENTED WITHIN THE MAIN COLUMN
+       ========================================== */
+    .dashboard-panel {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 24px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .panel-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--dash-card-border);
+      padding-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0 0 0.25rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-header p {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin: 0;
+    }
+
+    .panel-header-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.05);
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel-header-icon i,
+    .panel-header-icon svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    /* Sliders evaluations matrix grid */
+    .evaluation-matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
+      row-gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .rating-slider-box {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .slider-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-info h5 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .slider-score {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--green-accent);
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .range-slider-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .custom-range-input {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 5px;
+      background: var(--dash-gauge-track);
+      outline: none;
+    }
+
+    .custom-range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+      transition: transform 0.1s ease;
+    }
+
+    .custom-range-input::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    .slider-labels-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--text-muted-dash);
+    }
+
+    /* Submit Evaluation Button */
+    .btn-submit-eval {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #4ADE80 100%);
+      border: none;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.85rem 1.75rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      align-self: flex-start;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+    }
+
+    .btn-submit-eval:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-submit-eval i,
+    .btn-submit-eval svg {
+      width: 16px !important;
+      height: 16px !important;
+    }
+
+    /* Empty states card */
+    .empty-state-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--dash-bg);
+      border: 1px dashed var(--dash-card-border);
+      border-radius: 20px;
+      gap: 1.25rem;
+    }
+
+    .empty-icon-shell {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.05);
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-icon-shell i,
+    .empty-icon-shell svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    .empty-state-card h4 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .empty-state-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      max-width: 300px;
+      line-height: 1.4;
+    }
+
+    /* Ratings View layout */
+    .ratings-active-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr;
+      gap: 2.25rem;
+    }
+
+    .ratings-gauge-wrapper {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Radial Score Gauge Arc */
+    .radial-gauge-container {
+      position: relative;
+      width: 170px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gauge-bg-arc {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 10px solid var(--dash-gauge-track);
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+      transform: rotate(-135deg);
+    }
+
+    .gauge-fill-arc {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 10px solid var(--green-accent);
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+      transform: rotate(-135deg);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gauge-center-text {
+      position: absolute;
+      bottom: 5px;
+      text-align: center;
+    }
+
+    .gauge-score {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .gauge-label {
+      font-size: 0.7rem;
+      color: var(--text-muted-dash);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 2px 0 0 0;
+    }
+
+    .ratings-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .rating-metric-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .metric-info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .metric-bar-container {
+      height: 6px;
+      background: var(--dash-gauge-track);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--green-accent), var(--lime-light));
+      border-radius: 10px;
+      width: 0%;
+      transition: width 1s ease-out;
+    }
+
+    /* Timeline Section for History View */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--dash-card-border);
+    }
+
+    .timeline-node {
+      position: relative;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .timeline-node:hover {
+      border-color: var(--green-accent);
+      transform: translateX(4px);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -23px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      border: 3px solid var(--dash-card-bg);
+      box-shadow: 0 0 8px var(--green-accent);
+    }
+
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .node-title-box h4 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .node-title-box span {
+      font-size: 0.75rem;
+      color: var(--text-muted-dash);
+    }
+
+    .node-status-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.08);
+      color: #F59E0B;
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      text-transform: uppercase;
+    }
+
+    .node-scores-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .score-badge-mini {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .score-badge-mini span {
+      color: var(--green-accent);
+      font-weight: 800;
+    }
+
+    .node-comment {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      background: var(--dash-card-bg);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--green-accent);
+      margin: 0;
+    }
+
+    .node-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .node-action-link {
+      background: none;
+      border: none;
+      color: var(--text-muted-dash);
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.2s ease;
+      padding: 0;
+    }
+
+    .node-action-link:hover {
+      color: #EF4444;
+    }
+
+    .node-action-link i,
+    .node-action-link svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Suggestions view custom fields */
+    .priority-toggles {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .priority-pill {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      padding: 0.45rem 1.1rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: all 0.2s ease;
+    }
+
+    .priority-pill.active-priority {
+      background: var(--green-glow);
+      border-color: var(--green-accent);
+      color: var(--green-accent);
+      box-shadow: 0 0 8px var(--green-glow);
+    }
+
+    .form-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .form-checkbox-row input {
+      display: none;
+    }
+
+    .checkbox-dash {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--dash-card-border);
+      border-radius: 4px;
+      background: var(--dash-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .form-checkbox-row input:checked ~ .checkbox-dash {
+      background: var(--green-accent);
+      border-color: var(--green-accent);
+    }
+
+    .checkbox-dash::after {
+      content: '✓';
+      font-size: 0.6rem;
+      font-weight: 800;
+    }
+
+    /* Reward flowchart view */
+    .workflow-map-container {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 2.25rem 1.5rem;
+      position: relative;
+    }
+
+    .workflow-nodes-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+      gap: 1rem;
+    }
+
+    .workflow-node-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem 0.75rem;
+      width: 22%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .workflow-node-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--green-accent);
+      box-shadow: 0 6px 18px var(--green-glow);
+    }
+
+    .workflow-node-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green-glow);
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem auto;
+    }
+
+    .workflow-node-icon i,
+    .workflow-node-icon svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .workflow-node-card h5 {
+      margin: 0 0 0.35rem 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .workflow-node-card p {
+      margin: 0;
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .workflow-line-svg {
+      position: absolute;
+      top: 40px;
+      left: 50px;
+      right: 50px;
+      height: 10px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Notifications Node */
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .notif-node {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .notif-node:hover {
+      border-color: var(--green-accent);
+    }
+
+    .notif-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green-glow);
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-avatar i,
+    .notif-avatar svg {
+      width: 14px !important;
+      height: 14px !important;
+    }
+
+    .notif-info h5 {
+      margin: 0 0 0.15rem 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .notif-info p {
+      margin: 0 0 0.35rem 0;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .notif-info span {
+      font-size: 0.65rem;
+      color: var(--text-muted-dash);
+    }
+
+    /* ==========================================
+       COLUMN 3: RIGHT SIDEBAR (DEEP TEAL)
+       ========================================== */
+    .right-sidebar-panel {
+      background: var(--dash-right-bg);
+      padding: 2.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      box-sizing: border-box;
+      color: #FFFFFF;
+      overflow-y: auto;
+      transition: background-color 0.4s ease;
+    }
+
+    .right-sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .right-sidebar-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Dropdown white pill */
+    .weekly-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+    }
+
+    .weekly-pill i,
+    .weekly-pill svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* White Stats Card */
+    .participation-stats-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 1.5rem;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: 0 10px 25px rgba(19, 78, 74, 0.2);
+    }
+
+    /* Semicircular SVG Gauge for right panel */
+    .svg-gauge-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .svg-gauge-graphic {
+      width: 180px;
+      height: 100px;
+    }
+
+    .svg-gauge-center {
+      position: absolute;
+      bottom: 0px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .svg-gauge-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1;
+    }
+
+    .svg-gauge-unit {
+      font-size: 0.7rem;
+      color: #6B7280;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    /* Legend Row styling */
+    .gauge-legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #6B7280;
+    }
+
+    .legend-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.red { background: #EF4444; }
+    .legend-dot.yellow { background: #BEF264; }
+    .legend-dot.teal { background: #134E4A; }
+
+    /* Right sidebar stats rows */
+    .participation-rows-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid #E5E7EB;
+      padding-top: 1.25rem;
+    }
+
+    .participation-score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: #F9F9FB;
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      border: 1px solid #F3F4F6;
+    }
+
+    .row-icon-capsule {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(19, 78, 74, 0.05);
+      color: #134E4A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-icon-capsule i,
+    .row-icon-capsule svg {
+      width: 16px !important;
+      height: 16px !important;
+    }
+
+    .row-text-block {
+      flex: 1;
+    }
+
+    .row-text-block h4 {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .row-text-block p {
+      margin: 2px 0 0 0;
+      font-size: 0.68rem;
+      color: #6B7280;
+    }
+
+    .row-score-badge {
+      background: var(--lime-light);
+      color: #134E4A;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* Botanical Vector CSS Graphic Scene */
+    .botanical-graphic-scene {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 150px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.75rem;
+    }
+
+    .garden-leaves {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      position: relative;
+      bottom: -10px;
+    }
+
+    .leaf-pot {
+      width: 36px;
+      height: 36px;
+      background: #D97706;
+      border-radius: 6px 6px 12px 12px;
+      position: relative;
+    }
+
+    .leaf-pot::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 6px;
+      width: 24px;
+      height: 30px;
+      background: #059669;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .leaf-pot.pot2 {
+      width: 28px;
+      height: 28px;
+      background: #B45309;
+    }
+
+    .leaf-pot.pot2::before {
+      top: -24px;
+      left: 4px;
+      width: 20px;
+      height: 24px;
+      background: #34D399;
+    }
+
+    .botanical-girl-wrapper {
+      position: relative;
+      right: 0;
+      bottom: -10px;
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @media (max-width: 1200px) {
+      .dashboard-container {
+        grid-template-columns: 240px 1fr;
+      }
+      .right-sidebar-panel {
+        display: none; /* Hide progress panel on small screens */
+      }
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      .left-sidebar {
+        display: none; /* In a production setup, we would implement a hamburger sliding drawer */
+      }
+    }
+
+    /* Sleek Custom Toast Component */
+    .dash-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--dash-card-bg);
+      border: 1px solid var(--green-accent);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 10001;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dash-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon-shell {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast-icon-shell i,
+    .toast-icon-shell svg {
+      width: 14px !important;
+      height: 14px !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- ==================================================
+         COLUMN 1: LEFT SIDEBAR (WHITE BACKGROUND)
+         ================================================== -->
+    <aside class="left-sidebar">
+      
+      <div class="sidebar-top-group">
+        <!-- Logo Area -->
+        <div class="logo-area">
+          <div class="logo-icon"><i data-lucide="award"></i></div>
+          <a href="#" class="logo-text">Edu<span>Reward</span></a>
+        </div>
+
+        <!-- Sidebar Navigation List -->
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-item active" data-view="home">
+            <a class="sidebar-item-link"><i data-lucide="layout-dashboard"></i> Dashboard Home</a>
+          </li>
+          <li class="sidebar-item" data-view="feedback">
+            <a class="sidebar-item-link"><i data-lucide="heart-handshake"></i> Give Feedback</a>
+          </li>
+          <li class="sidebar-item" data-view="ratings">
+            <a class="sidebar-item-link"><i data-lucide="trending-up"></i> Faculty Ratings</a>
+          </li>
+          <li class="sidebar-item" data-view="history">
+            <a class="sidebar-item-link"><i data-lucide="history"></i> Feedback History</a>
+          </li>
+          <li class="sidebar-item" data-view="suggestions">
+            <a class="sidebar-item-link">
+              <i data-lucide="message-square"></i> Suggestions
+              <span class="badge-count" id="suggBadge">0</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="notifications">
+            <a class="sidebar-item-link">
+              <i data-lucide="bell-ring"></i> Notifications
+              <span class="badge-count" id="notifBadge">0</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="awareness">
+            <a class="sidebar-item-link"><i data-lucide="award"></i> Reward Awareness <span class="badge-pro">PRO</span></a>
+          </li>
+          <li class="sidebar-item" data-view="settings">
+            <a class="sidebar-item-link"><i data-lucide="settings"></i> Profile Settings</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-bottom-group">
+        <!-- Green CTA Card -->
+        <div class="sidebar-cta-box">
+          <h4>Earn Reward Tokens</h4>
+          <p>Rate your faculty to help outstanding teachers unlock campus perks.</p>
+          <button class="sidebar-cta-btn" id="explorePerksBtn">Explore Perks</button>
+          
+          <!-- Desk SVG Workspace illustration inside CTA -->
+          <svg class="sidebar-cta-illustration" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="60" width="70" height="5" rx="2" fill="white"/>
+            <rect x="25" y="30" width="30" height="30" rx="2" fill="white"/>
+            <circle cx="65" cy="50" r="10" fill="white"/>
+            <line x1="65" y1="60" x2="65" y2="70" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Logout Item -->
+        <div class="sidebar-menu-list">
+          <li class="sidebar-item logout-item" id="logoutSidebarBtn">
+            <a class="sidebar-item-link"><i data-lucide="log-out"></i> Log Out</a>
+          </li>
+        </div>
+      </div>
+      
+    </aside>
+
+    <!-- ==================================================
+         COLUMN 2: MIDDLE MAIN CONTENT (WARM IVORY BACKGROUND)
+         ================================================== -->
+    <main class="middle-content-area">
+      
+      <!-- Top Content Header Row -->
+      <section class="content-header-row">
+        <div class="student-greetings">
+          <p>Welcome Back!</p>
+          <h1 id="profileFullName">Syed Roni</h1>
+        </div>
+
+        <div class="header-actions-group">
+          <!-- Search box pill -->
+          <div class="search-pill-box">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search courses, instructors...">
+          </div>
+
+          <!-- Theme switcher circular button -->
+          <button class="circle-action-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Theme">
+            <i data-lucide="sun" class="sun-icon"></i>
+            <i data-lucide="moon" class="moon-icon"></i>
+          </button>
+
+          <!-- Notifications trigger circular button -->
+          <button class="circle-action-btn" id="notifDropdownTrigger" aria-label="Notifications" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="btn-badge-dot" id="notifBadgeCount" style="display: none;"></span>
+          </button>
+
+          <!-- Logout circular button -->
+          <button class="circle-action-btn logout-action-btn" id="logoutHeaderBtn" aria-label="Log Out" title="Log Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- DYNAMIC VIEWS BLOCK -->
+      
+      <!-- ================= VIEW 1: HOME VIEW ================= -->
+      <div class="dashboard-view-box active-view-box" id="view-home">
+        
+        <!-- Light green hero banner -->
+        <div class="green-hero-banner">
+          <div class="hero-banner-content">
+            <span class="tag-label">AI-Powered Platform</span>
+            <h2>Evaluate Faculty <br>Shape Academic Excellence</h2>
+            <p>Your secure constructive evaluations feed our automated merit system, generating rewards for outstanding instructors.</p>
+            <button class="hero-action-btn" id="bannerEvalBtn">Evaluate Now</button>
+          </div>
+
+          <!-- SVG Student illustrations -->
+          <div class="hero-student-vector">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+              <circle cx="60" cy="50" r="30" fill="rgba(255,255,255,0.15)"/>
+              <!-- Student vector body details -->
+              <path d="M 30,110 C 30,85 45,75 60,75 C 75,75 90,85 90,110 Z" fill="#FFFFFF" opacity="0.95"/>
+              <circle cx="60" cy="45" r="16" fill="#FFFFFF"/>
+              <!-- Spectacles details -->
+              <rect x="50" y="40" width="8" height="6" rx="1" stroke="#22C55E" stroke-width="2" fill="none"/>
+              <rect x="62" y="40" width="8" height="6" rx="1" stroke="#22C55E" stroke-width="2" fill="none"/>
+              <line x1="58" y1="43" x2="62" y2="43" stroke="#22C55E" stroke-width="2"/>
+              <!-- Dynamic analytics bars floating -->
+              <rect x="10" y="20" width="10" height="25" rx="2" fill="#BEF264"/>
+              <rect x="95" y="40" width="12" height="35" rx="2" fill="#BEF264"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Metric categories list -->
+        <div class="metric-categories-section">
+          <h4 class="section-title-dash">Evaluation Metrics</h4>
+          <div class="metric-categories-grid">
+            
+            <div class="category-circle-card" data-metric="tq">
+              <div class="category-circle-wrapper" style="background: #ECFEFF; color: #06B6D4;"><i data-lucide="code-2"></i></div>
+              <span>Teaching Quality</span>
+            </div>
+
+            <div class="category-circle-card" data-metric="cs">
+              <div class="category-circle-wrapper" style="background: #FFF7ED; color: #F97316;"><i data-lucide="message-square"></i></div>
+              <span>Communication</span>
+            </div>
+
+            <div class="category-circle-card" data-metric="pr">
+              <div class="category-circle-wrapper" style="background: #F5F3FF; color: #8B5CF6;"><i data-lucide="clock"></i></div>
+              <span>Punctuality</span>
+            </div>
+
+            <div class="category-circle-card" data-metric="sm">
+              <div class="category-circle-wrapper" style="background: #F0FDF4; color: #22C55E;"><i data-lucide="heart-handshake"></i></div>
+              <span>Supportiveness</span>
+            </div>
+
+            <div class="category-circle-card" data-metric="cm">
+              <div class="category-circle-wrapper" style="background: #FEFCE8; color: #EAB308;"><i data-lucide="graduation-cap"></i></div>
+              <span>Management</span>
+            </div>
+
+            <div class="category-circle-card" data-metric="se">
+              <div class="category-circle-wrapper" style="background: #FDF2F8; color: #EC4899;"><i data-lucide="users"></i></div>
+              <span>Engagement</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Pending evaluations list -->
+        <div class="active-surveys-section">
+          <div class="active-surveys-header">
+            <h4 class="section-title-dash">Pending Feedback Surveys</h4>
+            <a class="see-all-link" id="homeSeeAllSurveys">See All</a>
+          </div>
+
+          <div class="active-surveys-grid" id="pendingSurveysGrid">
+            
+          </div>
+        </div>
+
+        <!-- Recent activity layout -->
+        <div class="recent-activity-section">
+          <h4 class="section-title-dash">Recent Assessment Activity</h4>
+          <div class="activity-wide-card" id="homeRecentActivityCard">
+            <div class="activity-wide-left">
+              <div class="activity-icon-box">
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <div class="activity-text-info">
+                <h4 id="activityTitleText">No Submissions Recorded Yet</h4>
+                <p id="activitySubtitleText">Submit evaluations to start earning platform reward points.</p>
+              </div>
+            </div>
+
+            <div class="activity-progress-container">
+              <div class="activity-progress-bar">
+                <div class="activity-progress-fill" id="activityProgressFill" style="width: 0%;"></div>
+              </div>
+              <span class="activity-progress-percent" id="activityProgressPercent">0%</span>
+            </div>
+
+            <div class="activity-caret-box">
+              <i data-lucide="chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= VIEW 2: EVALUATE FACULTY FORM ================= -->
+      <div class="dashboard-view-box" id="view-feedback">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Submit Faculty Assessment</h2>
+              <p>Score each pedagogical metric objective. All submissions are processed securely and anonymously.</p>
+            </div>
+            <div class="panel-header-icon"><i data-lucide="heart-handshake"></i></div>
+          </div>
+
+          <form class="feedback-form" id="facultyFeedbackForm">
+            <!-- Faculty details selects -->
+            <div class="form-group-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="evalFaculty" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Select Faculty Instructor</label>
+                <select id="evalFaculty" required style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+                  <option value="" disabled selected hidden>Choose Faculty member</option>
+                </select>
+              </div>
+
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="evalSubject" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Select Course Subject</label>
+                <select id="evalSubject" required style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+                  <option value="" disabled selected hidden>Choose Academic Course</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Futuristic Evaluation Range Sliders -->
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+              <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Pedagogical Performance Scoring</label>
+              
+              <div class="evaluation-matrix-grid">
+                
+                <!-- Teaching Quality -->
+                <div class="rating-slider-box">
+                  <div class="slider-info">
+                    <h5>Teaching Quality</h5>
+                    <span class="slider-score" id="scoreVal-tq">7</span>
+                  </div>
+                  <div class="range-slider-container">
+                    <input type="range" min="1" max="10" value="7" class="custom-range-input" id="slider-tq" name="tq">
+                  </div>
+                  <div class="slider-labels-row">
+                    <span>Needs Improvement</span>
+                    <span>Outstanding</span>
+                  </div>
+                </div>
+
+                <!-- Communication -->
+                <div class="rating-slider-box">
+                  <div class="slider-info">
+                    <h5>Communication Skills</h5>
+                    <span class="slider-score" id="scoreVal-cs">8</span>
+                  </div>
+                  <div class="range-slider-container">
+                    <input type="range" min="1" max="10" value="8" class="custom-range-input" id="slider-cs" name="cs">
+                  </div>
+                  <div class="slider-labels-row">
+                    <span>Needs Clarity</span>
+                    <span>Highly Articulate</span>
+                  </div>
+                </div>
+
+                <!-- Punctuality -->
+                <div class="rating-slider-box">
+                  <div class="slider-info">
+                    <h5>Punctuality & Presence</h5>
+                    <span class="slider-score" id="scoreVal-pr">9</span>
+                  </div>
+                  <div class="range-slider-container">
+                    <input type="range" min="1" max="10" value="9" class="custom-range-input" id="slider-pr" name="pr">
+                  </div>
+                  <div class="slider-labels-row">
+                    <span>Inconsistent</span>
+                    <span>Always Prompt</span>
+                  </div>
+                </div>
+
+                <!-- Supportiveness -->
+                <div class="rating-slider-box">
+                  <div class="slider-info">
+                    <h5>Supportiveness & Guidance</h5>
+                    <span class="slider-score" id="scoreVal-sm">8</span>
+                  </div>
+                  <div class="range-slider-container">
+                    <input type="range" min="1" max="10" value="8" class="custom-range-input" id="slider-sm" name="sm">
+                  </div>
+                  <div class="slider-labels-row">
+                    <span>Unsupportive</span>
+                    <span>Extremely Supportive</span>
+                  </div>
+                </div>
+
+                <!-- Classroom Management -->
+                <div class="rating-slider-box">
+                  <div class="slider-info">
+                    <h5>Classroom Management</h5>
+                    <span class="slider-score" id="scoreVal-cm">7</span>
+                  </div>
+                  <div class="range-slider-container">
+                    <input type="range" min="1" max="10" value="7" class="custom-range-input" id="slider-cm" name="cm">
+                  </div>
+                  <div class="slider-labels-row">
+                    <span>Disorganized</span>
+                    <span>Highly Structured</span>
+                  </div>
+                </div>
+
+                <!-- Student Engagement -->
+                <div class="rating-slider-box">
+                  <div class="slider-info">
+                    <h5>Student Engagement</h5>
+                    <span class="slider-score" id="scoreVal-se">8</span>
+                  </div>
+                  <div class="range-slider-container">
+                    <input type="range" min="1" max="10" value="8" class="custom-range-input" id="slider-se" name="se">
+                  </div>
+                  <div class="slider-labels-row">
+                    <span>Passive Class</span>
+                    <span>Highly Inspiring</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Optional constructive comments -->
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+              <label for="evalComments" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Constructive Feedback Comments (Optional)</label>
+              <textarea id="evalComments" rows="3" placeholder="Provide objective feedback highlights, syllabus comments, or observations..." style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-eval" style="margin-top: 1.25rem;">
+              <i data-lucide="shield-check"></i> Submit Secure Evaluation
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 3: FACULTY RATINGS VIEW ================= -->
+      <div class="dashboard-view-box" id="view-ratings">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Faculty Performance Analytics</h2>
+              <p>Detailed performance benchmarks calculated dynamically from accumulated student surveys.</p>
+            </div>
+            <div class="panel-header-icon" style="color: var(--teal-accent);"><i data-lucide="trending-up"></i></div>
+          </div>
+
+          <!-- Empty ratings screen -->
+          <div class="empty-state-card" id="ratingsEmptyState">
+            <div class="empty-icon-shell"><i data-lucide="bar-chart-2"></i></div>
+            <div>
+              <h4>No Verified Evaluations Yet</h4>
+              <p>Your performance trends will register here once you submit faculty feedback entries.</p>
+            </div>
+            <button class="btn-submit-eval goto-feedback-btn"><i data-lucide="heart-handshake"></i> Start Evaluating Faculty</button>
+          </div>
+
+          <!-- Active Ratings panel -->
+          <div class="ratings-active-grid" id="ratingsActivePanel" style="display: none;">
+            
+            <div class="ratings-gauge-wrapper">
+              <div class="radial-gauge-container">
+                <div class="gauge-bg-arc"></div>
+                <div class="gauge-fill-arc" id="gaugeFillElement"></div>
+                <div class="gauge-center-text">
+                  <span class="gauge-score" id="gaugeTotalScore">7.8</span>
+                  <p class="gauge-label">Avg Quality Score</p>
+                </div>
+              </div>
+              <h5 style="margin: 1rem 0 0.25rem 0; font-size: 0.9rem; font-weight: 700; color: var(--text-main);">Excellent Quotient</h5>
+              <p style="font-size: 0.7rem; color: var(--text-sub); text-align: center; margin: 0; max-width: 180px;">Average rating score calculated across submitted assessments.</p>
+            </div>
+
+            <!-- Metrics breakdown list -->
+            <div class="ratings-breakdown-list">
+              <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 700; color: var(--text-main);">Performance Metric Breakdown</h4>
+              
+              <div class="rating-metric-row">
+                <div class="metric-info-row">
+                  <span>Teaching Quality</span>
+                  <span id="breakdown-score-tq">7.5 / 10</span>
+                </div>
+                <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="breakdown-fill-tq"></div>
+                </div>
+              </div>
+
+              <div class="rating-metric-row">
+                <div class="metric-info-row">
+                  <span>Communication Skills</span>
+                  <span id="breakdown-score-cs">8.0 / 10</span>
+                </div>
+                <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="breakdown-fill-cs"></div>
+                </div>
+              </div>
+
+              <div class="rating-metric-row">
+                <div class="metric-info-row">
+                  <span>Punctuality & Reliability</span>
+                  <span id="breakdown-score-pr">9.0 / 10</span>
+                </div>
+                <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="breakdown-fill-pr"></div>
+                </div>
+              </div>
+
+              <div class="rating-metric-row">
+                <div class="metric-info-row">
+                  <span>Supportiveness & Mentorship</span>
+                  <span id="breakdown-score-sm">8.2 / 10</span>
+                </div>
+                <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="breakdown-fill-sm"></div>
+                </div>
+              </div>
+
+              <div class="rating-metric-row">
+                <div class="metric-info-row">
+                  <span>Classroom Management</span>
+                  <span id="breakdown-score-cm">7.0 / 10</span>
+                </div>
+                <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="breakdown-fill-cm"></div>
+                </div>
+              </div>
+
+              <div class="rating-metric-row">
+                <div class="metric-info-row">
+                  <span>Student Engagement</span>
+                  <span id="breakdown-score-se">8.1 / 10</span>
+                </div>
+                <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="breakdown-fill-se"></div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 4: FEEDBACK HISTORY VIEW ================= -->
+      <div class="dashboard-view-box" id="view-history">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Feedback History Log</h2>
+              <p>Review and audit all secure evaluations you have submitted previously.</p>
+            </div>
+            <div class="panel-header-icon" style="color: var(--teal-accent);"><i data-lucide="history"></i></div>
+          </div>
+
+          <!-- Empty history timeline -->
+          <div class="empty-state-card" id="historyEmptyState">
+            <div class="empty-icon-shell"><i data-lucide="clock"></i></div>
+            <div>
+              <h4>No Evaluations Recorded</h4>
+              <p>Your timeline logs will list submitted surveys chronologically.</p>
+            </div>
+            <button class="btn-submit-eval goto-feedback-btn"><i data-lucide="heart-handshake"></i> Give First Feedback</button>
+          </div>
+
+          <!-- Active history timeline -->
+          <div class="timeline-container" id="historyTimelinePanel" style="display: none;">
+            <!-- Loaded Dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 5: SUGGESTIONS VIEW ================= -->
+      <div class="dashboard-view-box" id="view-suggestions">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Submit Classroom Suggestions</h2>
+              <p>Submit classroom equipment requests, scheduling issues, or support requests to administration.</p>
+            </div>
+            <div class="panel-header-icon" style="color: #F59E0B;"><i data-lucide="message-square"></i></div>
+          </div>
+
+          <form class="feedback-form" id="suggestionForm" onsubmit="event.preventDefault();">
+            <div class="form-group-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="suggCategory" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Suggestion Category</label>
+                <select id="suggCategory" required style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+                  <option value="" disabled selected hidden>Choose Category</option>
+                  <option value="facilities">Classroom Facilities & Equipment</option>
+                  <option value="curriculum">Course Content & Materials Query</option>
+                  <option value="schedule">Scheduling Conflict & Timing Issue</option>
+                  <option value="mentoring">Academic Support & Tutoring Request</option>
+                </select>
+              </div>
+
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Priority Level</label>
+                <div class="priority-toggles">
+                  <div class="priority-pill active-priority" data-priority="low">Low</div>
+                  <div class="priority-pill" data-priority="medium">Medium</div>
+                  <div class="priority-pill" data-priority="high">High</div>
+                </div>
+                <input type="hidden" id="suggPriority" value="low">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Describe Your Suggestion / Request</label>
+              <textarea id="suggMessage" rows="4" required placeholder="Describe your request or details of the classroom concern in full to help HR effectively review..." style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none; resize: vertical;"></textarea>
+            </div>
+
+            <div class="form-group-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; gap: 1rem; flex-wrap: wrap;">
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="suggFile" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Attach screenshot / photo (Optional)</label>
+                <input type="file" id="suggFile" style="font-size: 0.8rem; color: var(--text-sub);">
+              </div>
+
+              <label class="form-checkbox-row">
+                <input type="checkbox" id="suggAnonymous">
+                <span class="checkbox-dash"></span>
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-sub);">Submit anonymously to administration</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-submit-eval" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); margin-top: 1.25rem;">
+              <i data-lucide="send"></i> Submit Ticket
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 6: NOTIFICATIONS VIEW ================= -->
+      <div class="dashboard-view-box" id="view-notifications">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Notifications & Inbox Messages</h2>
+              <p>Campus announcements and system logs regarding your feedback tickets.</p>
+            </div>
+            <div class="panel-header-icon" style="color: var(--green-accent);"><i data-lucide="bell"></i></div>
+          </div>
+
+          <!-- Empty notifications -->
+          <div class="empty-state-card" id="notifEmptyState">
+            <div class="empty-icon-shell"><i data-lucide="bell-off"></i></div>
+            <div>
+              <h4>Your Inbox is Empty</h4>
+              <p>No new administrative alerts or review approvals received at this time.</p>
+            </div>
+          </div>
+
+          <!-- Active notifications list -->
+          <div class="notif-list" id="notifActivePanel" style="display: none;">
+            <!-- Loaded dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 7: REWARD AWARENESS VIEW ================= -->
+      <div class="dashboard-view-box" id="view-awareness">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>How Faculty Incentives Work</h2>
+              <p>Understand the transparency loop. Your feedback coordinates monthly incentives for excellent teachers.</p>
+            </div>
+            <div class="panel-header-icon" style="color: var(--green-accent);"><i data-lucide="award"></i></div>
+          </div>
+
+          <!-- Flowchart map container -->
+          <div class="workflow-map-container">
+            <div class="workflow-line-svg">
+              <svg viewBox="0 0 600 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                <path d="M 50 10 L 550 10" stroke="var(--dash-card-border)" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="50" cy="10" r="4" fill="var(--green-accent)"/>
+                <circle cx="216" cy="10" r="4" fill="var(--green-accent)"/>
+                <circle cx="383" cy="10" r="4" fill="var(--green-accent)"/>
+                <circle cx="550" cy="10" r="4" fill="var(--green-accent)"/>
+              </svg>
+            </div>
+
+            <div class="workflow-nodes-row">
+              
+              <div class="workflow-node-card">
+                <div class="workflow-node-icon"><i data-lucide="heart-handshake"></i></div>
+                <h5>1. Feedback</h5>
+                <p>Evaluations are securely archived anonymously in the portal.</p>
+              </div>
+
+              <div class="workflow-node-card">
+                <div class="workflow-node-icon" style="color: #3B82F6; background: rgba(59, 130, 246, 0.08);"><i data-lucide="cpu"></i></div>
+                <h5>2. AI Analytics</h5>
+                <p>Our algorithms calculate overall indicators across categories.</p>
+              </div>
+
+              <div class="workflow-node-card">
+                <div class="workflow-node-icon" style="color: #10B981; background: rgba(16, 185, 129, 0.08);"><i data-lucide="coins"></i></div>
+                <h5>3. Token Allocation</h5>
+                <p>Faculty indicators allocate monthly merit tokens directly to instructors.</p>
+              </div>
+
+              <div class="workflow-node-card">
+                <div class="workflow-node-icon" style="color: #F59E0B; background: rgba(245, 158, 11, 0.08);"><i data-lucide="gift"></i></div>
+                <h5>4. Benefits Redemption</h5>
+                <p>Teachers redeem earned points for grants, research resources, or parking spots.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <div style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
+            <i data-lucide="info" style="color: var(--green-accent); width: 22px; height: 22px; flex-shrink: 0; transform: translateY(2px);"></i>
+            <div>
+              <h5 style="font-weight: 700; font-size: 0.85rem; margin: 0 0 0.25rem 0; color: var(--text-main);">Academic Assessment Integrity Guidelines</h5>
+              <p style="font-size: 0.76rem; color: var(--text-sub); line-height: 1.5; margin: 0;">To guarantee fair metrics, our platform utilizes anomalies detection for anomalous inputs. Honest objective reviews help build teacher trust and support overall institutional development.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 8: PROFILE SETTINGS VIEW ================= -->
+      <div class="dashboard-view-box" id="view-settings">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Profile Settings</h2>
+              <p>Configure credentials, update display name, or change local university details.</p>
+            </div>
+            <div class="panel-header-icon" style="color: var(--text-sub);"><i data-lucide="settings"></i></div>
+          </div>
+
+          <form class="feedback-form" id="profileSettingsForm" onsubmit="event.preventDefault();">
+            <div class="form-group-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="settingsName" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Full Name</label>
+                <input type="text" id="settingsName" required style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+              </div>
+
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="settingsEmail" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Email Address (Read Only)</label>
+                <input type="email" id="settingsEmail" readonly style="background: rgba(0, 0, 0, 0.04); cursor: not-allowed; border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-muted-dash); outline: none;">
+              </div>
+            </div>
+
+            <div class="form-group-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="settingsInstitution" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Institution / Campus</label>
+                <input type="text" id="settingsInstitution" required style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+              </div>
+
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="settingsRole" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Registered Role</label>
+                <input type="text" id="settingsRole" readonly style="background: rgba(0, 0, 0, 0.04); cursor: not-allowed; border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-muted-dash); outline: none;">
+              </div>
+            </div>
+
+            <h4 style="font-weight: 700; font-size: 0.95rem; margin-top: 1.5rem; border-top: 1px solid var(--dash-card-border); padding-top: 1.25rem; color: var(--text-main);">Security Settings</h4>
+
+            <div class="form-group-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="settingsPassword" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">New Password</label>
+                <input type="password" id="settingsPassword" placeholder="Enter new password (optional)" style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+              </div>
+
+              <div class="input-wrapper-dash" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="settingsConfirmPassword" style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">Confirm Password</label>
+                <input type="password" id="settingsConfirmPassword" placeholder="Confirm new password" style="background: var(--dash-bg); border: 1px solid var(--dash-card-border); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-main); outline: none;">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-eval" style="margin-top: 1.5rem;">
+              <i data-lucide="save"></i> Save Profile Details
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==================================================
+         COLUMN 3: RIGHT PROGRESS SIDEBAR (DEEP TEAL)
+         ================================================== -->
+    <aside class="right-sidebar-panel">
+      
+      <div class="right-sidebar-top">
+        <div class="right-sidebar-header">
+          <h2>My Participation</h2>
+          <div class="weekly-pill" id="participationDropTrigger">
+            <span>Weekly</span>
+            <i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+
+        <!-- Semicircular gauge stats card in white container -->
+        <div class="participation-stats-card">
+          
+          <!-- Gauge graphical container -->
+          <div class="svg-gauge-panel">
+            <svg class="svg-gauge-graphic" viewBox="0 0 100 50">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#EF4444" />
+                  <stop offset="50%" stop-color="#BEF264" />
+                  <stop offset="100%" stop-color="#1D5C5A" />
+                </linearGradient>
+              </defs>
+              <!-- Background gray arc -->
+              <path d="M 15 45 A 35 35 0 0 1 85 45" fill="none" stroke="#E5E7EB" stroke-width="8" stroke-linecap="round"/>
+              <!-- Active progress arc color gradient -->
+              <path id="svgGaugeFillElement" d="M 15 45 A 35 35 0 0 1 85 45" fill="none" stroke="url(#gaugeGradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="110" stroke-dashoffset="35"/>
+            </svg>
+
+            <!-- Center details -->
+            <div class="svg-gauge-center">
+              <span class="svg-gauge-number" id="statsGaugeValue">84</span>
+              <span class="svg-gauge-unit" id="statsGaugeLabel">Earned</span>
+            </div>
+          </div>
+
+          <!-- Legend dots -->
+          <div class="gauge-legend-row">
+            <div class="legend-item"><span class="legend-dot red"></span> To Start</div>
+            <div class="legend-item"><span class="legend-dot yellow"></span> In Progress</div>
+            <div class="legend-item"><span class="legend-dot teal"></span> Submitted</div>
+          </div>
+
+          <!-- Bottom detailed parameter cards -->
+          <div class="participation-rows-group">
+            
+            <div class="participation-score-row" id="rowQualityQuotient">
+              <div class="row-icon-capsule"><i data-lucide="shield-check"></i></div>
+              <div class="row-text-block">
+                <h4>Feedback Reliability</h4>
+                <p>Top-tier consistency</p>
+              </div>
+              <div class="row-score-badge">98</div>
+            </div>
+
+            <div class="participation-score-row" id="rowReviewerRank">
+              <div class="row-icon-capsule"><i data-lucide="award"></i></div>
+              <div class="row-text-block">
+                <h4>Institution Rank</h4>
+                <p>Top 5% reviewer</p>
+              </div>
+              <div class="row-score-badge">96</div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Botanical vector illustration scene matching reference screenshot -->
+      <div class="botanical-graphic-scene">
+        <div class="garden-leaves">
+          <!-- Terracotta pots growing vector leaves -->
+          <div class="leaf-pot"></div>
+          <div class="leaf-pot pot2" style="transform: scaleX(-1);"></div>
+        </div>
+
+        <div class="botanical-girl-wrapper">
+          <!-- Girl in apron watering potted plants SVG vector -->
+          <svg width="100" height="110" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Girl body torso -->
+            <path d="M 20 80 C 20 50 35 45 45 45 C 55 45 70 50 70 80 Z" fill="#22C55E"/>
+            <circle cx="45" cy="30" r="12" fill="#FEE2E2"/>
+            <!-- Dark Hair details -->
+            <path d="M 33 28 C 33 18 57 18 57 28 Z" fill="#1F2937"/>
+            <path d="M 33 28 C 30 35 33 45 35 45" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+            <!-- Watering can holding -->
+            <rect x="58" y="55" width="20" height="12" rx="2" fill="#E5E7EB"/>
+            <path d="M 78 61 L 88 56" stroke="#E5E7EB" stroke-width="3"/>
+            <!-- Water drops -->
+            <circle cx="91" cy="62" r="1.5" fill="#38BDF8"/>
+            <circle cx="89" cy="70" r="1.5" fill="#38BDF8"/>
+            <circle cx="93" cy="78" r="1.5" fill="#38BDF8"/>
+            <!-- Arm watering plants -->
+            <path d="M 45 55 Q 58 55 60 58" stroke="#FEE2E2" stroke-width="6" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- Success Toast Alert -->
+  <div class="dash-toast" id="dashToast">
+    <div class="toast-icon-shell" id="toastIconBox">
+      <i data-lucide="check"></i>
+    </div>
+    <span id="toastMessageText" style="font-size: 0.82rem; font-weight: 700;">Evaluation successfully submitted!</span>
+  </div>
+
+  <!-- ================= DYNAMIC JAVASCRIPT DASHBOARD ENGINE ================= -->
+  <script>
+    /* ==================================================================
+       ACCESS CONTROL & SECURITY MIDDLEWARE
+       ================================================================== */
+    let currentSession = null;
+
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    (function checkAccess() {
+      const raw = localStorage.getItem('current_student_session');
+      if (!raw) {
+        alert('Access denied. Please login to continue.');
+        window.location.href = 'index.html#login';
+        return;
+      }
+      try {
+        currentSession = JSON.parse(raw);
+      } catch (e) {
+        alert('Invalid session. Please login again.');
+        window.location.href = 'index.html#login';
+        return;
+      }
+      if (!currentSession || !currentSession.email) {
+        alert('Access denied. Please login to continue.');
+        window.location.href = 'index.html#login';
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+      const matchedUser = users.find(u => u.email === currentSession.email.toLowerCase().trim());
+      if (!matchedUser || matchedUser.role !== "student") {
+        localStorage.removeItem('current_student_session');
+        alert('Access Denied: Invalid session or role mismatch.');
+        window.location.href = 'index.html#login';
+        return;
+      }
+    })();
+
+    // 39 Syllabus Subjects provided by user
+    const SUBJECTS = [
+      "CSE111 :: ORIENTATION TO COMPUTING-I",
+      "CSE326 :: INTERNET PROGRAMMING LABORATORY",
+      "INT108 :: PYTHON PROGRAMMING",
+      "MEC136 :: ENGINEERING GRAPHICS AND DIGITAL FABRICATION",
+      "MTH174 :: ENGINEERING MATHEMATICS",
+      "PES318 :: SOFT SKILLS-I",
+      "PHY110 :: ENGINEERING PHYSICS",
+      "CHE110 :: ENVIRONMENTAL STUDIES",
+      "CSE101 :: COMPUTER PROGRAMMING",
+      "CSE121 :: ORIENTATION TO COMPUTING-II",
+      "CSE320 :: SOFTWARE ENGINEERING",
+      "ECE249 :: BASIC ELECTRICAL AND ELECTRONICS ENGINEERING",
+      "ECE279 :: BASIC ELECTRICAL AND ELECTRONICS ENGINEERING LABORATORY",
+      "INT306 :: DATABASE MANAGEMENT SYSTEMS",
+      "MTH401 :: DISCRETE MATHEMATICS",
+      "PEL125 :: UPPER INTERMEDIATE COMMUNICATION SKILLS-I",
+      "CSE202 :: OBJECT ORIENTED PROGRAMMING",
+      "CSE205 :: DATA STRUCTURES AND ALGORITHMS",
+      "CSE211 :: COMPUTER ORGANIZATION AND DESIGN",
+      "CSE306 :: COMPUTER NETWORKS",
+      "CSE307 :: INTERNETWORKING ESSENTIALS",
+      "GEN231 :: COMMUNITY DEVELOPMENT PROJECT",
+      "MTH302 :: PROBABILITY AND STATISTICS",
+      "PEL134 :: UPPER INTERMEDIATE COMMUNICATION SKILLS-II",
+      "CSE310 :: PROGRAMMING IN JAVA",
+      "CSE316 :: OPERATING SYSTEMS",
+      "CSE325 :: OPERATING SYSTEMS LABORATORY",
+      "CSE408 :: DESIGN AND ANALYSIS OF ALGORITHMS",
+      "INT219 :: FRONT END WEB DEVELOPER",
+      "INT220 :: SERVER SIDE SCRIPTING",
+      "INT428 :: ARTIFICIAL INTELLIGENCE ESSENTIALS",
+      "PEA305 :: ANALYTICAL SKILLS-I",
+      "CSE322 :: FORMAL LANGUAGES AND AUTOMATION THEORY",
+      "CSE343 :: TRAINING IN PROGRAMMING",
+      "HRM203 :: HUMAN RESOURCE PLANNING AND DEVELOPMENT",
+      "INT222 :: ADVANCED WEB DEVELOPMENT",
+      "INT252 :: WEB APP DEVELOPMENT WITH REACTJS",
+      "PEA306 :: ANALYTICAL SKILLS-II",
+      "PEV301 :: VERBAL ABILITY"
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // Clean up previously seeded mock faculty members from localStorage to ensure only actual registered ones appear
+      let users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+      const seedEmails = [
+        "vance@edureward.com", "chen@edureward.com", "jenkins@edureward.com", "baker@edureward.com",
+        "vance@streva.edu", "chen@streva.edu", "brody@streva.edu", "alice@streva.edu"
+      ];
+      const cleanedUsers = users.filter(u => !seedEmails.includes(u.email));
+      if (users.length !== cleanedUsers.length) {
+        localStorage.setItem("edureward_users", JSON.stringify(cleanedUsers));
+      }
+
+      let feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+      const cleanedFeedback = feedbackList.filter(f => !seedEmails.includes(f.facultyId));
+      if (feedbackList.length !== cleanedFeedback.length) {
+        localStorage.setItem("edureward_feedback", JSON.stringify(cleanedFeedback));
+      }
+
+      // Deterministic course selector based on faculty details
+      const getFacultyCourse = (faculty) => {
+        const str = faculty.email || faculty.name || "";
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const index = Math.abs(hash) % SUBJECTS.length;
+        return SUBJECTS[index];
+      };
+
+      // Subject code parser to return clean department badges
+      const getDepartmentTag = (subjectCode) => {
+        const prefix = subjectCode.substring(0, 3);
+        switch (prefix) {
+          case "CSE": return "COMPUTER SCIENCE";
+          case "INT": return "INFO TECHNOLOGY";
+          case "MTH": return "MATHEMATICS";
+          case "PHY": return "APPLIED PHYSICS";
+          case "CHE": return "ENVIRONMENTAL SCI";
+          case "ECE": return "ELECTRICAL ENG";
+          case "MEC": return "MECHANICAL ENG";
+          case "HRM": return "HUMAN RESOURCES";
+          case "GEN": return "COMMUNITY DEV";
+          default: return "ACADEMIC SYSTEM";
+        }
+      };
+
+      // Renders the pending assessment list and populates dropdown selections dynamically
+      const renderPendingSurveysAndDropdowns = () => {
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const registeredFaculty = users.filter(u => u.role === "faculty");
+
+        const currentSession = JSON.parse(localStorage.getItem("current_student_session"));
+        const feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+        const myFeedback = feedbackList.filter(f => f.studentEmail === (currentSession ? currentSession.email : ""));
+        const evaluatedFacultyIds = myFeedback.map(f => f.facultyId);
+
+        // Populate dropdowns
+        const evalFacultySelect = document.getElementById("evalFaculty");
+        const evalSubjectSelect = document.getElementById("evalSubject");
+
+        if (evalFacultySelect && evalSubjectSelect) {
+          // Keep only placeholders
+          evalFacultySelect.innerHTML = '<option value="" disabled selected hidden>Choose Faculty member</option>';
+          evalSubjectSelect.innerHTML = '<option value="" disabled selected hidden>Choose Academic Course</option>';
+
+          // Populate faculty dropdown
+          registeredFaculty.forEach(fac => {
+            const opt = document.createElement("option");
+            opt.value = fac.email;
+            opt.innerText = fac.name;
+            evalFacultySelect.appendChild(opt);
+          });
+
+          // Populate subject dropdown
+          SUBJECTS.forEach(sub => {
+            const opt = document.createElement("option");
+            opt.value = sub;
+            opt.innerText = sub;
+            evalSubjectSelect.appendChild(opt);
+          });
+        }
+
+        // Render Pending evaluations grid
+        const pendingFaculty = registeredFaculty.filter(fac => !evaluatedFacultyIds.includes(fac.email));
+        const pendingGrid = document.getElementById("pendingSurveysGrid");
+        
+        if (pendingGrid) {
+          pendingGrid.innerHTML = "";
+
+          if (pendingFaculty.length === 0) {
+            pendingGrid.innerHTML = `
+              <div class="empty-state-card" style="grid-column: 1 / -1; padding: 2.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1rem; background: var(--dash-card-bg); border: 1px solid var(--dash-card-border); border-radius: 20px;">
+                <div class="empty-icon-shell" style="background: rgba(16, 185, 129, 0.1); color: #10B981; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="check-circle" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                  <h4 style="margin: 0; font-weight: 700; color: var(--text-main); font-size: 0.95rem;">All Assessments Completed!</h4>
+                  <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: var(--text-sub);">Thank you for helping outstanding teachers unlock campus perks.</p>
+                </div>
+              </div>
+            `;
+          } else {
+            pendingFaculty.forEach((fac, idx) => {
+              const courseTitle = getFacultyCourse(fac);
+              const deptTag = getDepartmentTag(courseTitle);
+              const isTeal = idx % 2 === 0;
+
+              const card = document.createElement("div");
+              card.className = isTeal ? "survey-card-teal" : "survey-card-lime";
+
+              if (isTeal) {
+                card.innerHTML = `
+                  <div class="survey-card-header">
+                    <span class="survey-tag">${deptTag}</span>
+                    <h3>${courseTitle}</h3>
+                    <p>Instructor: ${fac.name}</p>
+                  </div>
+                  <div class="survey-card-footer">
+                    <div class="survey-card-reward">
+                      10 <span>Merit Tokens</span>
+                    </div>
+                    <button class="survey-card-btn eval-quick-btn" data-faculty="${fac.email}" data-course="${courseTitle}">Evaluate Now</button>
+                  </div>
+                  <svg class="survey-card-art" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="40" stroke="white" stroke-width="2" stroke-dasharray="4 4"/>
+                  </svg>
+                `;
+              } else {
+                card.innerHTML = `
+                  <div class="survey-card-header">
+                    <span class="survey-tag">${deptTag}</span>
+                    <h3>${courseTitle}</h3>
+                    <p>Instructor: ${fac.name}</p>
+                  </div>
+                  <div class="survey-card-footer">
+                    <div class="survey-card-reward">
+                      10 <span>Merit Tokens</span>
+                    </div>
+                    <button class="survey-card-btn eval-quick-btn" data-faculty="${fac.email}" data-course="${courseTitle}">Evaluate Now</button>
+                  </div>
+                  <svg class="survey-card-art" viewBox="0 0 100 100" fill="none">
+                    <rect x="20" y="20" width="60" height="60" stroke="#134E4A" stroke-width="2" stroke-dasharray="4 4" rx="8"/>
+                  </svg>
+                `;
+              }
+              pendingGrid.appendChild(card);
+            });
+          }
+        }
+
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      };
+
+      // 1. Initialize Lucide Icons
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+
+      // 2. Load User Profile Session
+      let currentSession = JSON.parse(localStorage.getItem("current_student_session"));
+      const usersList = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+      const matchedUser = currentSession ? usersList.find(u => u.email === currentSession.email.toLowerCase().trim()) : null;
+
+      if (!currentSession || !matchedUser || matchedUser.role !== "student") {
+        localStorage.removeItem("current_student_session");
+        alert("Access Denied: Please log in as a student.");
+        window.location.href = "index.html#login";
+        return;
+      }
+
+      // Populate layout details
+      document.getElementById("profileFullName").innerText = currentSession.name;
+      document.getElementById("settingsName").value = currentSession.name;
+      document.getElementById("settingsEmail").value = currentSession.email;
+      document.getElementById("settingsInstitution").value = currentSession.institution;
+      document.getElementById("settingsRole").value = "Student Representative";
+
+      // 3. Dynamic Tabs View Switching
+      const sidebarItems = document.querySelectorAll(".sidebar-menu-list .sidebar-item");
+      const views = document.querySelectorAll(".dashboard-view-box");
+      const categoryCircleCards = document.querySelectorAll(".category-circle-card");
+      
+      const switchView = (viewName) => {
+        // Remove active class from left sidebar list
+        sidebarItems.forEach(item => {
+          if (item.getAttribute("data-view") === viewName) {
+            item.classList.add("active");
+          } else {
+            item.classList.remove("active");
+          }
+        });
+
+        // Toggle visibility block
+        views.forEach(view => {
+          if (view.id === `view-${viewName}`) {
+            view.classList.add("active-view-box");
+          } else {
+            view.classList.remove("active-view-box");
+          }
+        });
+
+        // Trigger action based updates
+        if (viewName === "ratings") {
+          updateRatingsDisplay();
+        } else if (viewName === "history") {
+          updateHistoryDisplay();
+        } else if (viewName === "notifications") {
+          updateNotificationsDisplay();
+        }
+      };
+
+      sidebarItems.forEach(item => {
+        item.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetView = item.getAttribute("data-view");
+          if (targetView) switchView(targetView);
+        });
+      });
+
+      // Banner click redirection
+      document.getElementById("bannerEvalBtn").addEventListener("click", () => {
+        switchView("feedback");
+      });
+
+      // Quick evaluate button handlers inside home pending surveys (Event Delegation)
+      document.getElementById("pendingSurveysGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".eval-quick-btn");
+        if (btn) {
+          const facultyVal = btn.getAttribute("data-faculty");
+          const courseVal = btn.getAttribute("data-course");
+          
+          document.getElementById("evalFaculty").value = facultyVal;
+          document.getElementById("evalSubject").value = courseVal;
+          switchView("feedback");
+        }
+      });
+
+      // See all surveys link
+      document.getElementById("homeSeeAllSurveys").addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("feedback");
+      });
+
+      // Category click filters
+      categoryCircleCards.forEach(card => {
+        card.addEventListener("click", () => {
+          const metricId = card.getAttribute("data-metric");
+          switchView("feedback");
+          // Focus or select specific slider
+          const targetSlider = document.getElementById(`slider-${metricId}`);
+          if (targetSlider) {
+            targetSlider.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetSlider.style.transform = "scale(1.05)";
+            setTimeout(() => { targetSlider.style.transform = "none"; }, 500);
+          }
+        });
+      });
+
+      // Direct empty-state redirects
+      document.querySelectorAll(".goto-feedback-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchView("feedback");
+        });
+      });
+
+      // 4. Sliders evaluation labels numeric mapping
+      const sliderIds = ["tq", "cs", "pr", "sm", "cm", "se"];
+      sliderIds.forEach(id => {
+        const slider = document.getElementById(`slider-${id}`);
+        const scoreVal = document.getElementById(`scoreVal-${id}`);
+        if (slider && scoreVal) {
+          slider.addEventListener("input", () => {
+            scoreVal.innerText = slider.value;
+          });
+        }
+      });
+
+      // 5. Success Toast Trigger Alert
+      const showToast = (message, isSuccess = true) => {
+        const toast = document.getElementById("dashToast");
+        const iconBox = document.getElementById("toastIconBox");
+        const msgText = document.getElementById("toastMessageText");
+
+        msgText.innerText = message;
+        if (isSuccess) {
+          iconBox.style.background = "rgba(16, 185, 129, 0.15)";
+          iconBox.style.color = "#10B981";
+          iconBox.innerHTML = `<i data-lucide="check" style="width: 14px; height: 14px;"></i>`;
+        } else {
+          iconBox.style.background = "rgba(239, 68, 68, 0.15)";
+          iconBox.style.color = "#EF4444";
+          iconBox.innerHTML = `<i data-lucide="alert-circle" style="width: 14px; height: 14px;"></i>`;
+        }
+
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+
+        toast.classList.add("show");
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 4000);
+      };
+
+      // 6. Submit Faculty Feedback secure evaluations
+      const feedbackForm = document.getElementById("facultyFeedbackForm");
+      feedbackForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const facultySelect = document.getElementById("evalFaculty");
+        const subjectSelect = document.getElementById("evalSubject");
+
+        const facultyName = facultySelect.options[facultySelect.selectedIndex].text;
+        const subjectName = subjectSelect.options[subjectSelect.selectedIndex].text;
+        const comments = document.getElementById("evalComments").value.trim();
+
+        // Calculate scores object
+        const scores = {
+          tq: parseInt(document.getElementById("slider-tq").value),
+          cs: parseInt(document.getElementById("slider-cs").value),
+          pr: parseInt(document.getElementById("slider-pr").value),
+          sm: parseInt(document.getElementById("slider-sm").value),
+          cm: parseInt(document.getElementById("slider-cm").value),
+          se: parseInt(document.getElementById("slider-se").value)
+        };
+
+        const newFeedback = {
+          id: "feed_" + Date.now(),
+          studentEmail: currentSession.email,
+          facultyId: facultySelect.value,
+          facultyName: facultyName,
+          subjectName: subjectName,
+          scores: scores,
+          comments: comments,
+          date: new Date().toLocaleDateString("en-US", { year: 'numeric', month: 'short', day: 'numeric' }),
+          status: "Pending HR Verification"
+        };
+
+        // Save entry into LocalStorage
+        const feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+        feedbackList.push(newFeedback);
+        localStorage.setItem("edureward_feedback", JSON.stringify(feedbackList));
+
+        // Create notification
+        const notifications = JSON.parse(localStorage.getItem("edureward_notifications") || "[]");
+        notifications.push({
+          id: "notif_" + Date.now(),
+          studentEmail: currentSession.email,
+          title: "Feedback Submitted Successfully",
+          message: `Your pedagogical assessment for ${facultyName} has been encrypted and securely forwarded.`,
+          date: "Just now",
+          read: false
+        });
+        localStorage.setItem("edureward_notifications", JSON.stringify(notifications));
+
+        // Reset sliders
+        feedbackForm.reset();
+        sliderIds.forEach(id => {
+          const score = document.getElementById(`scoreVal-${id}`);
+          const slider = document.getElementById(`slider-${id}`);
+          if (score && slider) {
+            slider.value = slider.getAttribute("value");
+            score.innerText = slider.value;
+          }
+        });
+
+        showToast("Your secure evaluation has been recorded.");
+
+        // Refresh metrics counters
+        updateMetricsCounter();
+
+        // Redirect to timeline view
+        setTimeout(() => {
+          switchView("history");
+        }, 1500);
+      });
+
+      // 7. Update Home & Right Sidebar Counters
+      const updateMetricsCounter = () => {
+        const feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+        const myFeedback = feedbackList.filter(f => f.studentEmail === currentSession.email);
+
+        // Update home page wide card recent activity
+        const activityTitleText = document.getElementById("activityTitleText");
+        const activitySubtitleText = document.getElementById("activitySubtitleText");
+        const progressFill = document.getElementById("activityProgressFill");
+        const progressPercent = document.getElementById("activityProgressPercent");
+
+        if (myFeedback.length > 0) {
+          const lastFeed = myFeedback[myFeedback.length - 1];
+          activityTitleText.innerText = `Evaluation: ${lastFeed.subjectName}`;
+          activitySubtitleText.innerText = `Submitted securely for ${lastFeed.facultyName} on ${lastFeed.date}.`;
+          progressFill.style.width = "100%";
+          progressPercent.innerText = "100%";
+        } else {
+          activityTitleText.innerText = "No Submissions Recorded Yet";
+          activitySubtitleText.innerText = "Submit evaluations to start earning platform reward points.";
+          progressFill.style.width = "0%";
+          progressPercent.innerText = "0%";
+        }
+
+        // Calculate dynamic reward tokens in right panel gauge (Starting value 84 + 10 points per evaluation)
+        const earnedTokens = 84 + (myFeedback.length * 10);
+        document.getElementById("statsGaugeValue").innerText = earnedTokens;
+
+        // Calculate arc stroke offset representing activity levels
+        // Circle stroke perimeter = 110. Max rating is 100.
+        // offset range: 110 to 0. (84/100 maps to offset ~17.6)
+        const strokeOffset = 110 - Math.min((earnedTokens / 150) * 110, 110);
+        document.getElementById("svgGaugeFillElement").style.strokeDashoffset = strokeOffset;
+
+        // Sync Left Sidebar badge counters
+        const notifications = JSON.parse(localStorage.getItem("edureward_notifications") || "[]");
+        const myNotifs = notifications.filter(n => n.studentEmail === currentSession.email);
+        const unreadCount = myNotifs.filter(n => !n.read).length;
+        
+        const sidebarNotifBadge = document.getElementById("notifBadge");
+        const topHeaderBadge = document.getElementById("notifBadgeCount");
+        
+        sidebarNotifBadge.innerText = unreadCount;
+        sidebarNotifBadge.style.display = unreadCount > 0 ? "block" : "none";
+        
+        topHeaderBadge.style.display = unreadCount > 0 ? "block" : "none";
+
+        // Suggestions count badge
+        const suggBadge = document.getElementById("suggBadge");
+        if (suggBadge) {
+          suggBadge.style.display = "none"; // Hide empty initially
+        }
+
+        // Reactively render pending assessments and form dropdown items
+        renderPendingSurveysAndDropdowns();
+      };
+
+      // 8. Calculate dynamic metrics trends for ratings analytics view
+      const updateRatingsDisplay = () => {
+        const feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+        const myFeedback = feedbackList.filter(f => f.studentEmail === currentSession.email);
+
+        const emptyState = document.getElementById("ratingsEmptyState");
+        const activePanel = document.getElementById("ratingsActivePanel");
+
+        if (myFeedback.length === 0) {
+          emptyState.style.display = "flex";
+          activePanel.style.display = "none";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        activePanel.style.display = "grid";
+
+        // Calculate mathematical averages across all forms
+        let sums = { tq: 0, cs: 0, pr: 0, sm: 0, cm: 0, se: 0 };
+        myFeedback.forEach(entry => {
+          sliderIds.forEach(id => {
+            sums[id] += entry.scores[id];
+          });
+        });
+
+        const count = myFeedback.length;
+        let avgScores = {};
+        let grandSum = 0;
+
+        sliderIds.forEach(id => {
+          avgScores[id] = (sums[id] / count).toFixed(1);
+          grandSum += parseFloat(avgScores[id]);
+        });
+
+        const grandAverage = (grandSum / 6).toFixed(1);
+
+        // Update Arc graphics
+        document.getElementById("gaugeTotalScore").innerText = grandAverage;
+
+        // Rotate arc element: rotation from -135deg (0 score) to 45deg (10 score)
+        const rotationDegrees = -135 + (grandAverage / 10) * 180;
+        document.getElementById("gaugeFillElement").style.transform = `rotate(${rotationDegrees}deg)`;
+
+        // Load breakdown fills
+        sliderIds.forEach(id => {
+          document.getElementById(`breakdown-score-${id}`).innerText = `${avgScores[id]} / 10`;
+          
+          const barFill = document.getElementById(`breakdown-fill-${id}`);
+          barFill.style.width = "0%";
+          setTimeout(() => {
+            barFill.style.width = `${avgScores[id] * 10}%`;
+          }, 150);
+        });
+      };
+
+      // 9. Load dynamic timeline list for History logs view
+      const updateHistoryDisplay = () => {
+        const feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+        const myFeedback = feedbackList.filter(f => f.studentEmail === currentSession.email);
+
+        const emptyState = document.getElementById("historyEmptyState");
+        const timelinePanel = document.getElementById("historyTimelinePanel");
+
+        if (myFeedback.length === 0) {
+          emptyState.style.display = "flex";
+          timelinePanel.style.display = "none";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        timelinePanel.style.display = "flex";
+        timelinePanel.innerHTML = "";
+
+        // Sort newest first
+        myFeedback.reverse().forEach(feed => {
+          const node = document.createElement("div");
+          node.className = "timeline-node";
+          node.innerHTML = `
+            <div class="timeline-dot"></div>
+            <div class="node-header">
+              <div class="node-title-box">
+                <h4>${feed.facultyName}</h4>
+                <span>Course: ${feed.subjectName} • Evaluated on ${feed.date}</span>
+              </div>
+              <span class="node-status-pill">${feed.status}</span>
+            </div>
+            <div class="node-scores-row">
+              <div class="score-badge-mini">TQ: <span>${feed.scores.tq}</span></div>
+              <div class="score-badge-mini">CS: <span>${feed.scores.cs}</span></div>
+              <div class="score-badge-mini">PR: <span>${feed.scores.pr}</span></div>
+              <div class="score-badge-mini">SM: <span>${feed.scores.sm}</span></div>
+              <div class="score-badge-mini">CM: <span>${feed.scores.cm}</span></div>
+              <div class="score-badge-mini">SE: <span>${feed.scores.se}</span></div>
+            </div>
+            ${feed.comments ? `<p class="node-comment">"${feed.comments}"</p>` : ''}
+            <div class="node-actions">
+              <button class="node-action-link delete-eval-btn" data-id="${feed.id}">
+                <i data-lucide="trash-2"></i> Delete Assessment
+              </button>
+            </div>
+          `;
+          timelinePanel.appendChild(node);
+        });
+
+        // Initialize trash icons
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+
+        // Bind delete action listeners
+        document.querySelectorAll(".delete-eval-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const feedId = btn.getAttribute("data-id");
+            deleteEvaluation(feedId);
+          });
+        });
+      };
+
+      const deleteEvaluation = (feedId) => {
+        let feedbackList = JSON.parse(localStorage.getItem("edureward_feedback") || "[]");
+        feedbackList = feedbackList.filter(f => f.id !== feedId);
+        localStorage.setItem("edureward_feedback", JSON.stringify(feedbackList));
+
+        showToast("Evaluation deleted successfully.", false);
+        updateMetricsCounter();
+        updateHistoryDisplay();
+      };
+
+      // 10. Suggestions Priority Select
+      const priorityPills = document.querySelectorAll(".priority-pill");
+      const priorityInput = document.getElementById("suggPriority");
+
+      priorityPills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          priorityPills.forEach(p => p.classList.remove("active-priority"));
+          pill.classList.add("active-priority");
+          priorityInput.value = pill.getAttribute("data-priority");
+        });
+      });
+
+      // Submit Suggestion Ticket form
+      const suggestionForm = document.getElementById("suggestionForm");
+      suggestionForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const category = document.getElementById("suggCategory").value;
+        const msg = document.getElementById("suggMessage").value.trim();
+        const anon = document.getElementById("suggAnonymous").checked;
+        const priority = priorityInput.value;
+
+        // Reset inputs
+        suggestionForm.reset();
+        priorityPills.forEach(p => p.classList.remove("active-priority"));
+        priorityPills[0].classList.add("active-priority");
+        priorityInput.value = "low";
+
+        showToast("Suggestion ticket successfully sent to Admin.");
+      });
+
+      // 11. Notifications loader
+      const updateNotificationsDisplay = () => {
+        const notifications = JSON.parse(localStorage.getItem("edureward_notifications") || "[]");
+        const myNotifs = notifications.filter(n => n.studentEmail === currentSession.email);
+
+        const emptyState = document.getElementById("notifEmptyState");
+        const activePanel = document.getElementById("notifActivePanel");
+
+        if (myNotifs.length === 0) {
+          emptyState.style.display = "flex";
+          activePanel.style.display = "none";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        activePanel.style.display = "flex";
+        activePanel.innerHTML = "";
+
+        // Load newest first
+        myNotifs.reverse().forEach(notif => {
+          const item = document.createElement("div");
+          item.className = "notif-node";
+          item.innerHTML = `
+            <div class="notif-avatar"><i data-lucide="mail-open"></i></div>
+            <div class="notif-info">
+              <h5>${notif.title}</h5>
+              <p>${notif.message}</p>
+              <span>${notif.date} • Encrypted Connection</span>
+            </div>
+          `;
+          activePanel.appendChild(item);
+          notif.read = true; // Mark as read
+        });
+
+        // Update read state back to LocalStorage
+        localStorage.setItem("edureward_notifications", JSON.stringify(notifications));
+        updateMetricsCounter();
+
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      };
+
+      // Header notification icon shortcut
+      document.getElementById("notifDropdownTrigger").addEventListener("click", () => {
+        switchView("notifications");
+      });
+
+      // 12. Save settings changes
+      const profileSettingsForm = document.getElementById("profileSettingsForm");
+      profileSettingsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const newName = document.getElementById("settingsName").value.trim();
+        const newInstitution = document.getElementById("settingsInstitution").value.trim();
+        const newPassword = document.getElementById("settingsPassword").value.trim();
+        const confirmPassword = document.getElementById("settingsConfirmPassword").value.trim();
+
+        if (!newName) {
+          showToast("Name cannot be empty.", false);
+          return;
+        }
+
+        if (newPassword && newPassword !== confirmPassword) {
+          showToast("New passwords do not match.", false);
+          return;
+        }
+
+        // Save session update
+        currentSession.name = newName;
+        currentSession.institution = newInstitution;
+
+        // Update user database locally
+        let users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const idx = users.findIndex(u => u.email.toLowerCase().trim() === currentSession.email.toLowerCase().trim());
+        if (idx > -1) {
+          users[idx].name = newName;
+          users[idx].institution = newInstitution;
+          if (newPassword) {
+            const hashed = await hashPassword(newPassword);
+            users[idx].password = hashed;
+            currentSession.password = hashed;
+          }
+          localStorage.setItem("edureward_users", JSON.stringify(users));
+        }
+
+        localStorage.setItem("current_student_session", JSON.stringify(currentSession));
+
+        // Sync layout details
+        document.getElementById("profileFullName").innerText = newName;
+
+        document.getElementById("settingsPassword").value = "";
+        document.getElementById("settingsConfirmPassword").value = "";
+
+        showToast("Profile credentials updated successfully!");
+      });
+
+      // 13. Sychronized Premium Theme Toggling
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      
+      const refreshIcons = () => {
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      };
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+          const newTheme = currentTheme === "dark" ? "light" : "dark";
+          
+          document.documentElement.setAttribute("data-theme", newTheme);
+          localStorage.setItem("theme", newTheme);
+          refreshIcons();
+        });
+      }
+
+      // Explore Perks sidebar button trigger
+      document.getElementById("explorePerksBtn").addEventListener("click", () => {
+        switchView("awareness");
+      });
+
+      // 14. Logout Action
+      const handleLogout = (e) => {
+        e.preventDefault();
+        localStorage.removeItem("current_student_session");
+        showToast("Logging out...", true);
+        setTimeout(() => {
+          window.location.href = "index.html#login";
+        }, 1000);
+      };
+
+      const logoutSidebar = document.getElementById("logoutSidebarBtn");
+      if (logoutSidebar) {
+        logoutSidebar.addEventListener("click", handleLogout);
+      }
+
+      const logoutHeader = document.getElementById("logoutHeaderBtn");
+      if (logoutHeader) {
+        logoutHeader.addEventListener("click", handleLogout);
+      }
+
+      // Load initial counters
+      updateMetricsCounter();
+
+    });
+  </script>
+</body>
+</html>

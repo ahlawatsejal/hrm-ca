@@ -1,0 +1,3599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduReward — Academic Staff Dashboard</title>
+
+  <!-- SEO Best Practices -->
+  <meta name="description" content="AI-Powered Faculty Compensation & Recognition platform. Academic Staff Dashboard for performance tracking, reward management, and professional development.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2322C55E'/><path d='M30 35 L50 20 L70 35 L60 70 L40 70 Z' fill='white'/></svg>">
+
+  <!-- Premium Typography and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Zero-Flash Blocking Theme Script -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <style>
+    /* ========================================================================
+       PREMIUM DESIGN SYSTEM TOKENS & RESET
+       ======================================================================== */
+    :root {
+      /* Font Families */
+      --font-primary: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+
+      /* EASE ANIMATIONS */
+      --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-standard: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* LIGHT THEME (STREVA DESIGN SYSTEM) */
+      --dash-bg: #F8F9FA;
+      --dash-sidebar-bg: #FFFFFF;
+      --dash-card-bg: #FFFFFF;
+      --dash-card-border: #EAEAEA;
+
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+      --text-white: #FFFFFF;
+
+      --green-accent: #22C55E;
+      --green-hover: #16A34A;
+      --gold-primary: #D97706;
+      --gold-accent: #E5A93C;
+
+      --status-active-bg: #D1FAE5;
+      --status-active-text: #065F46;
+      --status-pending-bg: #FEF3C7;
+      --status-pending-text: #92400E;
+      --status-inactive-bg: #F3F4F6;
+      --status-inactive-text: #374151;
+      --status-review-bg: #DBEAFE;
+      --status-review-text: #1E40AF;
+      --status-rejected-bg: #FEE2E2;
+      --status-rejected-text: #991B1B;
+
+      --dash-glow: rgba(34, 197, 94, 0.12);
+    }
+
+    [data-theme="dark"] {
+      /* DARK THEME (CYBER OBSIDIAN SaaS HUD) */
+      --dash-bg: #0B0F19;
+      --dash-sidebar-bg: #111827;
+      --dash-card-bg: rgba(17, 24, 39, 0.7);
+      --dash-card-border: rgba(6, 182, 212, 0.15);
+
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-light: #6B7280;
+
+      --green-accent: #22C55E;
+      --green-hover: #4ADE80;
+      --gold-primary: #E5A93C;
+      --gold-accent: #F59E0B;
+
+      --status-active-bg: rgba(16, 185, 129, 0.15);
+      --status-active-text: #34D399;
+      --status-pending-bg: rgba(245, 158, 11, 0.15);
+      --status-pending-text: #FBBF24;
+      --status-inactive-bg: rgba(107, 114, 128, 0.15);
+      --status-inactive-text: #9CA3AF;
+      --status-review-bg: rgba(59, 130, 246, 0.15);
+      --status-review-text: #60A5FA;
+      --status-rejected-bg: rgba(239, 68, 68, 0.15);
+      --status-rejected-text: #F87171;
+
+      --dash-glow: rgba(6, 182, 212, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--dash-bg);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--text-light);
+      border-radius: 99px;
+    }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb {
+      background: var(--dash-card-border);
+    }
+
+    /* Floating success/error toast */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-left: 5px solid var(--green-accent);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transform: translateY(100px);
+      opacity: 0;
+      animation: slideIn 0.4s var(--ease-fluid) forwards;
+      color: #111827;
+      font-weight: 500;
+      min-width: 320px;
+    }
+
+    [data-theme="dark"] .toast-card {
+      background: rgba(17, 24, 39, 0.95);
+      border-left-color: var(--gold-primary);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      color: var(--text-main);
+    }
+
+    .toast-card.success {
+      border-left-color: #10B981;
+    }
+
+    .toast-card.error {
+      border-left-color: #EF4444;
+    }
+
+    @keyframes slideIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ========================================================================
+       MAIN DASHBOARD CONTAINER (2-COLUMN LAYOUT)
+       ======================================================================== */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      .left-sidebar {
+        transform: translateX(-100%);
+        position: fixed;
+        z-index: 1000;
+        width: 260px;
+      }
+      .left-sidebar.mobile-open {
+        transform: translateX(0);
+      }
+    }
+
+    /* ========================================================================
+       COLUMN 1: LEFT SIDEBAR
+       ======================================================================== */
+    .left-sidebar {
+      background: var(--dash-sidebar-bg);
+      border-right: 1px solid var(--dash-card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      box-sizing: border-box;
+      padding: 1.75rem 1.25rem;
+      transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ease-fluid);
+      overflow-y: auto;
+    }
+
+    .sidebar-top-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-left: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+    }
+
+    [data-theme="dark"] .logo-icon {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.2);
+    }
+
+    .logo-area .logo-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-area .logo-text span {
+      background: linear-gradient(to right, var(--green-accent), var(--gold-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .sidebar-item {
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar-item-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .sidebar-item-link i,
+    .sidebar-item-link svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-item:hover .sidebar-item-link {
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    [data-theme="dark"] .sidebar-item:hover .sidebar-item-link {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .sidebar-item:hover i {
+      transform: scale(1.1);
+    }
+
+    /* Active State (Editorial Green Pill / Dark Gold Glow) */
+    .sidebar-item.active {
+      background: var(--green-accent);
+    }
+
+    .sidebar-item.active .sidebar-item-link {
+      color: #FFFFFF !important;
+    }
+
+    [data-theme="dark"] .sidebar-item.active {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      box-shadow: 0 4px 15px var(--dash-glow);
+    }
+
+    .badge-pro {
+      font-size: 0.7rem;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green-accent);
+      padding: 2px 6px;
+      border-radius: 30px;
+      margin-left: auto;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    [data-theme="dark"] .badge-pro {
+      background: rgba(6, 182, 212, 0.15);
+      color: #06B6D4;
+    }
+
+    .sidebar-bottom-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* CTA Card */
+    .sidebar-cta-box {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 20px;
+      padding: 1.25rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .sidebar-cta-box {
+      background: linear-gradient(135deg, #1E1B4B 0%, #0F172A 100%);
+      border: 1px solid var(--dash-card-border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar-cta-box h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .sidebar-cta-box p {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      line-height: 1.35;
+      margin-bottom: 0.85rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .sidebar-cta-btn {
+      background: #FFFFFF;
+      color: var(--green-accent);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    .sidebar-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] .sidebar-cta-btn {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+    }
+
+    .sidebar-cta-illustration {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 75px;
+      height: 75px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .logout-item {
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .logout-item a {
+      color: #EF4444 !important;
+    }
+
+    .logout-item a:hover {
+      background: rgba(239, 68, 68, 0.05) !important;
+    }
+
+    /* ========================================================================
+       COLUMN 2: MAIN CONTENT AREA
+       ======================================================================== */
+    .middle-content-area {
+      background: var(--dash-bg);
+      padding: 2rem 2.25rem;
+      overflow-y: auto;
+      height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Top Content Header Row */
+    .content-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      height: 50px;
+      flex-shrink: 0;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .student-greetings p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .student-greetings h1 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+      letter-spacing: -0.3px;
+    }
+
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Search Input */
+    .search-wrapper {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-wrapper i,
+    .search-wrapper svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      height: 38px;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 99px;
+      padding: 0 1rem 0 2.5rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-wrapper input:focus {
+      border-color: var(--green-accent);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.1);
+    }
+
+    [data-theme="dark"] .search-wrapper input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(229, 169, 60, 0.15);
+    }
+
+    .circle-action-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .circle-action-btn:hover {
+      color: var(--text-main);
+      transform: scale(1.05);
+      border-color: var(--text-light);
+    }
+
+    .circle-action-btn .btn-badge-dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--green-accent);
+      border: 2px solid var(--dash-sidebar-bg);
+      border-radius: 50%;
+    }
+
+    .logout-action-btn:hover {
+      color: #EF4444 !important;
+      border-color: rgba(239, 68, 68, 0.4) !important;
+      box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1) !important;
+    }
+
+    .header-avatar {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-accent) 0%, var(--gold-primary) 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .header-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+    }
+
+    /* Hamburger Mobile trigger */
+    .mobile-nav-trigger {
+      display: none;
+    }
+
+    @media (max-width: 992px) {
+      .mobile-nav-trigger {
+        display: flex;
+      }
+    }
+
+    /* ========================================================================
+       DYNAMIC PANELS AND SWITCHABLE VIEWS
+       ======================================================================== */
+    .dashboard-view-box {
+      display: none;
+      flex-direction: column;
+      gap: 2rem;
+      animation: fadeUp 0.5s var(--ease-fluid) forwards;
+    }
+
+    .dashboard-view-box.active-view-box {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================================================================
+       WELCOME BANNER
+       ======================================================================== */
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      border-radius: 24px;
+      padding: 2.25rem 2.5rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .welcome-banner {
+      background: linear-gradient(135deg, #111827 0%, #0F172A 100%);
+      border: 1px solid var(--dash-card-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .welcome-banner .tag-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    [data-theme="dark"] .welcome-banner .tag-label {
+      background: rgba(229, 169, 60, 0.15);
+      color: var(--gold-accent);
+    }
+
+    .welcome-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 1rem;
+      line-height: 1.25;
+    }
+
+    .welcome-banner .welcome-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .welcome-banner .welcome-desc {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 0.5rem;
+      line-height: 1.45;
+      max-width: 550px;
+    }
+
+    .welcome-banner-decor {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .welcome-banner {
+        padding: 1.75rem;
+      }
+      .welcome-banner h2 {
+        font-size: 1.35rem;
+      }
+      .welcome-banner-decor {
+        display: none;
+      }
+    }
+
+    /* ========================================================================
+       STAT CARD GRID
+       ======================================================================== */
+    .stat-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 1200px) {
+      .stat-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stat-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+      transition: var(--transition-standard);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+      border-color: var(--text-light);
+    }
+
+    [data-theme="dark"] .stat-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-icon-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-container i,
+    .stat-icon-container svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Soft Pastel Background Colors for Icons */
+    .si-gold { background-color: #FFF7ED; color: #F97316; }
+    .si-blue { background-color: #EFF6FF; color: #3B82F6; }
+    .si-green { background-color: #F0FDF4; color: #22C55E; }
+    .si-purple { background-color: #F5F3FF; color: #8B5CF6; }
+    .si-cyan { background-color: #ECFEFF; color: #06B6D4; }
+    .si-rose { background-color: #FFF1F2; color: #F43F5E; }
+
+    [data-theme="dark"] .si-gold { background-color: rgba(249, 115, 22, 0.15); }
+    [data-theme="dark"] .si-blue { background-color: rgba(59, 130, 246, 0.15); }
+    [data-theme="dark"] .si-green { background-color: rgba(34, 197, 94, 0.15); }
+    [data-theme="dark"] .si-purple { background-color: rgba(139, 92, 246, 0.15); }
+    [data-theme="dark"] .si-cyan { background-color: rgba(6, 182, 212, 0.15); }
+    [data-theme="dark"] .si-rose { background-color: rgba(244, 63, 94, 0.15); }
+
+    .stat-details h3 {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-details .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* ========================================================================
+       SECTION TITLES
+       ======================================================================== */
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title-row h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ========================================================================
+       COMMON CARD STYLING
+       ======================================================================== */
+    .dashboard-inner-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+      transition: border-color 0.4s ease, background-color 0.4s ease;
+    }
+
+    [data-theme="dark"] .dashboard-inner-card {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ========================================================================
+       QUICK ACTIONS
+       ======================================================================== */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .quick-actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quick-action-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition-standard);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border-color: var(--green-accent);
+    }
+
+    [data-theme="dark"] .quick-action-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .quick-action-card .qa-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .quick-action-card .qa-icon {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+    }
+
+    .quick-action-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .quick-action-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ========================================================================
+       EMPTY STATE
+       ======================================================================== */
+    .empty-state-box {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .empty-state-box .empty-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      opacity: 0.3;
+      color: var(--text-light);
+    }
+
+    .empty-state-box h3 {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .empty-state-box p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ========================================================================
+       WALLET STYLES
+       ======================================================================== */
+    .wallet-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .wallet-stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wallet-stat-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition-standard);
+    }
+
+    .wallet-stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+
+    .wallet-stat-card.golden-glow {
+      border-color: var(--gold-primary);
+      box-shadow: 0 4px 20px rgba(217, 119, 6, 0.1);
+    }
+
+    [data-theme="dark"] .wallet-stat-card.golden-glow {
+      box-shadow: 0 4px 20px rgba(229, 169, 60, 0.15);
+    }
+
+    .wallet-stat-card h4 {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .wallet-stat-card .wallet-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.5rem;
+    }
+
+    .wallet-stat-card.golden-glow .wallet-value {
+      background: linear-gradient(to right, var(--gold-primary), var(--gold-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Transaction Items */
+    .transaction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .transaction-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .transaction-item:hover {
+      border-color: var(--text-light);
+    }
+
+    .transaction-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .transaction-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .transaction-icon.earned {
+      background: rgba(34, 197, 94, 0.1);
+      color: #22C55E;
+    }
+
+    .transaction-icon.redeemed {
+      background: rgba(239, 68, 68, 0.1);
+      color: #EF4444;
+    }
+
+    .transaction-info h5 {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .transaction-info p {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .transaction-points {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .transaction-points.positive {
+      color: #22C55E;
+    }
+
+    .transaction-points.negative {
+      color: #EF4444;
+    }
+
+    /* ========================================================================
+       PERFORMANCE METRIC CARDS
+       ======================================================================== */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      transition: var(--transition-standard);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+      border-color: var(--text-light);
+    }
+
+    [data-theme="dark"] .metric-card:hover {
+      border-color: var(--gold-primary);
+    }
+
+    .metric-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .metric-icon-wrap i,
+    .metric-icon-wrap svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .metric-content h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .metric-content .metric-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+      color: var(--text-main);
+    }
+
+    .metric-content .metric-empty-text {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 0.35rem;
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    /* ========================================================================
+       FEEDBACK LIST
+       ======================================================================== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-bar select {
+      padding: 0.55rem 2.5rem 0.55rem 1rem;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .filter-bar select:focus {
+      border-color: var(--green-accent);
+    }
+
+    .feedback-card {
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .feedback-card:hover {
+      border-color: var(--text-light);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .feedback-header .fb-student-id {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .feedback-header .fb-date {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .feedback-subject {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .feedback-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback-rating .rating-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    .feedback-rating .rating-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--dash-card-border);
+      border-radius: 99px;
+      overflow: hidden;
+      max-width: 120px;
+    }
+
+    .feedback-rating .rating-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(to right, var(--gold-primary), var(--gold-accent));
+      transition: width 0.4s ease;
+    }
+
+    .feedback-comment {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ========================================================================
+       TABLE STYLES
+       ======================================================================== */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .premium-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .premium-data-table th {
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--dash-card-border);
+    }
+
+    .premium-data-table td {
+      padding: 1rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--dash-card-border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    /* ========================================================================
+       FORM STYLES
+       ======================================================================== */
+    .form-group-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .faculty-form-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faculty-form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .faculty-form-group input,
+    .faculty-form-group select,
+    .faculty-form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: var(--font-primary);
+    }
+
+    .faculty-form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.2rem;
+    }
+
+    .faculty-form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .faculty-form-group input:focus,
+    .faculty-form-group select:focus,
+    .faculty-form-group textarea:focus {
+      border-color: var(--green-accent);
+      background: var(--dash-sidebar-bg);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .faculty-form-group input:focus,
+    [data-theme="dark"] .faculty-form-group select:focus,
+    [data-theme="dark"] .faculty-form-group textarea:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(229, 169, 60, 0.2);
+    }
+
+    .faculty-form-group input[readonly] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .modal-submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.25s ease;
+      font-family: var(--font-primary);
+    }
+
+    .modal-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(34, 197, 94, 0.25);
+    }
+
+    [data-theme="dark"] .modal-submit-btn {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+      box-shadow: 0 6px 15px var(--dash-glow);
+    }
+
+    .modal-submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 2px dashed var(--dash-card-border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--green-accent);
+      background: rgba(34, 197, 94, 0.02);
+    }
+
+    [data-theme="dark"] .upload-zone:hover {
+      border-color: var(--gold-primary);
+      background: rgba(229, 169, 60, 0.05);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-zone .upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .upload-zone .upload-label i,
+    .upload-zone .upload-label svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text-light);
+    }
+
+    .upload-zone .upload-label span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .upload-zone .upload-label .upload-hint {
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    /* ========================================================================
+       STATUS BADGES
+       ======================================================================== */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+    }
+
+    .status-badge.approved, .status-badge.active {
+      background: var(--status-active-bg);
+      color: var(--status-active-text);
+    }
+
+    .status-badge.rejected {
+      background: var(--status-rejected-bg);
+      color: var(--status-rejected-text);
+    }
+
+    .status-badge.review {
+      background: var(--status-review-bg);
+      color: var(--status-review-text);
+    }
+
+    .status-badge.resolved {
+      background: var(--status-active-bg);
+      color: var(--status-active-text);
+    }
+
+    /* ========================================================================
+       COURSE / RESPONSIBILITY ENTRY CARDS
+       ======================================================================== */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .entry-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 14px;
+      transition: all 0.2s ease;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .entry-card:hover {
+      border-color: var(--text-light);
+    }
+
+    .entry-card-info h5 {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .entry-card-info p {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .entry-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .entry-card-meta .points-earned {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    /* ========================================================================
+       MARKETPLACE
+       ======================================================================== */
+    .marketplace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .reward-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: var(--transition-standard);
+    }
+
+    .reward-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      border-color: var(--text-light);
+    }
+
+    [data-theme="dark"] .reward-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .reward-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-accent);
+    }
+
+    [data-theme="dark"] .reward-card-icon {
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.12) 0%, rgba(245, 158, 11, 0.12) 100%);
+      color: var(--gold-accent);
+    }
+
+    .reward-card-icon i,
+    .reward-card-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .reward-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .reward-card .reward-points-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+    }
+
+    .reward-card .reward-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .redeem-btn {
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: var(--font-primary);
+    }
+
+    .redeem-btn.active-redeem {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #86EFAC 100%);
+      color: #FFFFFF;
+    }
+
+    .redeem-btn.active-redeem:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(34, 197, 94, 0.25);
+    }
+
+    [data-theme="dark"] .redeem-btn.active-redeem {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-accent) 100%);
+      color: #111827;
+    }
+
+    .redeem-btn.disabled-redeem {
+      background: var(--dash-bg);
+      color: var(--text-light);
+      border: 1px solid var(--dash-card-border);
+      cursor: not-allowed;
+    }
+
+    /* ========================================================================
+       COMPLAINT CARDS
+       ======================================================================== */
+    .complaint-card {
+      border-left: 4px solid var(--green-accent);
+      padding: 1.25rem;
+      background: var(--dash-bg);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      border: 1px solid var(--dash-card-border);
+      border-left-width: 4px;
+    }
+
+    .complaint-card .complaint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .complaint-card .complaint-header h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .complaint-card .complaint-meta {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .complaint-card .complaint-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .complaint-card .complaint-reply {
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .complaint-card .complaint-reply strong {
+      color: var(--text-main);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* ========================================================================
+       NOTIFICATIONS
+       ======================================================================== */
+    .notification-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .notification-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--dash-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .notification-item:hover {
+      border-color: var(--text-light);
+    }
+
+    .notification-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(34, 197, 94, 0.08);
+      color: var(--green-accent);
+    }
+
+    [data-theme="dark"] .notification-icon-wrap {
+      background: rgba(229, 169, 60, 0.12);
+      color: var(--gold-accent);
+    }
+
+    .notification-content h5 {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .notification-content p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .notification-content .notif-time {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* ========================================================================
+       ATTENDANCE SUMMARY CARDS
+       ======================================================================== */
+    .attendance-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 992px) {
+      .attendance-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .attendance-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .attendance-stat-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: var(--transition-standard);
+    }
+
+    .attendance-stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+
+    .attendance-stat-card h4 {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .attendance-stat-card .att-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.35rem;
+    }
+
+    /* ========================================================================
+       RESPONSIVE ADJUSTMENTS
+       ======================================================================== */
+    @media (max-width: 768px) {
+      .middle-content-area {
+        padding: 1.5rem 1rem;
+      }
+
+      .content-header-row {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 0.75rem;
+      }
+
+      .search-wrapper {
+        width: 100%;
+        order: 3;
+      }
+
+      .student-greetings h1 {
+        font-size: 1.3rem;
+      }
+
+      .stat-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stat-card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-actions-group {
+        gap: 0.5rem;
+      }
+    }
+
+    /* Sidebar overlay backdrop for mobile */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    /* Global Transitions & Keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Settings form two-column layout */
+    .settings-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .settings-form-grid .full-width {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+      .settings-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Sidebar Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+
+    <!-- ==================================================
+         COLUMN 1: LEFT SIDEBAR
+         ================================================== -->
+    <aside class="left-sidebar" id="dashboardSidebar">
+
+      <div class="sidebar-top-group">
+        <!-- Logo Area -->
+        <div class="logo-area">
+          <div class="logo-icon"><i data-lucide="award"></i></div>
+          <a href="#" class="logo-text">Edu<span>Reward</span></a>
+        </div>
+
+        <!-- Sidebar Navigation List -->
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-item active" data-view="home" id="nav-home">
+            <a class="sidebar-item-link"><i data-lucide="layout-dashboard"></i> Dashboard Home</a>
+          </li>
+          <li class="sidebar-item" data-view="wallet" id="nav-wallet">
+            <a class="sidebar-item-link"><i data-lucide="wallet"></i> Reward Wallet</a>
+          </li>
+          <li class="sidebar-item" data-view="performance" id="nav-performance">
+            <a class="sidebar-item-link"><i data-lucide="bar-chart-3"></i> Performance Overview</a>
+          </li>
+          <li class="sidebar-item" data-view="feedback" id="nav-feedback">
+            <a class="sidebar-item-link"><i data-lucide="message-square-text"></i> Student Feedback</a>
+          </li>
+          <li class="sidebar-item" data-view="attendance" id="nav-attendance">
+            <a class="sidebar-item-link"><i data-lucide="calendar-check"></i> Attendance</a>
+          </li>
+          <li class="sidebar-item" data-view="courses" id="nav-courses">
+            <a class="sidebar-item-link"><i data-lucide="book-open"></i> Courses & Workshops</a>
+          </li>
+          <li class="sidebar-item" data-view="responsibilities" id="nav-responsibilities">
+            <a class="sidebar-item-link"><i data-lucide="briefcase"></i> Extra Responsibilities</a>
+          </li>
+          <li class="sidebar-item" data-view="marketplace" id="nav-marketplace">
+            <a class="sidebar-item-link"><i data-lucide="shopping-bag"></i> Reward Marketplace</a>
+          </li>
+          <li class="sidebar-item" data-view="complaints" id="nav-complaints">
+            <a class="sidebar-item-link"><i data-lucide="alert-triangle"></i> Complaints & Grievances</a>
+          </li>
+          <li class="sidebar-item" data-view="notifications" id="nav-notifications">
+            <a class="sidebar-item-link"><i data-lucide="bell"></i> Notifications</a>
+          </li>
+          <li class="sidebar-item" data-view="settings" id="nav-settings">
+            <a class="sidebar-item-link"><i data-lucide="settings"></i> Settings</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-bottom-group">
+        <!-- CTA Card -->
+        <div class="sidebar-cta-box">
+          <h4>Academic Staff</h4>
+          <p>Track your achievements, earn rewards, and grow your professional journey.</p>
+          <button class="sidebar-cta-btn" id="ctaViewWalletBtn">View Wallet</button>
+
+          <!-- Illustration SVG -->
+          <svg class="sidebar-cta-illustration" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="35" r="15" fill="white"/>
+            <rect x="30" y="55" width="40" height="25" rx="4" fill="white"/>
+            <circle cx="25" cy="70" r="8" fill="white"/>
+            <circle cx="75" cy="70" r="8" fill="white"/>
+          </svg>
+        </div>
+
+        <!-- Logout Item -->
+        <div class="logout-item">
+          <li class="sidebar-item" data-view="logout" id="nav-logout">
+            <a class="sidebar-item-link"><i data-lucide="log-out"></i> Logout</a>
+          </li>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ==================================================
+         COLUMN 2: MAIN CONTENT AREA
+         ================================================== -->
+    <main class="middle-content-area">
+
+      <!-- Top Header Navbar -->
+      <header class="content-header-row">
+        <div class="header-left-group">
+          <button class="circle-action-btn mobile-nav-trigger" id="mobileMenuBtn" aria-label="Toggle Navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="student-greetings">
+            <p>Welcome Back,</p>
+            <h1 id="greetingName">Faculty Member</h1>
+          </div>
+        </div>
+
+        <div class="header-actions-group">
+          <div class="search-wrapper">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search dashboard..." id="globalSearchInput" aria-label="Search Dashboard">
+          </div>
+
+          <button class="circle-action-btn" id="notifBellBtn" aria-label="Notifications" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="btn-badge-dot" id="notifBadgeDot" style="display:none;"></span>
+          </button>
+
+          <button class="circle-action-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Theme">
+            <i data-lucide="sun" id="themeIconSun"></i>
+            <i data-lucide="moon" id="themeIconMoon" style="display:none;"></i>
+          </button>
+
+          <button class="circle-action-btn logout-action-btn" id="headerLogoutBtn" aria-label="Logout" title="Logout">
+            <i data-lucide="log-out"></i>
+          </button>
+
+          <div class="header-avatar" id="headerAvatar" title="Faculty Profile">
+            <span id="avatarInitials">FM</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           VIEW 1: DASHBOARD HOME
+           ============================================================ -->
+      <div class="dashboard-view-box active-view-box" id="view-home">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <span class="tag-label">Faculty Portal</span>
+          <h2 id="welcomeBannerName">Welcome Back, Faculty Member!</h2>
+          <p class="welcome-subtitle" id="welcomeBannerSubtitle">Academic Staff · Institution</p>
+          <p class="welcome-desc">Your EduReward dashboard is ready. Track your performance, earn reward points, and redeem benefits.</p>
+
+          <!-- Decorative SVG -->
+          <svg class="welcome-banner-decor" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="90" cy="90" r="80" stroke="white" stroke-width="2" opacity="0.3"/>
+            <circle cx="90" cy="90" r="55" stroke="white" stroke-width="1.5" opacity="0.2"/>
+            <circle cx="90" cy="90" r="30" fill="white" opacity="0.15"/>
+            <path d="M70 85 L90 65 L110 85 L105 115 L75 115 Z" fill="white" opacity="0.25"/>
+          </svg>
+        </div>
+
+        <!-- Overview Stat Cards -->
+        <div>
+          <div class="section-title-row">
+            <h2>Overview</h2>
+          </div>
+          <div class="stat-card-grid">
+            <div class="stat-card" id="homeStatPoints">
+              <div class="stat-icon-container si-gold">
+                <i data-lucide="coins"></i>
+              </div>
+              <div class="stat-details">
+                <h3>Total Reward Points</h3>
+                <p class="stat-value" id="homeStatPointsVal">0</p>
+              </div>
+            </div>
+            <div class="stat-card" id="homeStatFeedback">
+              <div class="stat-icon-container si-blue">
+                <i data-lucide="message-square"></i>
+              </div>
+              <div class="stat-details">
+                <h3>Feedback Received</h3>
+                <p class="stat-value" id="homeStatFeedbackVal">0</p>
+              </div>
+            </div>
+            <div class="stat-card" id="homeStatAttendance">
+              <div class="stat-icon-container si-green">
+                <i data-lucide="calendar-check"></i>
+              </div>
+              <div class="stat-details">
+                <h3>Attendance Rate</h3>
+                <p class="stat-value" id="homeStatAttendanceVal">--</p>
+              </div>
+            </div>
+            <div class="stat-card" id="homeStatCourses">
+              <div class="stat-icon-container si-purple">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+              <div class="stat-details">
+                <h3>Courses Completed</h3>
+                <p class="stat-value" id="homeStatCoursesVal">0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div>
+          <div class="section-title-row">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="quick-actions-grid">
+            <div class="quick-action-card" id="qaSubmitCert" data-target="courses">
+              <div class="qa-icon"><i data-lucide="upload"></i></div>
+              <h4>Submit Certificate</h4>
+              <p>Upload course completions and workshop certifications to earn reward points.</p>
+            </div>
+            <div class="quick-action-card" id="qaViewFeedback" data-target="feedback">
+              <div class="qa-icon"><i data-lucide="message-square-text"></i></div>
+              <h4>View Feedback</h4>
+              <p>Review verified student feedback and evaluation ratings for your courses.</p>
+            </div>
+            <div class="quick-action-card" id="qaRedeemRewards" data-target="marketplace">
+              <div class="qa-icon"><i data-lucide="gift"></i></div>
+              <h4>Redeem Rewards</h4>
+              <p>Browse and redeem available benefits using your earned reward points.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 2: REWARD WALLET
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-wallet">
+        <div class="section-title-row">
+          <h2>Reward Wallet</h2>
+        </div>
+
+        <!-- Wallet Stat Cards -->
+        <div class="wallet-stat-grid">
+          <div class="wallet-stat-card golden-glow">
+            <h4>Total Earned Points</h4>
+            <p class="wallet-value" id="walletTotalEarned">0</p>
+          </div>
+          <div class="wallet-stat-card">
+            <h4>Redeemed Points</h4>
+            <p class="wallet-value" id="walletRedeemed">0</p>
+          </div>
+          <div class="wallet-stat-card">
+            <h4>Available Balance</h4>
+            <p class="wallet-value" id="walletBalance">0</p>
+          </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="dashboard-inner-card">
+          <div class="section-title-row" style="margin-bottom: 1rem;">
+            <h2>Transaction History</h2>
+          </div>
+          <div id="transactionListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 3: PERFORMANCE OVERVIEW
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-performance">
+        <div class="section-title-row">
+          <h2>Performance Overview</h2>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card" id="perfAttendance">
+            <div class="metric-icon-wrap si-green">
+              <i data-lucide="calendar-check"></i>
+            </div>
+            <div class="metric-content">
+              <h4>Attendance Status</h4>
+              <p class="metric-value" id="perfAttVal" style="display:none;">--</p>
+              <p class="metric-empty-text" id="perfAttEmpty">Will update after attendance records are synced.</p>
+            </div>
+          </div>
+
+          <div class="metric-card" id="perfFeedbackScore">
+            <div class="metric-icon-wrap si-gold">
+              <i data-lucide="star"></i>
+            </div>
+            <div class="metric-content">
+              <h4>Student Feedback Score</h4>
+              <p class="metric-value" id="perfFbVal" style="display:none;">--</p>
+              <p class="metric-empty-text" id="perfFbEmpty">Awaiting student evaluations.</p>
+            </div>
+          </div>
+
+          <div class="metric-card" id="perfCourseCompletion">
+            <div class="metric-icon-wrap si-blue">
+              <i data-lucide="book-open"></i>
+            </div>
+            <div class="metric-content">
+              <h4>Course Completion</h4>
+              <p class="metric-value" id="perfCourseVal" style="display:none;">--</p>
+              <p class="metric-empty-text" id="perfCourseEmpty">No courses submitted yet.</p>
+            </div>
+          </div>
+
+          <div class="metric-card" id="perfWorkshop">
+            <div class="metric-icon-wrap si-purple">
+              <i data-lucide="presentation"></i>
+            </div>
+            <div class="metric-content">
+              <h4>Workshop Participation</h4>
+              <p class="metric-value" id="perfWorkVal" style="display:none;">--</p>
+              <p class="metric-empty-text" id="perfWorkEmpty">No workshops recorded.</p>
+            </div>
+          </div>
+
+          <div class="metric-card" id="perfContributions">
+            <div class="metric-icon-wrap si-rose">
+              <i data-lucide="award"></i>
+            </div>
+            <div class="metric-content">
+              <h4>Extra Academic Contributions</h4>
+              <p class="metric-value" id="perfContribVal" style="display:none;">--</p>
+              <p class="metric-empty-text" id="perfContribEmpty">No contributions logged.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 4: STUDENT FEEDBACK
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-feedback">
+        <div class="section-title-row">
+          <h2>Student Feedback</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <div class="filter-bar">
+            <select id="feedbackSubjectFilter" aria-label="Filter by subject">
+              <option value="all">All Subjects</option>
+            </select>
+          </div>
+          <div id="feedbackListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 5: ATTENDANCE
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-attendance">
+        <div class="section-title-row">
+          <h2>Attendance</h2>
+        </div>
+
+        <!-- Attendance Summary -->
+        <div class="attendance-summary-grid" id="attendanceSummaryGrid">
+          <div class="attendance-stat-card">
+            <h4>Working Days</h4>
+            <p class="att-value" id="attWorkingDays">--</p>
+          </div>
+          <div class="attendance-stat-card">
+            <h4>Present</h4>
+            <p class="att-value" id="attPresent">--</p>
+          </div>
+          <div class="attendance-stat-card">
+            <h4>Absent</h4>
+            <p class="att-value" id="attAbsent">--</p>
+          </div>
+          <div class="attendance-stat-card">
+            <h4>Late Arrivals</h4>
+            <p class="att-value" id="attLate">--</p>
+          </div>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="dashboard-inner-card">
+          <div class="section-title-row" style="margin-bottom: 1rem;">
+            <h2>Attendance Log</h2>
+          </div>
+          <div id="attendanceTableContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 6: COURSES & WORKSHOPS
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-courses">
+        <div class="section-title-row">
+          <h2>Courses & Workshops</h2>
+        </div>
+
+        <!-- Submission Form -->
+        <div class="dashboard-inner-card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">Submit New Certification</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">Upload your course completions to earn reward points.</p>
+
+          <form id="courseSubmitForm" class="form-group-grid">
+            <div class="faculty-form-group">
+              <label for="courseTitle">Course / Workshop Title</label>
+              <input type="text" id="courseTitle" placeholder="e.g. Machine Learning Fundamentals" required>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="courseDate">Completion Date</label>
+              <input type="date" id="courseDate" required>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="courseCategory">Category</label>
+              <select id="courseCategory" required>
+                <option value="">Select Category</option>
+                <option value="Course Certification">Course Certification</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Conference">Conference</option>
+                <option value="FDP">FDP</option>
+              </select>
+            </div>
+
+            <div class="faculty-form-group">
+              <label>Certificate File</label>
+              <div class="upload-zone" id="courseUploadZone">
+                <input type="file" id="courseCertFile" accept=".pdf,.jpg,.jpeg,.png">
+                <div class="upload-label">
+                  <i data-lucide="upload-cloud"></i>
+                  <span id="courseFileName">Click to upload or drag & drop</span>
+                  <span class="upload-hint">PDF, JPG, PNG (Max 5MB)</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="modal-submit-btn" id="courseSubmitBtn">
+              Submit Certification
+            </button>
+          </form>
+        </div>
+
+        <!-- Submitted Courses List -->
+        <div class="dashboard-inner-card">
+          <div class="section-title-row" style="margin-bottom: 1rem;">
+            <h2>Submitted Certifications</h2>
+          </div>
+          <div id="coursesListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 7: EXTRA RESPONSIBILITIES
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-responsibilities">
+        <div class="section-title-row">
+          <h2>Extra Responsibilities</h2>
+        </div>
+
+        <!-- Submission Form -->
+        <div class="dashboard-inner-card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">Log New Activity</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">Record your extra-curricular contributions and responsibilities.</p>
+
+          <form id="responsibilitySubmitForm" class="form-group-grid">
+            <div class="faculty-form-group">
+              <label for="respTitle">Activity Title</label>
+              <input type="text" id="respTitle" placeholder="e.g. Annual Tech Fest Coordinator" required>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="respCategory">Category</label>
+              <select id="respCategory" required>
+                <option value="">Select Category</option>
+                <option value="Event Coordination">Event Coordination</option>
+                <option value="Mentorship">Mentorship</option>
+                <option value="Committee Work">Committee Work</option>
+                <option value="Research Supervision">Research Supervision</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="respDescription">Description</label>
+              <textarea id="respDescription" placeholder="Describe your contribution..." required></textarea>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="respDate">Date</label>
+              <input type="date" id="respDate" required>
+            </div>
+
+            <div class="faculty-form-group">
+              <label>Proof Document</label>
+              <div class="upload-zone" id="respUploadZone">
+                <input type="file" id="respProofFile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <div class="upload-label">
+                  <i data-lucide="upload-cloud"></i>
+                  <span id="respFileName">Click to upload or drag & drop</span>
+                  <span class="upload-hint">PDF, JPG, PNG, DOC (Max 5MB)</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="modal-submit-btn" id="respSubmitBtn">
+              Submit Activity
+            </button>
+          </form>
+        </div>
+
+        <!-- Submitted Activities List -->
+        <div class="dashboard-inner-card">
+          <div class="section-title-row" style="margin-bottom: 1rem;">
+            <h2>Submitted Activities</h2>
+          </div>
+          <div id="responsibilitiesListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 8: REWARD MARKETPLACE
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-marketplace">
+        <div class="section-title-row">
+          <h2>Reward Marketplace</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Available Balance: <strong id="marketplaceBalance" style="color: var(--gold-primary);">0</strong> pts</p>
+        </div>
+
+        <div class="marketplace-grid" id="marketplaceGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 9: COMPLAINTS & GRIEVANCES
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-complaints">
+        <div class="section-title-row">
+          <h2>Complaints & Grievances</h2>
+        </div>
+
+        <!-- Submission Form -->
+        <div class="dashboard-inner-card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">Submit a Grievance</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">All complaints are handled confidentially by the HR department.</p>
+
+          <form id="complaintSubmitForm" class="form-group-grid">
+            <div class="faculty-form-group">
+              <label for="complaintCategory">Category</label>
+              <select id="complaintCategory" required>
+                <option value="">Select Category</option>
+                <option value="Workload Concern">Workload Concern</option>
+                <option value="Communication Issue">Communication Issue</option>
+                <option value="Facility Problem">Facility Problem</option>
+                <option value="Policy Feedback">Policy Feedback</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="complaintSubject">Subject</label>
+              <input type="text" id="complaintSubject" placeholder="Brief subject line" required>
+            </div>
+
+            <div class="faculty-form-group">
+              <label for="complaintDescription">Description</label>
+              <textarea id="complaintDescription" placeholder="Describe your concern in detail..." required></textarea>
+            </div>
+
+            <button type="submit" class="modal-submit-btn" id="complaintSubmitBtn">
+              Submit Grievance
+            </button>
+          </form>
+        </div>
+
+        <!-- Complaints List -->
+        <div class="dashboard-inner-card">
+          <div class="section-title-row" style="margin-bottom: 1rem;">
+            <h2>My Grievances</h2>
+          </div>
+          <div id="complaintsListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 10: NOTIFICATIONS
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-notifications">
+        <div class="section-title-row">
+          <h2>Notifications</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <div id="notificationsListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           VIEW 11: SETTINGS
+           ============================================================ -->
+      <div class="dashboard-view-box" id="view-settings">
+        <div class="section-title-row">
+          <h2>Profile Settings</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">Account Information</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">Update your personal details and preferences.</p>
+
+          <form id="settingsForm" class="form-group-grid">
+            <div class="settings-form-grid">
+              <div class="faculty-form-group">
+                <label for="settingsName">Faculty Name</label>
+                <input type="text" id="settingsName" placeholder="Your full name">
+              </div>
+              <div class="faculty-form-group">
+                <label for="settingsEmail">Email Address</label>
+                <input type="email" id="settingsEmail" placeholder="your@email.com" readonly>
+              </div>
+              <div class="faculty-form-group">
+                <label for="settingsInstitution">Institution</label>
+                <input type="text" id="settingsInstitution" placeholder="Your institution">
+              </div>
+              <div class="faculty-form-group">
+                <label for="settingsDepartment">Department</label>
+                <input type="text" id="settingsDepartment" placeholder="Your department">
+              </div>
+              <div class="faculty-form-group full-width">
+                <label for="settingsPassword">Update Password</label>
+                <input type="password" id="settingsPassword" placeholder="Enter new password (leave blank to keep current)">
+              </div>
+            </div>
+
+            <button type="submit" class="modal-submit-btn" id="settingsSaveBtn">
+              Save Settings
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================================================================
+       JAVASCRIPT ENGINE
+       ================================================================ -->
+  <script>
+    /* =====================================================================
+       UTILITY FUNCTIONS
+       ===================================================================== */
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function generateId() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 6);
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '--';
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getLS(key) {
+      try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setLS(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        console.error('localStorage write error:', e);
+      }
+    }
+
+    /* =====================================================================
+       1. ACCESS CONTROL
+       ===================================================================== */
+    let currentSession = null;
+
+    function initAccessControl() {
+      const sessionRaw = localStorage.getItem('current_faculty_session');
+      if (!sessionRaw) {
+        alert('Access denied. Please login as faculty to continue.');
+        window.location.href = 'index.html#login';
+        return false;
+      }
+      try {
+        currentSession = JSON.parse(sessionRaw);
+      } catch (e) {
+        alert('Access denied. Invalid session.');
+        window.location.href = 'index.html#login';
+        return false;
+      }
+
+      if (!currentSession || !currentSession.email) {
+        alert('Access denied. Please login as faculty to continue.');
+        window.location.href = 'index.html#login';
+        return false;
+      }
+
+      const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+      const matchedUser = users.find(u => u.email === currentSession.email.toLowerCase().trim());
+      if (!matchedUser || matchedUser.role !== "faculty" || matchedUser.facultyCategory !== "Academic Staff") {
+        localStorage.removeItem('current_faculty_session');
+        alert('Access Denied: Invalid session or role mismatch.');
+        window.location.href = 'index.html#login';
+        return false;
+      }
+
+      // Populate greeting
+      const name = currentSession.name || 'Faculty Member';
+      const institution = currentSession.institution || 'Institution';
+      document.getElementById('greetingName').textContent = name;
+      document.getElementById('welcomeBannerName').textContent = 'Welcome Back, ' + name + '!';
+      document.getElementById('welcomeBannerSubtitle').textContent = 'Academic Staff · ' + institution;
+
+      // Avatar initials
+      const parts = name.trim().split(' ');
+      const initials = parts.length >= 2
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : name.substring(0, 2).toUpperCase();
+      document.getElementById('avatarInitials').textContent = initials;
+
+      return true;
+    }
+
+    /* =====================================================================
+       2. TOAST SYSTEM
+       ===================================================================== */
+    function showToast(message, isSuccess = true) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-card ' + (isSuccess ? 'success' : 'error');
+      toast.innerHTML = `
+        <i data-lucide="${isSuccess ? 'check-circle' : 'alert-circle'}" style="width:20px;height:20px;flex-shrink:0;"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [toast] });
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(20px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    /* =====================================================================
+       3. THEME TOGGLE
+       ===================================================================== */
+    function initTheme() {
+      const btn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('themeIconSun');
+      const moonIcon = document.getElementById('themeIconMoon');
+
+      function applyThemeIcons() {
+        const current = document.documentElement.getAttribute('data-theme');
+        if (current === 'dark') {
+          sunIcon.style.display = 'none';
+          moonIcon.style.display = 'block';
+        } else {
+          sunIcon.style.display = 'block';
+          moonIcon.style.display = 'none';
+        }
+      }
+
+      applyThemeIcons();
+
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        applyThemeIcons();
+      });
+    }
+
+    /* =====================================================================
+       4. NAVIGATION SYSTEM
+       ===================================================================== */
+    let currentView = 'home';
+
+    function initNavigation() {
+      const sidebarItems = document.querySelectorAll('.sidebar-item[data-view]');
+      const sidebar = document.getElementById('dashboardSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+
+      // Sidebar nav click
+      sidebarItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const view = item.getAttribute('data-view');
+          if (view === 'logout') {
+            handleLogout();
+            return;
+          }
+          switchView(view);
+          // Close mobile sidebar
+          sidebar.classList.remove('mobile-open');
+          overlay.classList.remove('active');
+        });
+      });
+
+      // Mobile hamburger
+      mobileBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('mobile-open');
+        overlay.classList.toggle('active');
+      });
+
+      // Overlay click closes sidebar
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('active');
+      });
+
+      // Quick action cards navigation
+      document.querySelectorAll('.quick-action-card[data-target]').forEach(card => {
+        card.addEventListener('click', () => {
+          switchView(card.getAttribute('data-target'));
+        });
+      });
+
+      // CTA button
+      document.getElementById('ctaViewWalletBtn').addEventListener('click', () => {
+        switchView('wallet');
+      });
+
+      // Header notification bell
+      document.getElementById('notifBellBtn').addEventListener('click', () => {
+        switchView('notifications');
+      });
+
+      // Header logout
+      document.getElementById('headerLogoutBtn').addEventListener('click', handleLogout);
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+
+      // Update sidebar active state
+      document.querySelectorAll('.sidebar-item[data-view]').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-view') === viewName);
+      });
+
+      // Show/hide view boxes
+      document.querySelectorAll('.dashboard-view-box').forEach(box => {
+        box.classList.remove('active-view-box');
+      });
+
+      const targetView = document.getElementById('view-' + viewName);
+      if (targetView) {
+        targetView.classList.add('active-view-box');
+        // Reset animation
+        targetView.style.animation = 'none';
+        targetView.offsetHeight; // trigger reflow
+        targetView.style.animation = '';
+      }
+
+      // Load view-specific data
+      loadViewData(viewName);
+    }
+
+    function loadViewData(viewName) {
+      switch(viewName) {
+        case 'home': loadHomeStats(); break;
+        case 'wallet': loadWallet(); break;
+        case 'performance': loadPerformance(); break;
+        case 'feedback': loadFeedback(); break;
+        case 'attendance': loadAttendance(); break;
+        case 'courses': loadCourses(); break;
+        case 'responsibilities': loadResponsibilities(); break;
+        case 'marketplace': loadMarketplace(); break;
+        case 'complaints': loadComplaints(); break;
+        case 'notifications': loadNotifications(); break;
+        case 'settings': loadSettings(); break;
+      }
+    }
+
+    /* =====================================================================
+       5. WALLET CALCULATIONS HELPER
+       ===================================================================== */
+    function calcWalletStats() {
+      const transactions = getLS('faculty_wallet_transactions') || [];
+      let earned = 0, redeemed = 0;
+      transactions.forEach(t => {
+        if (t.type === 'earned' || t.type === 'credit') {
+          earned += (t.points || 0);
+        } else if (t.type === 'redeemed' || t.type === 'debit') {
+          redeemed += (t.points || 0);
+        }
+      });
+      return { earned, redeemed, balance: earned - redeemed };
+    }
+
+    /* =====================================================================
+       6. LOAD HOME STATS
+       ===================================================================== */
+    function loadHomeStats() {
+      const wallet = calcWalletStats();
+      document.getElementById('homeStatPointsVal').textContent = wallet.balance.toLocaleString();
+
+      const feedback = getLS('faculty_received_feedback') || [];
+      document.getElementById('homeStatFeedbackVal').textContent = feedback.length.toString();
+
+      const attendance = getLS('faculty_attendance_logs') || [];
+      if (attendance.length > 0) {
+        const present = attendance.filter(a => a.status === 'Present').length;
+        const rate = Math.round((present / attendance.length) * 100);
+        document.getElementById('homeStatAttendanceVal').textContent = rate + '%';
+      } else {
+        document.getElementById('homeStatAttendanceVal').textContent = '--';
+      }
+
+      const courses = getLS('faculty_courses') || [];
+      const approved = courses.filter(c => c.status === 'Approved').length;
+      document.getElementById('homeStatCoursesVal').textContent = approved.toString();
+    }
+
+    /* =====================================================================
+       7. LOAD WALLET
+       ===================================================================== */
+    function loadWallet() {
+      const wallet = calcWalletStats();
+      document.getElementById('walletTotalEarned').textContent = wallet.earned.toLocaleString();
+      document.getElementById('walletRedeemed').textContent = wallet.redeemed.toLocaleString();
+      document.getElementById('walletBalance').textContent = wallet.balance.toLocaleString();
+
+      const transactions = getLS('faculty_wallet_transactions') || [];
+      const container = document.getElementById('transactionListContainer');
+
+      if (transactions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="wallet" class="empty-icon"></i>
+            <h3>No Transactions Yet</h3>
+            <p>No reward transactions yet. Earn points through performance, certifications, and extra responsibilities.</p>
+          </div>
+        `;
+      } else {
+        const sorted = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+        let html = '<div class="transaction-list">';
+        sorted.forEach(t => {
+          const isEarned = (t.type === 'earned' || t.type === 'credit');
+          html += `
+            <div class="transaction-item">
+              <div class="transaction-left">
+                <div class="transaction-icon ${isEarned ? 'earned' : 'redeemed'}">
+                  <i data-lucide="${isEarned ? 'trending-up' : 'trending-down'}"></i>
+                </div>
+                <div class="transaction-info">
+                  <h5>${t.description || 'Transaction'}</h5>
+                  <p>${formatDate(t.date)}</p>
+                </div>
+              </div>
+              <span class="transaction-points ${isEarned ? 'positive' : 'negative'}">
+                ${isEarned ? '+' : '-'}${t.points || 0} pts
+              </span>
+            </div>
+          `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    /* =====================================================================
+       8. LOAD PERFORMANCE
+       ===================================================================== */
+    function loadPerformance() {
+      // Attendance
+      const attendance = getLS('faculty_attendance_logs') || [];
+      if (attendance.length > 0) {
+        const present = attendance.filter(a => a.status === 'Present').length;
+        const rate = Math.round((present / attendance.length) * 100);
+        document.getElementById('perfAttVal').textContent = rate + '% (' + present + '/' + attendance.length + ')';
+        document.getElementById('perfAttVal').style.display = 'block';
+        document.getElementById('perfAttEmpty').style.display = 'none';
+      } else {
+        document.getElementById('perfAttVal').style.display = 'none';
+        document.getElementById('perfAttEmpty').style.display = 'block';
+      }
+
+      // Student Feedback Score
+      const feedback = getLS('faculty_received_feedback') || [];
+      if (feedback.length > 0) {
+        const avg = feedback.reduce((sum, f) => sum + (f.rating || 0), 0) / feedback.length;
+        document.getElementById('perfFbVal').textContent = avg.toFixed(1) + ' / 10';
+        document.getElementById('perfFbVal').style.display = 'block';
+        document.getElementById('perfFbEmpty').style.display = 'none';
+      } else {
+        document.getElementById('perfFbVal').style.display = 'none';
+        document.getElementById('perfFbEmpty').style.display = 'block';
+      }
+
+      // Course Completion
+      const courses = getLS('faculty_courses') || [];
+      const approvedCourses = courses.filter(c => c.status === 'Approved');
+      if (approvedCourses.length > 0) {
+        document.getElementById('perfCourseVal').textContent = approvedCourses.length + ' Completed';
+        document.getElementById('perfCourseVal').style.display = 'block';
+        document.getElementById('perfCourseEmpty').style.display = 'none';
+      } else {
+        document.getElementById('perfCourseVal').style.display = 'none';
+        document.getElementById('perfCourseEmpty').style.display = 'block';
+      }
+
+      // Workshop
+      const workshops = courses.filter(c => c.category === 'Workshop' && c.status === 'Approved');
+      if (workshops.length > 0) {
+        document.getElementById('perfWorkVal').textContent = workshops.length + ' Attended';
+        document.getElementById('perfWorkVal').style.display = 'block';
+        document.getElementById('perfWorkEmpty').style.display = 'none';
+      } else {
+        document.getElementById('perfWorkVal').style.display = 'none';
+        document.getElementById('perfWorkEmpty').style.display = 'block';
+      }
+
+      // Extra Contributions
+      const responsibilities = getLS('faculty_responsibilities') || [];
+      if (responsibilities.length > 0) {
+        document.getElementById('perfContribVal').textContent = responsibilities.length + ' Logged';
+        document.getElementById('perfContribVal').style.display = 'block';
+        document.getElementById('perfContribEmpty').style.display = 'none';
+      } else {
+        document.getElementById('perfContribVal').style.display = 'none';
+        document.getElementById('perfContribEmpty').style.display = 'block';
+      }
+    }
+
+    /* =====================================================================
+       9. LOAD FEEDBACK
+       ===================================================================== */
+    function loadFeedback() {
+      const feedback = getLS('faculty_received_feedback') || [];
+      const container = document.getElementById('feedbackListContainer');
+      const filterSelect = document.getElementById('feedbackSubjectFilter');
+
+      // Populate subject filter
+      const subjects = [...new Set(feedback.map(f => f.subject).filter(Boolean))];
+      filterSelect.innerHTML = '<option value="all">All Subjects</option>';
+      subjects.forEach(s => {
+        filterSelect.innerHTML += `<option value="${s}">${s}</option>`;
+      });
+
+      function renderFeedback(filter) {
+        let filtered = feedback;
+        if (filter && filter !== 'all') {
+          filtered = feedback.filter(f => f.subject === filter);
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state-box">
+              <i data-lucide="message-square-text" class="empty-icon"></i>
+              <h3>No Feedback Available</h3>
+              <p>No verified student feedback available yet. Feedback will appear here after student evaluations are processed by HR.</p>
+            </div>
+          `;
+        } else {
+          let html = '';
+          filtered.forEach(f => {
+            const ratingPct = ((f.rating || 0) / 10) * 100;
+            html += `
+              <div class="feedback-card">
+                <div class="feedback-header">
+                  <span class="fb-student-id">${f.studentId || 'Anonymous Student'}</span>
+                  <span class="fb-date">${formatDate(f.date)}</span>
+                </div>
+                <p class="feedback-subject">${f.subject || 'General Feedback'}</p>
+                <div class="feedback-rating">
+                  <span class="rating-value">${f.rating || 0}/10</span>
+                  <div class="rating-bar">
+                    <div class="rating-fill" style="width: ${ratingPct}%"></div>
+                  </div>
+                </div>
+                <p class="feedback-comment">${f.comment || 'No additional comments.'}</p>
+              </div>
+            `;
+          });
+          container.innerHTML = html;
+        }
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      renderFeedback('all');
+      filterSelect.addEventListener('change', () => {
+        renderFeedback(filterSelect.value);
+      });
+    }
+
+    /* =====================================================================
+       10. LOAD ATTENDANCE
+       ===================================================================== */
+    function loadAttendance() {
+      const logs = getLS('faculty_attendance_logs') || [];
+      const container = document.getElementById('attendanceTableContainer');
+
+      // Summary stats
+      if (logs.length > 0) {
+        const present = logs.filter(a => a.status === 'Present').length;
+        const absent = logs.filter(a => a.status === 'Absent').length;
+        const late = logs.filter(a => a.status === 'Late').length;
+        document.getElementById('attWorkingDays').textContent = logs.length;
+        document.getElementById('attPresent').textContent = present;
+        document.getElementById('attAbsent').textContent = absent;
+        document.getElementById('attLate').textContent = late;
+      } else {
+        document.getElementById('attWorkingDays').textContent = '--';
+        document.getElementById('attPresent').textContent = '--';
+        document.getElementById('attAbsent').textContent = '--';
+        document.getElementById('attLate').textContent = '--';
+      }
+
+      if (logs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="calendar-check" class="empty-icon"></i>
+            <h3>No Attendance Records</h3>
+            <p>No attendance records available. Records will sync automatically from the institution's attendance system.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      const sorted = [...logs].sort((a, b) => new Date(b.date) - new Date(a.date));
+      let html = `
+        <div class="table-container">
+          <table class="premium-data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Check-in Time</th>
+                <th>Check-out Time</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      sorted.forEach(log => {
+        const statusClass = log.status === 'Present' ? 'approved' : (log.status === 'Late' ? 'pending' : 'rejected');
+        html += `
+          <tr>
+            <td>${formatDate(log.date)}</td>
+            <td><span class="status-badge ${statusClass}">${log.status || '--'}</span></td>
+            <td>${log.checkIn || '--'}</td>
+            <td>${log.checkOut || '--'}</td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody></table></div>';
+      container.innerHTML = html;
+    }
+
+    /* =====================================================================
+       11. LOAD COURSES
+       ===================================================================== */
+    function loadCourses() {
+      const courses = getLS('faculty_courses') || [];
+      const container = document.getElementById('coursesListContainer');
+
+      if (courses.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="book-open" class="empty-icon"></i>
+            <h3>No Certifications Submitted</h3>
+            <p>No certifications submitted yet. Upload your course completions to earn reward points.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      const sorted = [...courses].sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+      let html = '<div class="entry-list">';
+      sorted.forEach(c => {
+        const statusClass = (c.status || 'Pending').toLowerCase();
+        html += `
+          <div class="entry-card">
+            <div class="entry-card-info">
+              <h5>${c.title || 'Untitled'}</h5>
+              <p>${c.category || '--'} · ${formatDate(c.date)} · Submitted ${formatDate(c.submittedAt)}</p>
+            </div>
+            <div class="entry-card-meta">
+              ${c.points ? `<span class="points-earned">+${c.points} pts</span>` : ''}
+              <span class="status-badge ${statusClass}">${c.status || 'Pending'}</span>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function initCourseForm() {
+      const form = document.getElementById('courseSubmitForm');
+      const fileInput = document.getElementById('courseCertFile');
+      const fileLabel = document.getElementById('courseFileName');
+
+      fileInput.addEventListener('change', () => {
+        fileLabel.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : 'Click to upload or drag & drop';
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('courseTitle').value.trim();
+        const date = document.getElementById('courseDate').value;
+        const category = document.getElementById('courseCategory').value;
+
+        if (!title || !date || !category) {
+          showToast('Please fill in all required fields.', false);
+          return;
+        }
+
+        const courses = getLS('faculty_courses') || [];
+        const newCourse = {
+          id: generateId(),
+          title,
+          date,
+          category,
+          fileName: fileInput.files.length > 0 ? fileInput.files[0].name : null,
+          status: 'Pending',
+          points: 0,
+          submittedAt: new Date().toISOString()
+        };
+
+        courses.push(newCourse);
+        setLS('faculty_courses', courses);
+
+        form.reset();
+        fileLabel.textContent = 'Click to upload or drag & drop';
+        showToast('Certification submitted successfully! Awaiting HR review.', true);
+        loadCourses();
+      });
+    }
+
+    /* =====================================================================
+       12. LOAD RESPONSIBILITIES
+       ===================================================================== */
+    function loadResponsibilities() {
+      const responsibilities = getLS('faculty_responsibilities') || [];
+      const container = document.getElementById('responsibilitiesListContainer');
+
+      if (responsibilities.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="briefcase" class="empty-icon"></i>
+            <h3>No Activities Logged</h3>
+            <p>No extra responsibilities recorded yet. Log your contributions to build your profile and earn points.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      const sorted = [...responsibilities].sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+      let html = '<div class="entry-list">';
+      sorted.forEach(r => {
+        const statusClass = (r.status || 'Pending').toLowerCase();
+        html += `
+          <div class="entry-card">
+            <div class="entry-card-info">
+              <h5>${r.title || 'Untitled'}</h5>
+              <p>${r.category || '--'} · ${formatDate(r.date)} · Submitted ${formatDate(r.submittedAt)}</p>
+            </div>
+            <div class="entry-card-meta">
+              ${r.points ? `<span class="points-earned">+${r.points} pts</span>` : ''}
+              <span class="status-badge ${statusClass}">${r.status || 'Pending'}</span>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function initResponsibilityForm() {
+      const form = document.getElementById('responsibilitySubmitForm');
+      const fileInput = document.getElementById('respProofFile');
+      const fileLabel = document.getElementById('respFileName');
+
+      fileInput.addEventListener('change', () => {
+        fileLabel.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : 'Click to upload or drag & drop';
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('respTitle').value.trim();
+        const category = document.getElementById('respCategory').value;
+        const description = document.getElementById('respDescription').value.trim();
+        const date = document.getElementById('respDate').value;
+
+        if (!title || !category || !description || !date) {
+          showToast('Please fill in all required fields.', false);
+          return;
+        }
+
+        const responsibilities = getLS('faculty_responsibilities') || [];
+        const newResp = {
+          id: generateId(),
+          title,
+          category,
+          description,
+          date,
+          fileName: fileInput.files.length > 0 ? fileInput.files[0].name : null,
+          status: 'Pending',
+          points: 0,
+          submittedAt: new Date().toISOString()
+        };
+
+        responsibilities.push(newResp);
+        setLS('faculty_responsibilities', responsibilities);
+
+        form.reset();
+        fileLabel.textContent = 'Click to upload or drag & drop';
+        showToast('Activity submitted successfully! Awaiting HR review.', true);
+        loadResponsibilities();
+      });
+    }
+
+    /* =====================================================================
+       13. LOAD MARKETPLACE
+       ===================================================================== */
+    const MARKETPLACE_ITEMS = [
+      {
+        id: 'rw_leave',
+        title: 'Leave Without Salary Deduction',
+        points: 500,
+        icon: 'calendar-off',
+        description: 'Enjoy a fully paid day off without any salary deduction. Perfect for personal wellness days.'
+      },
+      {
+        id: 'rw_noreschedule',
+        title: 'No Class Rescheduling',
+        points: 300,
+        icon: 'calendar-x',
+        description: 'Skip class rescheduling obligations for a week. Your schedule stays exactly as is.'
+      },
+      {
+        id: 'rw_timetable',
+        title: 'Preferred Timetable',
+        points: 400,
+        icon: 'clock',
+        description: 'Get priority in selecting your preferred lecture timeslots for the upcoming semester.'
+      },
+      {
+        id: 'rw_flexible',
+        title: 'Flexible Work Day',
+        points: 350,
+        icon: 'home',
+        description: 'Work remotely for a day with full flexibility on task completion timelines.'
+      },
+      {
+        id: 'rw_workshop',
+        title: 'Workshop Sponsorship',
+        points: 600,
+        icon: 'ticket',
+        description: 'Get full sponsorship for attending an external professional development workshop.'
+      },
+      {
+        id: 'rw_certificate',
+        title: 'Appreciation Certificate',
+        points: 150,
+        icon: 'file-badge',
+        description: 'Receive an official letter of appreciation signed by the Dean and HR department.'
+      },
+      {
+        id: 'rw_excellence',
+        title: 'Faculty Excellence Badge',
+        points: 800,
+        icon: 'shield-check',
+        description: 'Earn the prestigious Faculty Excellence Badge displayed on your institutional profile.'
+      }
+    ];
+
+    function loadMarketplace() {
+      const wallet = calcWalletStats();
+      const balance = wallet.balance;
+      document.getElementById('marketplaceBalance').textContent = balance.toLocaleString();
+
+      const grid = document.getElementById('marketplaceGrid');
+      let html = '';
+
+      MARKETPLACE_ITEMS.forEach(item => {
+        const canAfford = balance >= item.points;
+        html += `
+          <div class="reward-card" id="reward-${item.id}">
+            <div class="reward-card-icon">
+              <i data-lucide="${item.icon}"></i>
+            </div>
+            <h4>${item.title}</h4>
+            <span class="reward-points-tag">${item.points} Points Required</span>
+            <p class="reward-desc">${item.description}</p>
+            <button class="redeem-btn ${canAfford ? 'active-redeem' : 'disabled-redeem'}"
+                    ${canAfford ? '' : 'disabled'}
+                    onclick="redeemReward('${item.id}', '${item.title}', ${item.points})"
+                    id="redeemBtn-${item.id}">
+              ${canAfford ? 'Redeem Now' : 'Insufficient Points'}
+            </button>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function redeemReward(id, title, points) {
+      const wallet = calcWalletStats();
+      if (wallet.balance < points) {
+        showToast('Insufficient reward points to redeem this benefit.', false);
+        return;
+      }
+
+      if (!confirm(`Are you sure you want to redeem "${title}" for ${points} points?`)) {
+        return;
+      }
+
+      const transactions = getLS('faculty_wallet_transactions') || [];
+      transactions.push({
+        id: generateId(),
+        type: 'redeemed',
+        points: points,
+        description: 'Redeemed: ' + title,
+        date: new Date().toISOString()
+      });
+      setLS('faculty_wallet_transactions', transactions);
+
+      showToast(`Successfully redeemed "${title}"! HR will process your request shortly.`, true);
+      loadMarketplace();
+    }
+
+    /* =====================================================================
+       14. LOAD COMPLAINTS
+       ===================================================================== */
+    function loadComplaints() {
+      const complaints = getLS('faculty_complaints') || [];
+      const container = document.getElementById('complaintsListContainer');
+
+      if (complaints.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="alert-triangle" class="empty-icon"></i>
+            <h3>No Grievances Submitted</h3>
+            <p>No grievances submitted. All complaints are handled confidentially and reviewed by HR within 48 hours.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      const sorted = [...complaints].sort((a, b) => new Date(b.date) - new Date(a.date));
+      let html = '';
+      sorted.forEach(c => {
+        let statusClass = 'pending';
+        if (c.status === 'Under Review') statusClass = 'review';
+        else if (c.status === 'Resolved') statusClass = 'resolved';
+
+        html += `
+          <div class="complaint-card">
+            <div class="complaint-header">
+              <h4>${c.subject || 'Untitled Complaint'}</h4>
+              <span class="status-badge ${statusClass}">${c.status || 'Pending'}</span>
+            </div>
+            <span class="complaint-meta">${c.category || '--'} · ${formatDate(c.date)} · ID: ${c.id || '--'}</span>
+            <p class="complaint-body">${c.description || 'No description provided.'}</p>
+            ${c.reply ? `
+              <div class="complaint-reply">
+                <strong>HR Response:</strong><br>
+                ${c.reply}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function initComplaintForm() {
+      const form = document.getElementById('complaintSubmitForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('complaintCategory').value;
+        const subject = document.getElementById('complaintSubject').value.trim();
+        const description = document.getElementById('complaintDescription').value.trim();
+
+        if (!category || !subject || !description) {
+          showToast('Please fill in all required fields.', false);
+          return;
+        }
+
+        const complaints = getLS('faculty_complaints') || [];
+        const complaintId = 'GRV-' + Date.now().toString().slice(-6);
+        const newComplaint = {
+          id: complaintId,
+          category,
+          subject,
+          description,
+          status: 'Pending',
+          date: new Date().toISOString(),
+          reply: null,
+          email: (currentSession && currentSession.email) ? currentSession.email : 'faculty@edureward.com',
+          name: (currentSession && currentSession.name) ? currentSession.name : 'Faculty Member',
+          role: (currentSession && currentSession.facultyCategory) ? currentSession.facultyCategory : 'Academic Staff',
+          isCustomData: true
+        };
+
+        complaints.push(newComplaint);
+        setLS('faculty_complaints', complaints);
+
+        // PROPAGATE TO GLOBAL HR GRIEVANCE LIST
+        try {
+          let globalGrievances = [];
+          try {
+            globalGrievances = JSON.parse(localStorage.getItem("edureward_grievances") || "[]");
+            if (!Array.isArray(globalGrievances)) globalGrievances = [];
+          } catch (e) {
+            globalGrievances = [];
+          }
+          const newGlobalGrievance = {
+            id: complaintId,
+            name: (currentSession && currentSession.name) ? currentSession.name : 'Faculty Member',
+            email: (currentSession && currentSession.email) ? currentSession.email : 'faculty@edureward.com',
+            role: (currentSession && currentSession.facultyCategory) ? currentSession.facultyCategory : 'Academic Staff',
+            category: category,
+            subject: subject,
+            grievance: description,
+            description: description,
+            date: new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }),
+            timestamp: new Date().toISOString(),
+            status: 'pending',
+            reply: '',
+            hrReply: '',
+            dashboardKey: 'faculty_complaints',
+            isCustomData: true
+          };
+          globalGrievances.unshift(newGlobalGrievance);
+          localStorage.setItem("edureward_grievances", JSON.stringify(globalGrievances));
+        } catch (e) {
+          console.error("Error saving global grievance:", e);
+        }
+
+        form.reset();
+        showToast('Grievance submitted successfully. HR will review your concern within 48 hours.', true);
+        loadComplaints();
+      });
+    }
+
+    /* =====================================================================
+       15. LOAD NOTIFICATIONS
+       ===================================================================== */
+    function loadNotifications() {
+      const notifications = getLS('faculty_notifications') || [];
+      const container = document.getElementById('notificationsListContainer');
+
+      // Update badge dot
+      const badgeDot = document.getElementById('notifBadgeDot');
+      badgeDot.style.display = notifications.length > 0 ? 'block' : 'none';
+
+      if (notifications.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="bell" class="empty-icon"></i>
+            <h3>No Notifications</h3>
+            <p>No notifications available. You'll be notified about reward updates, feedback, and announcements here.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      const sorted = [...notifications].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      let html = '<div class="notification-list">';
+      sorted.forEach(n => {
+        html += `
+          <div class="notification-item">
+            <div class="notification-icon-wrap">
+              <i data-lucide="${n.icon || 'bell'}"></i>
+            </div>
+            <div class="notification-content">
+              <h5>${n.title || 'Notification'}</h5>
+              <p>${n.message || ''}</p>
+              <span class="notif-time">${formatDate(n.timestamp)}</span>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    /* =====================================================================
+       16. LOAD SETTINGS
+       ===================================================================== */
+    function loadSettings() {
+      if (!currentSession) return;
+      document.getElementById('settingsName').value = currentSession.name || '';
+      document.getElementById('settingsEmail').value = currentSession.email || '';
+      document.getElementById('settingsInstitution').value = currentSession.institution || '';
+      document.getElementById('settingsDepartment').value = currentSession.department || '';
+      document.getElementById('settingsPassword').value = '';
+    }
+
+    function initSettingsForm() {
+      const form = document.getElementById('settingsForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('settingsName').value.trim();
+        const institution = document.getElementById('settingsInstitution').value.trim();
+        const department = document.getElementById('settingsDepartment').value.trim();
+        const password = document.getElementById('settingsPassword').value.trim();
+
+        if (!name) {
+          showToast('Faculty name is required.', false);
+          return;
+        }
+
+        currentSession.name = name;
+        currentSession.institution = institution;
+        currentSession.department = department;
+
+        // Securely sync to edureward_users
+        const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+        const idx = users.findIndex(u => u.email === currentSession.email.toLowerCase().trim());
+        if (idx > -1) {
+          users[idx].name = name;
+          users[idx].institution = institution;
+          users[idx].department = department;
+          if (password) {
+            const hashed = await hashPassword(password);
+            users[idx].password = hashed;
+            currentSession.password = hashed;
+          }
+          localStorage.setItem("edureward_users", JSON.stringify(users));
+        }
+
+        localStorage.setItem('current_faculty_session', JSON.stringify(currentSession));
+
+        // Update UI
+        document.getElementById('greetingName').textContent = name;
+        document.getElementById('welcomeBannerName').textContent = 'Welcome Back, ' + name + '!';
+        document.getElementById('welcomeBannerSubtitle').textContent = 'Academic Staff · ' + (institution || 'Institution');
+
+        const parts = name.trim().split(' ');
+        const initials = parts.length >= 2
+          ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+          : name.substring(0, 2).toUpperCase();
+        document.getElementById('avatarInitials').textContent = initials;
+
+        document.getElementById('settingsPassword').value = '';
+        showToast('Settings saved successfully!', true);
+      });
+    }
+
+    /* =====================================================================
+       17. LOGOUT
+       ===================================================================== */
+    function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('current_faculty_session');
+        showToast('Logging out...', true);
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 800);
+      }
+    }
+
+    /* =====================================================================
+       18. DEVELOPER PROTOCOL DIAGNOSTICS
+       ===================================================================== */
+    function checkProtocolDiagnostics() {
+      if (window.location.protocol === 'file:') {
+        const viewComplaints = document.getElementById("view-complaints");
+        if (viewComplaints && !document.getElementById("originWarningBanner")) {
+          const banner = document.createElement("div");
+          banner.id = "originWarningBanner";
+          banner.style.cssText = "display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem; border-radius: 16px; background: rgba(245, 158, 11, 0.08); border: 1px dashed rgba(245, 158, 11, 0.3); margin-bottom: 1.5rem; margin-top: 0.5rem; text-align: left;";
+          banner.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle" style="flex-shrink: 0; margin-top: 0.1rem;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div style="font-size: 0.88rem; line-height: 1.45; color: var(--text-primary);">
+              <strong style="color: #F59E0B; font-weight: 700;">Testing via File Protocol (file://) Detected:</strong>
+              <span style="color: var(--text-muted);">
+                Your browser's Same-Origin Policy strictly isolates LocalStorage when loading files directly. 
+                Because of this, complaints submitted here will NOT show up on local servers (like localhost:3000). 
+                To test synchronization, please open all dashboards on the exact same port/server 
+                (e.g., serve this directory using a local server, and open <a href="./index.html" style="color: var(--gold-primary); text-decoration: underline; font-weight: 600;">index.html</a> at <span style="font-family: monospace; background: rgba(255,255,255,0.05); padding: 0.1rem 0.3rem; border-radius: 4px;">http://localhost:3000/</span>).
+              </span>
+            </div>
+          `;
+          const firstCard = viewComplaints.querySelector(".dashboard-inner-card");
+          if (firstCard) {
+            viewComplaints.insertBefore(banner, firstCard);
+          }
+        }
+      }
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Access Control
+      if (!initAccessControl()) return;
+
+      // 2. Initialize Lucide icons
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      // 3. Theme
+      initTheme();
+
+      // 4. Navigation
+      initNavigation();
+
+      // 5. Initialize forms
+      initCourseForm();
+      initResponsibilityForm();
+      initComplaintForm();
+      initSettingsForm();
+
+      // 6. Load home view data
+      loadHomeStats();
+
+      // 7. Check for notifications badge
+      const notifications = getLS('faculty_notifications') || [];
+      document.getElementById('notifBadgeDot').style.display = notifications.length > 0 ? 'block' : 'none';
+
+      // 8. Run developer diagnostics
+      checkProtocolDiagnostics();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,4501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduReward — Support Staff Dashboard</title>
+
+  <!-- SEO Best Practices -->
+  <meta name="description" content="AI-Powered Faculty Compensation & Recognition platform. Support Staff Dashboard for operational workflow management, shift schedules, attendance, and reward redemption.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2322C55E'/><path d='M30 35 L50 20 L70 35 L60 70 L40 70 Z' fill='white'/></svg>">
+
+  <!-- Premium Typography and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Zero-Flash Blocking Theme Script -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <style>
+    /* ========================================================================
+       PREMIUM DESIGN SYSTEM TOKENS & RESET
+       ======================================================================== */
+    :root {
+      --font-primary: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-standard: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* LIGHT THEME (FINTECH PREMIUM SaaS) */
+      --dash-bg: #E9ECF0;
+      --dash-sidebar-bg: #FFFFFF;
+      --dash-card-bg: #FFFFFF;
+      --dash-card-border: transparent;
+      --radius-card: 26px;
+      --radius-pill: 99px;
+
+      --text-main: #111827;
+      --text-muted: #5E6978;
+      --text-light: #9CA3AF;
+      --text-white: #FFFFFF;
+
+      --green-accent: #7C3AED;      /* Royal Violet accent */
+      --green-hover: #6D28D9;       /* Dark Violet hover */
+      --gold-primary: #111827;      /* Dark charcoal / black */
+      --gold-accent: #6D28D9;
+
+      --status-active-bg: rgba(124, 58, 237, 0.08);
+      --status-active-text: #7C3AED;
+      --status-pending-bg: #F3F4F6;
+      --status-pending-text: #111827;
+      --status-inactive-bg: #F3F4F6;
+      --status-inactive-text: #5E6978;
+      --status-review-bg: rgba(124, 58, 237, 0.05);
+      --status-review-text: #7C3AED;
+      --status-rejected-bg: #FEE2E2;
+      --status-rejected-text: #EF4444;
+
+      --dash-glow: rgba(124, 58, 237, 0.08);
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    [data-theme="dark"] {
+      /* DARK THEME (CYBER MIDNIGHT VIOLET) */
+      --dash-bg: #0F0F13;
+      --dash-sidebar-bg: #15151A;
+      --dash-card-bg: rgba(25, 25, 33, 0.75);
+      --dash-card-border: rgba(124, 58, 237, 0.15);
+      --radius-card: 26px;
+      --radius-pill: 99px;
+
+      --text-main: #F1EFF5;
+      --text-muted: #9F9BA8;
+      --text-light: #5E5B66;
+
+      --green-accent: #A78BFA;      /* Glowing soft purple */
+      --green-hover: #C4B5FD;
+      --gold-primary: #F1EFF5;
+      --gold-accent: #A78BFA;
+
+      --status-active-bg: rgba(167, 139, 250, 0.15);
+      --status-active-text: #A78BFA;
+      --status-pending-bg: rgba(255, 255, 255, 0.05);
+      --status-pending-text: #F1EFF5;
+      --status-inactive-bg: rgba(94, 91, 102, 0.15);
+      --status-inactive-text: #9F9BA8;
+      --status-review-bg: rgba(167, 139, 250, 0.15);
+      --status-review-text: #C4B5FD;
+      --status-rejected-bg: rgba(239, 68, 68, 0.15);
+      --status-rejected-text: #F87171;
+
+      --dash-glow: rgba(167, 139, 250, 0.2);
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--dash-bg);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--text-light); border-radius: 99px; }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb { background: var(--dash-card-border); }
+
+    /* ========================================================================
+       TOAST ALERTS & UTILITIES
+       ======================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-left: 5px solid var(--green-accent);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transform: translateY(100px);
+      opacity: 0;
+      animation: slideIn 0.4s var(--ease-fluid) forwards;
+      color: #111827;
+      font-weight: 700;
+      min-width: 320px;
+    }
+
+    [data-theme="dark"] .toast-card {
+      background: rgba(17, 24, 39, 0.95);
+      border-left-color: var(--green-accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      color: var(--text-main);
+    }
+
+    .toast-card.success { border-left-color: var(--green-accent); }
+    .toast-card.error { border-left-color: #EF4444; }
+
+    @keyframes slideIn { to { transform: translateY(0); opacity: 1; } }
+
+    /* ========================================================================
+       LAYOUT & CONTAINERS
+       ======================================================================== */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-container { grid-template-columns: 1fr; }
+      .left-sidebar { transform: translateX(-100%); position: fixed; z-index: 1000; width: 260px; }
+      .left-sidebar.mobile-open { transform: translateX(0); }
+    }
+
+    /* LEFT SIDEBAR */
+    .left-sidebar {
+      background: var(--dash-sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      padding: 1.75rem 1.25rem;
+      transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ease-fluid);
+      overflow-y: auto;
+      border-right: none;
+      box-shadow: 4px 0 30px rgba(0,0,0,0.01);
+    }
+
+    [data-theme="dark"] .left-sidebar {
+      border-right: 1px solid var(--dash-card-border);
+      box-shadow: none;
+    }
+
+    .sidebar-top-group { display: flex; flex-direction: column; gap: 2rem; }
+
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; padding-left: 0.5rem; }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-accent) 0%, #C4B5FD 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+    }
+
+    [data-theme="dark"] .logo-icon {
+      background: linear-gradient(135deg, var(--green-accent) 0%, var(--green-hover) 100%);
+      box-shadow: 0 4px 12px rgba(167, 139, 250, 0.25);
+    }
+
+    .logo-area .logo-text { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo-area .logo-text span {
+      background: linear-gradient(to right, var(--green-accent), #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-menu-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .sidebar-item { border-radius: var(--radius-pill); overflow: hidden; transition: background-color 0.2s ease; }
+    
+    .sidebar-item-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .sidebar-item-link i,
+    .sidebar-item-link svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+
+    .sidebar-item:hover .sidebar-item-link { color: var(--text-main); background: rgba(0, 0, 0, 0.02); }
+    [data-theme="dark"] .sidebar-item:hover .sidebar-item-link { background: rgba(255, 255, 255, 0.03); }
+    .sidebar-item:hover i, .sidebar-item:hover svg { transform: scale(1.1); }
+
+    /* Active sidebar pill (Charcoal in light mode, purple in dark mode) */
+    .sidebar-item.active { background: #111827 !important; }
+    .sidebar-item.active .sidebar-item-link { color: #FFFFFF !important; }
+    
+    [data-theme="dark"] .sidebar-item.active {
+      background: var(--green-accent) !important;
+      box-shadow: 0 4px 15px var(--dash-glow);
+    }
+    [data-theme="dark"] .sidebar-item.active .sidebar-item-link { color: #111827 !important; }
+
+    .sidebar-bottom-group { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    /* Sidebar CTA Card */
+    .sidebar-cta-box {
+      background: linear-gradient(135deg, var(--green-accent) 0%, #C4B5FD 100%);
+      border-radius: 20px;
+      padding: 1.25rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.15);
+    }
+
+    [data-theme="dark"] .sidebar-cta-box {
+      background: linear-gradient(135deg, #15151A 0%, #0F0F13 100%);
+      border: 1px solid var(--dash-card-border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar-cta-box h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.35rem; position: relative; z-index: 2; }
+    .sidebar-cta-box p { font-size: 0.78rem; opacity: 0.95; line-height: 1.35; margin-bottom: 0.85rem; position: relative; z-index: 2; }
+    
+    .sidebar-cta-btn {
+      background: #FFFFFF;
+      color: #7C3AED;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+    [data-theme="dark"] .sidebar-cta-btn { background: var(--green-accent); color: #111827; }
+
+    .logout-item { border-top: 1px solid var(--dash-card-border); padding-top: 1.25rem; margin-top: 1rem; border-radius: 0; }
+    .logout-item a, .logout-item span { color: #EF4444 !important; }
+    .logout-item:hover { background: rgba(239, 68, 68, 0.05) !important; border-radius: var(--radius-pill); }
+
+    /* MIDDLE CONTENT AREA */
+    .middle-content-area {
+      background: var(--dash-bg);
+      padding: 2rem 2.25rem;
+      overflow-y: auto;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      transition: background-color 0.4s ease;
+    }
+
+    /* TOP NAVBAR */
+    .content-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      height: 50px;
+      flex-shrink: 0;
+    }
+
+    .header-left-group { display: flex; align-items: center; gap: 1rem; }
+    .staff-greetings p { font-size: 0.88rem; color: var(--text-muted); font-weight: 700; }
+    .staff-greetings h1 {
+      font-family: var(--font-primary);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+      letter-spacing: -1px;
+    }
+
+    .header-actions-group { display: flex; align-items: center; gap: 0.85rem; }
+
+    /* Search Wrapper */
+    .search-wrapper { position: relative; width: 260px; }
+    .search-wrapper i, .search-wrapper svg {
+      position: absolute; left: 1.15rem; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text-light); pointer-events: none;
+    }
+
+    .search-wrapper input {
+      width: 100%; height: 42px; background: var(--dash-sidebar-bg); border: 1px solid var(--dash-card-border);
+      border-radius: var(--radius-pill); padding: 0 1rem 0 2.75rem; font-size: 0.85rem;
+      color: var(--text-main); outline: none; transition: all 0.3s ease; box-shadow: var(--shadow-soft);
+    }
+    .search-wrapper input:focus { border-color: var(--green-accent); box-shadow: 0 0 12px rgba(124, 58, 237, 0.15); }
+    [data-theme="dark"] .search-wrapper input:focus { border-color: var(--green-accent); box-shadow: 0 0 12px rgba(167, 139, 250, 0.25); }
+
+    .circle-action-btn {
+      width: 42px; height: 42px; background: var(--dash-sidebar-bg); border: 1px solid var(--dash-card-border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); cursor: pointer; position: relative; transition: all 0.2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .circle-action-btn:hover { color: var(--text-main); transform: scale(1.05); border-color: var(--text-light); }
+    .circle-action-btn .btn-badge-dot {
+      position: absolute; top: 2px; right: 2px; width: 8px; height: 8px;
+      background: var(--green-accent); border: 2px solid var(--dash-sidebar-bg); border-radius: 50%;
+    }
+
+    .header-avatar {
+      width: 42px; height: 42px; background: linear-gradient(135deg, var(--green-accent) 0%, #C4B5FD 100%);
+      color: #FFFFFF; font-weight: 800; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .header-avatar:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2); }
+
+    .mobile-nav-trigger { display: none; }
+    @media (max-width: 992px) { .mobile-nav-trigger { display: flex; } }
+
+    /* ========================================================================
+       PANELS & VIEW BLOCKS
+       ======================================================================== */
+    .dashboard-view-box { display: none; flex-direction: column; gap: 2rem; animation: fadeUp 0.5s var(--ease-fluid) forwards; }
+    .dashboard-view-box.active-view-box { display: flex; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* WELCOME JUMBOTRON BANNER */
+    .welcome-banner {
+      padding: 2.25rem 2.5rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.15);
+    }
+
+    [data-theme="dark"] .welcome-banner {
+      background: linear-gradient(135deg, #111827 0%, #0F172A 100%);
+      border: 1px solid var(--dash-card-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .welcome-banner .tag-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    [data-theme="dark"] .welcome-banner .tag-label {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green-accent);
+    }
+
+    .welcome-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 1rem;
+      line-height: 1.25;
+    }
+
+    .welcome-banner .welcome-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .welcome-banner .welcome-desc {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 0.5rem;
+      line-height: 1.45;
+      max-width: 550px;
+    }
+
+    .welcome-banner-decor {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.15;
+      pointer-events: none;
+      width: 150px;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .welcome-banner-decor {
+      color: var(--green-accent);
+    }
+
+    @media (max-width: 768px) {
+      .welcome-banner {
+        padding: 1.75rem;
+      }
+      .welcome-banner h2 {
+        font-size: 1.35rem;
+      }
+      .welcome-banner-decor {
+        display: none;
+      }
+    }
+
+    /* ========================================================================
+       STAT CARD GRID
+       ======================================================================== */
+    .stat-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 992px) {
+      .stat-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stat-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+      transition: var(--transition-standard);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+      border-color: var(--text-light);
+    }
+
+    [data-theme="dark"] .stat-card:hover {
+      border-color: var(--green-accent);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-icon-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-container i,
+    .stat-icon-container svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .si-green { background-color: rgba(34, 197, 94, 0.1); color: var(--green-accent); }
+    .si-gold { background-color: rgba(217, 119, 6, 0.1); color: var(--gold-primary); }
+    .si-blue { background-color: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+
+    .stat-details h3 {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-details .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* ========================================================================
+       SECTION TITLES
+       ======================================================================== */
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title-row h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ========================================================================
+       COMMON CARD STYLING
+       ======================================================================== */
+    .dashboard-inner-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+      transition: border-color 0.4s ease, background-color 0.4s ease;
+    }
+
+    [data-theme="dark"] .dashboard-inner-card {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ========================================================================
+       EMPTY STATE
+       ======================================================================== */
+    .empty-state-box {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      border: 1px dashed var(--dash-card-border);
+      border-radius: 16px;
+      background: rgba(0,0,0,0.01);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    [data-theme="dark"] .empty-state-box {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .empty-state-box .empty-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--text-light);
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .empty-state-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 320px;
+      line-height: 1.45;
+    }
+
+    /* ========================================================================
+       FORMS AND CONTROLS
+       ======================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      height: 42px;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 10px;
+      padding: 0 1rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+      font-family: var(--font-primary);
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--green-accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.1);
+    }
+
+    textarea.form-control {
+      height: auto;
+      min-height: 100px;
+      padding: 0.75rem 1rem;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      height: 42px;
+      background: var(--green-accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-fluid);
+      padding: 0 1.5rem;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--green-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       TASKS PANEL SPECIFIC STYLES
+       ======================================================================== */
+    .task-filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1.15rem;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--text-main);
+      border-color: var(--text-light);
+    }
+
+    .filter-btn.active {
+      background: var(--green-accent);
+      color: #FFFFFF !important;
+      border-color: var(--green-accent) !important;
+    }
+
+    .task-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .task-card-item {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: var(--transition-standard);
+      position: relative;
+    }
+
+    .task-card-item:hover {
+      border-color: var(--green-accent);
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.05);
+    }
+
+    .task-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .task-info-col h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .task-info-col p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge.pending { background: var(--status-pending-bg); color: var(--status-pending-text); }
+    .status-badge.in-progress { background: var(--status-review-bg); color: var(--status-review-text); }
+    .status-badge.completed { background: var(--status-active-bg); color: var(--status-active-text); }
+
+    .task-description-box {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .task-progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 0.85rem;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-outer {
+      height: 8px;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      background: linear-gradient(to right, var(--green-accent), var(--green-hover));
+      border-radius: 99px;
+      width: 0;
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .task-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+
+    .task-action-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-action-small {
+      height: 32px;
+      padding: 0 0.85rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      border: 1px solid var(--dash-card-border);
+      background: var(--dash-sidebar-bg);
+      color: var(--text-muted);
+    }
+
+    .btn-action-small:hover {
+      color: var(--text-main);
+      border-color: var(--text-light);
+    }
+
+    .btn-action-small.success-action {
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--green-accent);
+      border-color: rgba(34, 197, 94, 0.2);
+    }
+
+    .btn-action-small.success-action:hover {
+      background: var(--green-accent);
+      color: #FFFFFF;
+      border-color: var(--green-accent);
+    }
+
+    .proof-upload-input {
+      display: none;
+    }
+
+    .proof-status-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* ========================================================================
+       ATTENDANCE STYLES
+       ======================================================================== */
+    .attendance-tracker-box {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .attendance-tracker-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .attendance-hero-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(217, 119, 6, 0.03) 100%);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .attendance-time-display {
+      font-size: 2.25rem;
+      font-weight: 800;
+      font-family: var(--font-primary);
+      letter-spacing: -1px;
+      color: var(--text-main);
+    }
+
+    .attendance-date-display {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .clock-in-btn {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 6px solid var(--dash-card-border);
+      background: var(--dash-sidebar-bg);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-fluid);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+
+    .clock-in-btn i,
+    .clock-in-btn svg {
+      width: 28px;
+      height: 28px;
+      color: var(--green-accent);
+      transition: transform 0.3s ease;
+    }
+
+    .clock-in-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--green-accent);
+      box-shadow: 0 15px 35px rgba(34, 197, 94, 0.15);
+    }
+
+    .clock-in-btn.clocked-in {
+      background: var(--green-accent);
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.1);
+      box-shadow: 0 15px 35px rgba(34, 197, 94, 0.3);
+    }
+
+    .clock-in-btn.clocked-in i,
+    .clock-in-btn.clocked-in svg {
+      color: #FFFFFF;
+      transform: rotate(180deg);
+    }
+
+    .attendance-table-wrap {
+      overflow-x: auto;
+    }
+
+    .attendance-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .attendance-table th,
+    .attendance-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--dash-card-border);
+      font-size: 0.85rem;
+    }
+
+    .attendance-table th {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .attendance-table td {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* ========================================================================
+       REWARD WALLET SPECIFIC STYLES
+       ======================================================================== */
+    .wallet-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .wallet-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .futuristic-card-wrap {
+      perspective: 1000px;
+    }
+
+    .glass-credit-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(217, 119, 6, 0.05) 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      color: var(--text-main);
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    [data-theme="dark"] .glass-credit-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(17, 24, 39, 0.8) 100%);
+      border-color: var(--dash-card-border);
+    }
+
+    .glass-card-glow {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+      animation: rotateGlow 20s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 2;
+    }
+
+    .card-chip {
+      width: 42px;
+      height: 32px;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      border-radius: 6px;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.3);
+    }
+
+    .card-brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .card-brand span {
+      color: var(--green-accent);
+    }
+
+    .card-balance-section {
+      z-index: 2;
+      margin-top: 1rem;
+    }
+
+    .card-balance-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-balance-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-top: 2px;
+      background: linear-gradient(to right, var(--text-main), var(--green-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+    }
+
+    .card-balance-value small {
+      font-size: 1rem;
+      font-weight: 600;
+      -webkit-text-fill-color: var(--green-accent);
+    }
+
+    .card-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      z-index: 2;
+      font-size: 0.78rem;
+    }
+
+    .card-holder-info h5 {
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.65rem;
+      letter-spacing: 0.5px;
+    }
+
+    .card-holder-info p {
+      font-weight: 700;
+      margin-top: 2px;
+      font-size: 0.85rem;
+    }
+
+    /* ========================================================================
+       REWARD MARKETPLACE SPECIFIC STYLES
+       ======================================================================== */
+    .marketplace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 1200px) {
+      .marketplace-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .marketplace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reward-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: var(--transition-standard);
+      position: relative;
+    }
+
+    .reward-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.05);
+      border-color: var(--green-accent);
+    }
+
+    .reward-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reward-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reward-card-icon i,
+    .reward-card-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .reward-points-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-accent);
+      background: rgba(34, 197, 94, 0.15);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .reward-details h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 0.5rem;
+    }
+
+    .reward-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 0.35rem;
+    }
+
+    .redeem-btn {
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .redeem-btn.active-redeem {
+      background: var(--green-accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(34, 197, 94, 0.15);
+    }
+
+    .redeem-btn.active-redeem:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .redeem-btn.disabled-redeem {
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    /* ========================================================================
+       SHIFTS & SCHEDULE MODULES
+       ======================================================================== */
+    .shift-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .shift-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .shift-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .shift-field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .shift-field-item h5 {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .shift-field-item p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ========================================================================
+       SUPERVISOR FEEDBACK PANEL
+       ======================================================================== */
+    .feedback-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .feedback-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .supervisor-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .supervisor-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .feedback-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      color: #FBBF24;
+    }
+
+    .feedback-rating i,
+    .feedback-rating svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .feedback-comment {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .improvement-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 0.85rem;
+    }
+
+    .improvement-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-primary);
+      background: rgba(217, 119, 6, 0.1);
+      padding: 3px 10px;
+      border-radius: 30px;
+    }
+
+    /* ========================================================================
+       COMPLAINTS PORTAL SPECIFIC STYLES
+       ======================================================================== */
+    .complaint-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: var(--transition-standard);
+      position: relative;
+    }
+
+    .complaint-card:hover {
+      border-color: var(--green-accent);
+    }
+
+    .complaint-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .complaint-header-row h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .complaint-meta-row {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .complaint-body-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .complaint-response-box {
+      background: rgba(34, 197, 94, 0.05);
+      border-left: 3px solid var(--green-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      margin-top: 0.25rem;
+    }
+
+    .complaint-response-box strong {
+      color: var(--green-accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ========================================================================
+       NOTIFICATIONS PANEL SPECIFIC STYLES
+       ======================================================================== */
+    .notifications-list-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .notification-list-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .notification-list-card:hover {
+      border-color: var(--green-accent);
+    }
+
+    .notif-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-card-icon i,
+    .notif-card-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .notif-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .notif-card-info h5 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .notif-card-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .notif-card-info .notif-time-lbl {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ========================================================================
+       RESPONSIVE AND COLLAPSIBILITY TOGGLES
+       ======================================================================== */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+
+    .sidebar-overlay.active-overlay {
+      display: block;
+    }
+
+    /* ========================================================================
+       FINTECH-SAAS CUSTOM WIDGETS
+       ======================================================================== */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.75rem;
+    }
+    @media (max-width: 1024px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Greeting Row styling */
+    .greeting-row-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .greeting-row-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--text-main);
+    }
+    .capsule-btn-black {
+      background: #111827;
+      color: #FFFFFF !important;
+      border: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15);
+      transition: all 0.3s var(--ease-fluid);
+    }
+    .capsule-btn-black:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.25);
+      background: #2D3748;
+    }
+    [data-theme="dark"] .capsule-btn-black {
+      background: var(--green-accent);
+      color: #111827 !important;
+      box-shadow: 0 4px 12px var(--dash-glow);
+    }
+    [data-theme="dark"] .capsule-btn-black:hover {
+      background: var(--green-hover);
+    }
+
+    /* Welcome Jumbotron Banner Premium Updates */
+    .welcome-banner-premium {
+      background: radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.1) 0%, transparent 60%), var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .welcome-banner-left {
+      max-width: 70%;
+    }
+    .verified-badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(16, 185, 129, 0.08);
+      color: #10B981;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.85rem;
+    }
+    [data-theme="dark"] .verified-badge-wrap {
+      background: rgba(52, 211, 153, 0.15);
+      color: #34D399;
+    }
+
+    /* Split design credit card */
+    .glass-credit-card-split {
+      background: linear-gradient(90deg, #7C3AED 50%, #FFFFFF 50%);
+      border: 1px solid rgba(124, 58, 237, 0.08);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      color: #FFFFFF;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(124, 58, 237, 0.15);
+    }
+    [data-theme="dark"] .glass-credit-card-split {
+      background: linear-gradient(90deg, #312E81 50%, #15151A 50%);
+      border-color: var(--dash-card-border);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    }
+    .glass-credit-card-split .card-left-half {
+      width: 50%;
+      height: 100%;
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 2rem 1rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .glass-credit-card-split .card-right-half {
+      width: 50%;
+      height: 100%;
+      position: absolute;
+      right: 0;
+      top: 0;
+      padding: 2rem 2rem 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #111827;
+      z-index: 2;
+    }
+    [data-theme="dark"] .glass-credit-card-split .card-right-half {
+      color: var(--text-main);
+    }
+    .golden-vector-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* "Spending Plan" styled three-bar metrics checklist */
+    .spending-plan-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: var(--radius-card);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .spending-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .spending-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .spending-bar-outer {
+      width: 100%;
+      height: 12px;
+      background: #F3F4F6;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+    [data-theme="dark"] .spending-bar-outer {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .spending-bar-inner {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 1.2s var(--ease-fluid);
+    }
+    .spending-bar-inner.completed-bar {
+      background: #111827;
+    }
+    [data-theme="dark"] .spending-bar-inner.completed-bar {
+      background: #FFFFFF;
+    }
+    .spending-bar-inner.active-bar {
+      background: #7C3AED;
+    }
+    [data-theme="dark"] .spending-bar-inner.active-bar {
+      background: var(--green-accent);
+    }
+    .spending-bar-inner.pending-bar {
+      background: repeating-linear-gradient(45deg, #E5E7EB, #E5E7EB 10px, #D1D5DB 10px, #D1D5DB 20px);
+    }
+    [data-theme="dark"] .spending-bar-inner.pending-bar {
+      background: repeating-linear-gradient(45deg, #1F2937, #1F2937 10px, #374151 10px, #374151 20px);
+    }
+    .boost-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #7C3AED;
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      margin-left: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+    }
+    [data-theme="dark"] .boost-badge {
+      background: var(--green-accent);
+      color: #111827;
+    }
+
+    /* Punctuality Circular Gauge Widget */
+    .gauge-card {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: var(--radius-card);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .gauge-wrapper {
+      position: relative;
+      width: 180px;
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+    }
+    .gauge-bg-arc {
+      fill: none;
+      stroke: #E5E7EB;
+      stroke-width: 12;
+      stroke-linecap: round;
+    }
+    [data-theme="dark"] .gauge-bg-arc {
+      stroke: rgba(255, 255, 255, 0.05);
+    }
+    .gauge-fill-arc {
+      fill: none;
+      stroke: url(#gauge-gradient);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 110;
+      stroke-dashoffset: 110; /* Math: 110 is fully empty, 0 is fully filled */
+      transition: stroke-dashoffset 1.5s var(--ease-fluid);
+    }
+    .gauge-center-text {
+      position: absolute;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gauge-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+    .gauge-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .gauge-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      width: 100%;
+      border-top: 1px solid var(--dash-card-border);
+      padding-top: 0.85rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .legend-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Income / Productivity Curves (SVG Lines) */
+    .charts-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .charts-row-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .chart-container-fintech {
+      background: var(--dash-card-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .glowing-violet-card {
+      background: #7C3AED;
+      border: none;
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      color: #FFFFFF;
+      box-shadow: 0 12px 25px rgba(124, 58, 237, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .glowing-violet-card {
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      z-index: 2;
+      position: relative;
+    }
+    .chart-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .chart-header p {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+    .chart-stats-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+    }
+    .fintech-svg-chart {
+      width: 100%;
+      height: 100px;
+      overflow: visible;
+      z-index: 1;
+    }
+    .fintech-svg-chart path.chart-path {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dasharray 2s ease-in-out;
+    }
+    .chart-container-fintech .fintech-svg-chart path.chart-path {
+      stroke: #7C3AED;
+    }
+    [data-theme="dark"] .chart-container-fintech .fintech-svg-chart path.chart-path {
+      stroke: var(--green-accent);
+    }
+    .glowing-violet-card .fintech-svg-chart path.chart-path {
+      stroke: #FFFFFF;
+    }
+
+    /* Action bar updates */
+    .fintech-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .fintech-toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .capsule-btn-outline {
+      padding: 0.45rem 1.15rem;
+      background: var(--dash-sidebar-bg);
+      border: 1px solid var(--dash-card-border);
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .capsule-btn-outline:hover {
+      border-color: var(--text-light);
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Overlay (for Mobile menu) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebarMenu()"></div>
+
+  <!-- Float Success/Error Notification Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Dashboard Container -->
+  <div class="dashboard-container">
+
+    <!-- 1. LEFT SIDEBAR -->
+    <aside class="left-sidebar" id="leftSidebar">
+      <div class="sidebar-top-group">
+        <!-- Logo Branding -->
+        <div class="logo-area">
+          <div class="logo-icon">
+            <i data-lucide="award"></i>
+          </div>
+          <div class="logo-text">
+            Edu<span>Reward</span>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav class="sidebar-nav">
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-item active" data-nav-view="home">
+              <span class="sidebar-item-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard Home</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="tasks">
+              <span class="sidebar-item-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Daily Tasks</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="attendance">
+              <span class="sidebar-item-link">
+                <i data-lucide="calendar-check"></i>
+                <span>Attendance</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="progress">
+              <span class="sidebar-item-link">
+                <i data-lucide="bar-chart-3"></i>
+                <span>Work Progress</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="wallet">
+              <span class="sidebar-item-link">
+                <i data-lucide="wallet"></i>
+                <span>Reward Wallet</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="shifts">
+              <span class="sidebar-item-link">
+                <i data-lucide="clock"></i>
+                <span>Shift Management</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="feedback">
+              <span class="sidebar-item-link">
+                <i data-lucide="message-square"></i>
+                <span>Supervisor Feedback</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="marketplace">
+              <span class="sidebar-item-link">
+                <i data-lucide="shopping-bag"></i>
+                <span>Reward Marketplace</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="complaints">
+              <span class="sidebar-item-link">
+                <i data-lucide="alert-triangle"></i>
+                <span>Complaints & Support</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="notifications">
+              <span class="sidebar-item-link">
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+              </span>
+            </li>
+            <li class="sidebar-item" data-nav-view="settings">
+              <span class="sidebar-item-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+              </span>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Group -->
+      <div class="sidebar-bottom-group">
+        <!-- Custom Help Box -->
+        <div class="sidebar-cta-box">
+          <h4>Support Workspace</h4>
+          <p>Complete tasks, maintain punctuality, and earn points for premium staff rewards!</p>
+          <button class="sidebar-cta-btn" onclick="switchActiveView('marketplace')">Redeem Perks</button>
+        </div>
+
+        <!-- Logout Sidebar Item -->
+        <div class="sidebar-menu-list">
+          <div class="sidebar-item logout-item">
+            <span class="sidebar-item-link" onclick="triggerAccountLogout()">
+              <i data-lucide="log-out"></i>
+              <span>Logout Workspace</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. MIDDLE CONTENT PANEL -->
+    <main class="middle-content-area">
+
+      <!-- TOP NAVBAR -->
+      <header class="content-header-row">
+        <div class="header-left-group">
+          <!-- Mobile Hamburger Trigger -->
+          <button class="circle-action-btn mobile-nav-trigger" onclick="toggleSidebarMenu()">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="staff-greetings">
+            <p>Welcome Back,</p>
+            <h1 id="greetingName">Support Staff</h1>
+          </div>
+        </div>
+
+        <div class="header-actions-group">
+          <!-- Search Wrapper -->
+          <div class="search-wrapper">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search operations..." id="mainNavbarSearch" oninput="handleSearch()">
+          </div>
+
+          <!-- Notification Bell -->
+          <button class="circle-action-btn" onclick="switchActiveView('notifications')" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="btn-badge-dot" id="notifBadgeDot" style="display: none;"></span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button class="circle-action-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">
+            <i data-lucide="sun" class="sun-icon-theme" style="display: none;"></i>
+            <i data-lucide="moon" class="moon-icon-theme"></i>
+          </button>
+
+          <!-- Profile Drodown Avatar -->
+          <div class="header-avatar" id="headerAvatar" onclick="switchActiveView('settings')">
+            SS
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================================================================
+           VIEW PANEL 1: DASHBOARD HOME
+           ======================================================================== -->
+      <section class="dashboard-view-box active-view-box" id="homeViewPanel">
+        <!-- Greeting Row -->
+        <div class="greeting-row-container">
+          <div class="greeting-row-title" style="font-family: var(--font-primary); font-size: 2.2rem; font-weight: 800; letter-spacing: -1.5px; color: var(--text-main);">Workspace Home</div>
+          <button class="capsule-btn-black" onclick="simulateTaskAssignment()">
+            <i data-lucide="plus"></i> Request Task
+          </button>
+        </div>
+
+        <!-- Fintech Toolbar -->
+        <div class="fintech-toolbar">
+          <div class="fintech-toolbar-controls">
+            <button class="capsule-btn-outline" onclick="switchActiveView('tasks')">
+              <i data-lucide="filter" style="width: 14px; height: 14px;"></i> Filter
+            </button>
+            <button class="capsule-btn-outline" onclick="switchActiveView('attendance')">
+              <i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Last Month
+            </button>
+            <button class="capsule-btn-outline" onclick="showToast('Exporting workspace data...')">
+              <i data-lucide="download" style="width: 14px; height: 14px;"></i> Export
+            </button>
+          </div>
+          <div class="search-wrapper" style="width: 220px;">
+            <i data-lucide="search" style="left: 0.95rem; width: 14px; height: 14px;"></i>
+            <input type="text" placeholder="Search tasks..." id="homeQuickSearch" oninput="handleHomeQuickSearch()" style="height: 36px; padding: 0 1rem 0 2.2rem; font-size: 0.8rem;">
+          </div>
+        </div>
+
+        <!-- Home Grid -->
+        <div class="home-grid">
+          
+          <!-- LEFT COLUMN (Main operational flow) -->
+          <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+            
+            <!-- Welcome Banner Premium -->
+            <div class="welcome-banner-premium">
+              <div class="welcome-banner-left">
+                <div class="verified-badge-wrap">
+                  <i data-lucide="badge-check" style="width: 14px; height: 14px;"></i>
+                  <span>Verified Operator</span>
+                </div>
+                <h2 id="premiumGreetingText" style="font-family: var(--font-primary); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.75px; color: var(--text-main);">Welcome, Operator</h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.45; margin-top: 0.5rem; max-width: 480px;">
+                  Your operational efforts drive our institution. Track your clocked shifts, resolve checklist tasks, and unlock point rewards in the recognition ecosystem.
+                </p>
+              </div>
+              <svg class="welcome-banner-decor" viewBox="0 0 100 100" style="width: 120px; height: 120px; opacity: 0.08; color: var(--green-accent);">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M30 50 L45 65 L70 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Spending Plan Card (Daily Tasks metrics checklist) -->
+            <div class="spending-plan-card">
+              <div class="section-title-row" style="margin-bottom: 1.25rem;">
+                <h3 style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main);">Operations Spending Plan</h3>
+                <span style="font-size: 0.8rem; color: var(--green-accent); font-weight: 700; cursor: pointer;" onclick="switchActiveView('tasks')">Manage Tasks →</span>
+              </div>
+              
+              <!-- Completed Checklist Bar -->
+              <div class="spending-bar-row">
+                <div class="spending-bar-label">
+                  <span>Completed Operations</span>
+                  <span id="spendingCompletedPercent">0%</span>
+                </div>
+                <div class="spending-bar-outer">
+                  <div class="spending-bar-inner completed-bar" id="spendingCompletedBar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Active Checklist Bar -->
+              <div class="spending-bar-row">
+                <div class="spending-bar-label">
+                  <span>Active & Clocked Sessions <span class="boost-badge">+10% Boost</span></span>
+                  <span id="spendingActivePercent">0%</span>
+                </div>
+                <div class="spending-bar-outer">
+                  <div class="spending-bar-inner active-bar" id="spendingActiveBar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Pending Checklist Bar -->
+              <div class="spending-bar-row" style="margin-bottom: 0;">
+                <div class="spending-bar-label">
+                  <span>Pending Supervisor Review</span>
+                  <span id="spendingPendingPercent">0%</span>
+                </div>
+                <div class="spending-bar-outer">
+                  <div class="spending-bar-inner pending-bar" id="spendingPendingBar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Income/Fitness Charts (Points accruals and shift hours curves) -->
+            <div class="charts-row-grid">
+              <!-- Points Accrual curves -->
+              <div class="chart-container-fintech">
+                <div class="chart-header">
+                  <div>
+                    <h3 style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Accrual Curve</h3>
+                    <p style="font-size: 0.75rem; color: var(--text-light);">Recognition Points Accumulation</p>
+                  </div>
+                  <span style="font-size: 0.75rem; font-weight: 700; color: var(--green-accent); background: var(--status-active-bg); padding: 2px 8px; border-radius: 99px;">+14% Curve</span>
+                </div>
+                <div class="chart-stats-value" id="homeChartPointsVal" style="color: var(--text-main); font-size: 1.65rem; font-weight: 800; letter-spacing: -0.5px;">420 pts</div>
+                <svg class="fintech-svg-chart" viewBox="0 0 300 100" preserveAspectRatio="none" style="margin-top: 0.5rem;">
+                  <defs>
+                    <linearGradient id="chart-points-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15" />
+                      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="chart-path" id="pointsChartPath" d="M 0 80 Q 50 60, 100 70 T 200 40 T 300 15" />
+                  <path d="M 0 80 Q 50 60, 100 70 T 200 40 T 300 15 L 300 100 L 0 100 Z" fill="url(#chart-points-grad)" />
+                </svg>
+              </div>
+
+              <!-- Shift hours curves -->
+              <div class="chart-container-fintech glowing-violet-card">
+                <div class="chart-header">
+                  <div>
+                    <h3 style="font-size: 0.9rem; font-weight: 700; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;">Active Fitness</h3>
+                    <p style="font-size: 0.75rem; opacity: 0.7;">Weekly Clocked Work Hours</p>
+                  </div>
+                  <span style="font-size: 0.75rem; font-weight: 700; color: #FFFFFF; background: rgba(255, 255, 255, 0.2); padding: 2px 8px; border-radius: 99px;">+8% Shift</span>
+                </div>
+                <div class="chart-stats-value" id="homeChartHoursVal" style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.5px;">0.0h</div>
+                <svg class="fintech-svg-chart" viewBox="0 0 300 100" preserveAspectRatio="none" style="margin-top: 0.5rem;">
+                  <defs>
+                    <linearGradient id="chart-hours-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25" />
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="chart-path" id="hoursChartPath" d="M 0 90 Q 75 70, 150 80 T 300 30" />
+                  <path d="M 0 90 Q 75 70, 150 80 T 300 30 L 300 100 L 0 100 Z" fill="url(#chart-hours-grad)" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Home Checklist Tasks List -->
+            <div class="dashboard-inner-card" style="padding: 1.5rem;">
+              <div class="section-title-row">
+                <h3 style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main);">Checklist Overview</h3>
+                <span style="font-size: 0.8rem; color: var(--green-accent); font-weight: 700; cursor: pointer;" onclick="switchActiveView('tasks')">View Details →</span>
+              </div>
+              <div style="margin-top: 1rem;">
+                <div id="homeTaskSummaryContainer">
+                  <!-- Dynamically populated or empty state -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN (Wallet & Attendance circular gauge) -->
+          <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+            
+            <!-- Split Credit Card Wallet -->
+            <div class="glass-credit-card-split">
+              <!-- Golden Vector Lines BG -->
+              <svg class="golden-vector-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M -20 50 C 30 20, 70 80, 120 50" fill="none" stroke="gold" stroke-width="0.5" opacity="0.3" />
+                <path d="M -20 70 C 40 40, 60 90, 120 70" fill="none" stroke="gold" stroke-width="0.5" opacity="0.2" />
+                <circle cx="80" cy="30" r="15" fill="none" stroke="gold" stroke-width="0.3" opacity="0.2" />
+              </svg>
+
+              <!-- Left Violet Half (Points, Brand) -->
+              <div class="card-left-half">
+                <div class="card-brand" style="font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px;">
+                  Edu<span style="color: #FBBF24;">Reward</span>
+                </div>
+                <div>
+                  <div class="card-balance-label" style="font-size: 0.65rem; letter-spacing: 1px; color: rgba(255, 255, 255, 0.7); text-transform: uppercase;">Points Wallet</div>
+                  <div class="card-balance-value" id="homeSplitWalletBal" style="font-size: 2rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: baseline; gap: 0.25rem;">
+                    420<small style="font-size: 0.9rem; color: #FBBF24; font-weight: 600;">pts</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right White Half (Chip, Member Status) -->
+              <div class="card-right-half">
+                <div style="display: flex; justify-content: flex-end;">
+                  <div class="card-chip" style="width: 38px; height: 28px; background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); border-radius: 6px;"></div>
+                </div>
+                <div style="text-align: right;">
+                  <h5 style="font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Staff Account</h5>
+                  <p id="homeSplitCardHolder" style="font-size: 0.85rem; font-weight: 800; color: var(--text-main); margin-top: 1px;">Support Staff</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Circular Attendance Gauge Card -->
+            <div class="gauge-card">
+              <h3 style="font-size: 1rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); margin-bottom: 1.25rem;">Punctuality Index</h3>
+              <div class="gauge-wrapper">
+                <svg class="gauge-svg" viewBox="0 0 100 50">
+                  <defs>
+                    <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#EF4444" />
+                      <stop offset="50%" stop-color="#F59E0B" />
+                      <stop offset="100%" stop-color="#7C3AED" />
+                    </linearGradient>
+                  </defs>
+                  <path class="gauge-bg-arc" d="M 15 50 A 35 35 0 0 1 85 50" />
+                  <path class="gauge-fill-arc" id="attendanceGaugeFill" d="M 15 50 A 35 35 0 0 1 85 50" />
+                </svg>
+                <div class="gauge-center-text">
+                  <span class="gauge-value" id="homeGaugePunctualityVal">0%</span>
+                  <span class="gauge-label" style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.5px; font-weight: 700;">Accuracy</span>
+                </div>
+              </div>
+              <div class="gauge-legend">
+                <div class="legend-item">
+                  <div class="legend-indicator" style="background: #7C3AED;"></div>
+                  <span>On Time</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-indicator" style="background: #EF4444;"></div>
+                  <span>Late Log</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Action Shortcuts -->
+            <div class="dashboard-inner-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+              <h4 style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Operational Actions</h4>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 0.5rem; border-radius: 12px; transition: background 0.2s; background: rgba(0,0,0,0.015);" onclick="switchActiveView('attendance')" class="action-shortcut-row">
+                  <div class="stat-icon-container si-blue" style="width: 36px; height: 36px; border-radius: 8px;"><i data-lucide="calendar" style="width: 16px; height: 16px;"></i></div>
+                  <div>
+                    <h5 style="font-size: 0.85rem; font-weight: 700;">Clock In / Out</h5>
+                    <p style="font-size: 0.7rem; color: var(--text-muted);">Register attendance sessions</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 0.5rem; border-radius: 12px; transition: background 0.2s; background: rgba(0,0,0,0.015);" onclick="switchActiveView('shifts')" class="action-shortcut-row">
+                  <div class="stat-icon-container si-gold" style="width: 36px; height: 36px; border-radius: 8px;"><i data-lucide="clock" style="width: 16px; height: 16px;"></i></div>
+                  <div>
+                    <h5 style="font-size: 0.85rem; font-weight: 700;">Request Shift Change</h5>
+                    <p style="font-size: 0.7rem; color: var(--text-muted);">Submit schedule adjustments</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 0.5rem; border-radius: 12px; transition: background 0.2s; background: rgba(0,0,0,0.015);" onclick="switchActiveView('complaints')" class="action-shortcut-row">
+                  <div class="stat-icon-container si-green" style="width: 36px; height: 36px; border-radius: 8px;"><i data-lucide="help-circle" style="width: 16px; height: 16px;"></i></div>
+                  <div>
+                    <h5 style="font-size: 0.85rem; font-weight: 700;">File Grievance Ticket</h5>
+                    <p style="font-size: 0.7rem; color: var(--text-muted);">Report operational concerns</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 2: DAILY TASKS
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="tasksViewPanel">
+        <div class="section-title-row">
+          <h2>Assigned Daily Operations</h2>
+          <button class="btn-submit" onclick="simulateTaskAssignment()" style="height: 34px; font-size: 0.8rem; box-shadow: none;">
+            <i data-lucide="plus-circle"></i> Request Task
+          </button>
+        </div>
+
+        <div class="task-filters">
+          <button class="filter-btn active" onclick="filterTasks('all')">All Tasks</button>
+          <button class="filter-btn" onclick="filterTasks('Pending')">Pending</button>
+          <button class="filter-btn" onclick="filterTasks('In Progress')">In Progress</button>
+          <button class="filter-btn" onclick="filterTasks('Completed')">Completed</button>
+        </div>
+
+        <div id="tasksListContainer" class="task-cards-list">
+          <!-- Dynamically populated tasks or empty state -->
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 3: ATTENDANCE
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="attendanceViewPanel">
+        <div class="section-title-row">
+          <h2>Shift Attendance Registry</h2>
+        </div>
+
+        <div class="attendance-tracker-box">
+          <!-- Left Col: Action Clock -->
+          <div class="attendance-hero-card">
+            <div class="attendance-time-display" id="attendanceLiveClock">12:00:00 PM</div>
+            <div class="attendance-date-display" id="attendanceLiveDate">Thursday, May 21, 2026</div>
+
+            <button class="clock-in-btn" id="attendanceClockBtn" onclick="toggleAttendanceClock()">
+              <i data-lucide="power"></i>
+              <span id="attendanceClockBtnText">Clock In</span>
+            </button>
+
+            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">
+              Active Shift: <span id="attendanceActiveShiftLabel" style="color: var(--text-main); font-weight: 700;">08:00 AM - 04:00 PM</span>
+            </div>
+          </div>
+
+          <!-- Right Col: Log Table -->
+          <div class="dashboard-inner-card" style="display: flex; flex-direction: column; gap: 1rem;">
+            <h3>Attendance Log History</h3>
+            <div class="attendance-table-wrap" id="attendanceTableContainer">
+              <!-- Dynamically populated table or empty state -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 4: WORK PROGRESS
+           ======================================================================== */
+      <section class="dashboard-view-box" id="progressViewPanel">
+        <div class="section-title-row">
+          <h2>Work Progress & Achievements</h2>
+        </div>
+
+        <div class="stat-card-grid">
+          <div class="stat-card">
+            <div class="stat-icon-container si-green"><i data-lucide="check-circle-2"></i></div>
+            <div class="stat-details">
+              <h3>Operations Completed</h3>
+              <div class="stat-value" id="progressMetricCompleted">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-container si-blue"><i data-lucide="clock"></i></div>
+            <div class="stat-details">
+              <h3>Tracked Working Hours</h3>
+              <div class="stat-value" id="progressMetricHours">0.0h</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-container si-gold"><i data-lucide="zap"></i></div>
+            <div class="stat-details">
+              <h3>Punctuality Index</h3>
+              <div class="stat-value" id="progressMetricIndex">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-inner-card" style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <h3>Productivity Analysis</h3>
+          <div id="progressMainContainer">
+            <!-- Dynamically populated list or empty state -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 5: REWARD WALLET
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="walletViewPanel">
+        <div class="section-title-row">
+          <h2>Compensation & Points Ledger</h2>
+        </div>
+
+        <div class="wallet-layout">
+          <!-- Left column: NFC Points Card -->
+          <div class="futuristic-card-wrap">
+            <div class="glass-credit-card">
+              <div class="glass-card-glow"></div>
+              <div class="card-top-row">
+                <div class="card-chip"></div>
+                <div class="card-brand">Edu<span>Reward</span></div>
+              </div>
+              <div class="card-balance-section">
+                <div class="card-balance-label">Available Balance</div>
+                <div class="card-balance-value" id="walletCardBalance">420 <small>Points</small></div>
+              </div>
+              <div class="card-bottom-row">
+                <div class="card-holder-info">
+                  <h5>Staff Account</h5>
+                  <p id="walletCardHolder">Support Staff</p>
+                </div>
+                <div class="card-holder-info" style="text-align: right;">
+                  <h5>Operations Tier</h5>
+                  <p>Support Tier I</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Earnings Summary Card -->
+            <div class="dashboard-inner-card" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+              <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Points Breakdown</h4>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                <span style="color: var(--text-muted);">Points Earned:</span>
+                <span id="walletPointsEarnedLbl" style="font-weight: 700; color: var(--green-accent);">420 pts</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; border-top: 1px solid var(--dash-card-border); padding-top: 0.5rem;">
+                <span style="color: var(--text-muted);">Points Redeemed:</span>
+                <span id="walletPointsRedeemedLbl" style="font-weight: 700; color: #EF4444;">0 pts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Transaction List -->
+          <div class="dashboard-inner-card" style="display: flex; flex-direction: column; gap: 1rem;">
+            <h3>Compensation History Logs</h3>
+            <div class="attendance-table-wrap" id="walletTransactionsContainer">
+              <!-- Dynamically populated or empty state -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 6: SHIFT MANAGEMENT
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="shiftsViewPanel">
+        <div class="section-title-row">
+          <h2>Work Schedules & Shift Shifts</h2>
+        </div>
+
+        <div class="shift-grid">
+          <!-- Current Shift Card -->
+          <div class="shift-card">
+            <h3>Assigned Work Schedule</h3>
+            <div id="shiftDetailsBox" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem;">
+              <!-- Dynamic assigned shifts or empty state -->
+            </div>
+          </div>
+
+          <!-- Request shift change form -->
+          <div class="dashboard-inner-card">
+            <h3>Request Schedule Adjustment</h3>
+            <form id="shiftChangeRequestForm" onsubmit="handleShiftChangeSubmit(event)" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="shiftTargetOption">Preferred Shift Schedule</label>
+                  <select id="shiftTargetOption" class="form-control" required>
+                    <option value="Morning Shift (08:00 AM - 04:00 PM)">Morning Shift (08:00 AM - 04:00 PM)</option>
+                    <option value="Afternoon Shift (12:00 PM - 08:00 PM)">Afternoon Shift (12:00 PM - 08:00 PM)</option>
+                    <option value="Evening Shift (04:00 PM - 12:00 AM)">Evening Shift (04:00 PM - 12:00 AM)</option>
+                    <option value="Night Shift (12:00 AM - 08:00 AM)">Night Shift (12:00 AM - 08:00 AM)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="shiftTargetDept">Destination Department</label>
+                  <input type="text" id="shiftTargetDept" class="form-control" placeholder="e.g. IT, Lab Administration" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="shiftReasonField">Reason for Shift Adjustment</label>
+                <textarea id="shiftReasonField" class="form-control" placeholder="Describe the operational or personal reason for this request..." required></textarea>
+              </div>
+
+              <div style="text-align: right;">
+                <button type="submit" class="btn-submit">
+                  <i data-lucide="send"></i> Submit Request
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Submitted shift adjustment list -->
+        <div class="dashboard-inner-card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <h3>Submitted Shift Change Submissions</h3>
+          <div class="attendance-table-wrap" id="shiftRequestsHistoryContainer">
+            <!-- Dynamically populated submissions table or empty state -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 7: SUPERVISOR FEEDBACK
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="feedbackViewPanel">
+        <div class="section-title-row">
+          <h2>Approved Supervisor Feedback & Reviews</h2>
+        </div>
+
+        <div id="feedbackListContainer" class="feedback-list">
+          <!-- Dynamically populated supervisor reviews or empty state -->
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 8: REWARD MARKETPLACE
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="marketplaceViewPanel">
+        <div class="section-title-row">
+          <h2>Staff Reward Marketplace</h2>
+          <div style="font-size: 0.9rem; font-weight: 700; color: var(--green-accent); background: rgba(34, 197, 94, 0.1); padding: 5px 12px; border-radius: 99px; display: inline-flex; align-items: center; gap: 0.35rem;">
+            <i data-lucide="wallet" style="width: 16px; height: 16px;"></i> Wallet: <span id="marketplaceWalletBal">420</span> pts
+          </div>
+        </div>
+
+        <div class="marketplace-grid" id="marketplaceCardsContainer">
+          <!-- Marketplace items dynamically rendered with point checks -->
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 9: COMPLAINTS & SUPPORT
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="complaintsViewPanel">
+        <div class="section-title-row">
+          <h2>Operational Support & Workplace Grievances</h2>
+        </div>
+
+        <div class="shift-grid">
+          <!-- Submit Grievance Card -->
+          <div class="dashboard-inner-card">
+            <h3>Report Workplace Concerns</h3>
+            <form id="grievanceSubmitForm" onsubmit="handleComplaintSubmit(event)" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="grievanceCategory">Grievance Category</label>
+                  <select id="grievanceCategory" class="form-control" required>
+                    <option value="Equipment & Resources">Equipment & Resources</option>
+                    <option value="Workplace Safety">Workplace Safety</option>
+                    <option value="Scheduling Conflicts">Scheduling Conflicts</option>
+                    <option value="Staff Management Issues">Staff Management Issues</option>
+                    <option value="General Support Request">General Support Request</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="grievanceSubject">Ticket Subject</label>
+                  <input type="text" id="grievanceSubject" class="form-control" placeholder="Brief summary of the issue..." required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="grievanceDescription">Full Grievance Details</label>
+                <textarea id="grievanceDescription" class="form-control" placeholder="Provide a detailed description of the incident, issue, or support requested..." required></textarea>
+              </div>
+
+              <div style="text-align: right;">
+                <button type="submit" class="btn-submit">
+                  <i data-lucide="alert-circle"></i> File Ticket
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Grievance Ticket Ledger -->
+          <div class="dashboard-inner-card" style="display: flex; flex-direction: column; gap: 1rem;">
+            <h3>Track Ticket Statuses</h3>
+            <div id="grievanceHistoryContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Dynamically populated complaints lists or empty state -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 10: NOTIFICATIONS
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="notificationsViewPanel">
+        <div class="section-title-row">
+          <h2>Workspace System Notifications</h2>
+          <button class="btn-action-small" onclick="clearAllNotifications()">
+            <i data-lucide="trash-2"></i> Clear All
+          </button>
+        </div>
+
+        <div id="notificationsContainer" class="notifications-list-group">
+          <!-- Dynamic notifications log or empty state -->
+        </div>
+      </section>
+
+      <!-- ========================================================================
+           VIEW PANEL 11: SETTINGS
+           ======================================================================== -->
+      <section class="dashboard-view-box" id="settingsViewPanel">
+        <div class="section-title-row">
+          <h2>Operational Settings</h2>
+        </div>
+
+        <div class="dashboard-inner-card">
+          <h3>Update Profile Credentials</h3>
+          <form id="profileSettingsForm" onsubmit="handleSettingsSave(event)" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="settingsName">Full Name</label>
+                <input type="text" id="settingsName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="settingsEmail">Email Address</label>
+                <input type="email" id="settingsEmail" class="form-control" readonly style="opacity: 0.7; cursor: not-allowed;">
+              </div>
+              <div class="form-group">
+                <label for="settingsInstitution">Institution / Faculty</label>
+                <input type="text" id="settingsInstitution" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="settingsWorkArea">Work Area Designation</label>
+                <input type="text" id="settingsWorkArea" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="settingsShift">Shift Hours</label>
+                <input type="text" id="settingsShift" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="settingsSupervisor">Assigned Supervisor</label>
+                <input type="text" id="settingsSupervisor" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-grid" style="border-top: 1px solid var(--dash-card-border); padding-top: 1.5rem;">
+              <div class="form-group">
+                <label for="settingsPassword">Update Password</label>
+                <input type="password" id="settingsPassword" class="form-control" placeholder="Leave blank to keep current password">
+              </div>
+              <div class="form-group">
+                <label for="settingsLang">Display Language</label>
+                <select id="settingsLang" class="form-control">
+                  <option value="en">English (US)</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="text-align: right;">
+              <button type="submit" class="btn-submit">
+                <i data-lucide="save"></i> Save Credentials
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Lucide Icons Refresh Block & Active Functionalities JS -->
+  <script>
+    /* ========================================================================
+       SESSION VERIFICATION & ACCESS CONTROL
+       ======================================================================== */
+    let currentSession = null;
+    const sessionDataRaw = localStorage.getItem('current_faculty_session');
+
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    try {
+      if (sessionDataRaw) {
+        currentSession = JSON.parse(sessionDataRaw);
+      }
+    } catch(e) {
+      console.error("Error parsing current faculty session: ", e);
+    }
+
+    // Access control - If no valid session, redirect to index.html#login
+    if (!currentSession || !currentSession.email) {
+      alert("Access Denied: Please log in to view the Support Staff Dashboard.");
+      window.location.href = "index.html#login";
+    } else {
+      const users = JSON.parse(localStorage.getItem("edureward_users") || "[]");
+      const matchedUser = users.find(u => u.email === currentSession.email.toLowerCase().trim());
+      if (!matchedUser || matchedUser.role !== "faculty" || matchedUser.facultyCategory !== "Support Staff") {
+        localStorage.removeItem('current_faculty_session');
+        alert("Access Denied: Invalid session or role mismatch.");
+        window.location.href = "index.html#login";
+      }
+    }
+
+    /* ========================================================================
+       GLOBAL STATE VARIABLES
+       ======================================================================== */
+    let activeView = 'home';
+    let tasksFilter = 'all';
+
+    // Seed realistic wallet initial balance if empty
+    function getWalletData() {
+      const raw = localStorage.getItem('supportstaff_wallet');
+      if (!raw) {
+        const initialWallet = { balance: 420, earned: 420, redeemed: 0, transactions: [] };
+        localStorage.setItem('supportstaff_wallet', JSON.stringify(initialWallet));
+        return initialWallet;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch(e) {
+        return { balance: 420, earned: 420, redeemed: 0, transactions: [] };
+      }
+    }
+
+    function saveWalletData(wallet) {
+      localStorage.setItem('supportstaff_wallet', JSON.stringify(wallet));
+    }
+
+    // Toast Alert Notification System
+    function showToast(message, isSuccess = true) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-card ${isSuccess ? 'success' : 'error'}`;
+      toast.innerHTML = `
+        <i data-lucide="${isSuccess ? 'check-circle-2' : 'alert-octagon'}" style="color: ${isSuccess ? '#22C55E' : '#EF4444'}; width: 20px; height: 20px;"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.animation = 'slideOut 0.4s var(--ease-fluid) forwards';
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    // Inject exit CSS animation for toasts
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = `
+      @keyframes slideOut {
+        to { transform: translateY(100px); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    /* ========================================================================
+       LIVE TIME CLOCK & DATE REGISTRIES
+       ======================================================================== */
+    function updateClock() {
+      const timeLbl = document.getElementById('attendanceLiveClock');
+      const dateLbl = document.getElementById('attendanceLiveDate');
+      if (!timeLbl || !dateLbl) return;
+
+      const now = new Date();
+      timeLbl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      dateLbl.textContent = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* ========================================================================
+       THEME CONTROLS & DUAL STATE SETTINGS
+       ======================================================================== */
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcons();
+    }
+
+    function updateThemeIcons() {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const sun = document.querySelector('.sun-icon-theme');
+      const moon = document.querySelector('.moon-icon-theme');
+      if (!sun || !moon) return;
+
+      if (currentTheme === 'dark') {
+        sun.style.display = 'none';
+        moon.style.display = 'block';
+      } else {
+        sun.style.display = 'block';
+        moon.style.display = 'none';
+      }
+    }
+    updateThemeIcons();
+
+    /* ========================================================================
+       SIDEBAR & MOBILE NAVIGATION STATE SWITCHERS
+       ======================================================================== */
+    function toggleSidebarMenu() {
+      const sidebar = document.getElementById('leftSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('mobile-open');
+      overlay.classList.toggle('active-overlay');
+    }
+
+    function switchActiveView(viewId) {
+      activeView = viewId;
+      
+      // Hide all panels
+      const allPanels = document.querySelectorAll('.dashboard-view-box');
+      allPanels.forEach(p => p.classList.remove('active-view-box'));
+
+      // Show requested panel
+      const targetPanel = document.getElementById(`${viewId}ViewPanel`);
+      if (targetPanel) {
+        targetPanel.classList.add('active-view-box');
+      }
+
+      // Sync active sidebar links
+      const allItems = document.querySelectorAll('.sidebar-item');
+      allItems.forEach(i => {
+        if (i.getAttribute('data-nav-view') === viewId) {
+          i.classList.add('active');
+        } else {
+          i.classList.remove('active');
+        }
+      });
+
+      // Collapse mobile menu if open
+      const sidebar = document.getElementById('leftSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (sidebar.classList.contains('mobile-open')) {
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('active-overlay');
+      }
+
+      // Load view modules
+      loadViewData(viewId);
+    }
+
+    // Attach sidebar link listeners
+    document.querySelectorAll('.sidebar-item[data-nav-view]').forEach(item => {
+      item.addEventListener('click', function() {
+        const view = this.getAttribute('data-nav-view');
+        switchActiveView(view);
+      });
+    });
+
+    /* ========================================================================
+       LOAD VIEW DATA MODULATORS
+       ======================================================================== */
+    function loadViewData(viewId) {
+      // Sync navbar stats on every navigation change
+      syncNavbarDetails();
+
+      switch(viewId) {
+        case 'home':
+          loadHomeStats();
+          break;
+        case 'tasks':
+          loadTasksPanel();
+          break;
+        case 'attendance':
+          loadAttendanceLogs();
+          break;
+        case 'progress':
+          loadWorkProgress();
+          break;
+        case 'wallet':
+          loadWalletView();
+          break;
+        case 'shifts':
+          loadShiftsPanel();
+          break;
+        case 'feedback':
+          loadSupervisorFeedback();
+          break;
+        case 'marketplace':
+          loadMarketplacePanel();
+          break;
+        case 'complaints':
+          loadComplaintsPortal();
+          break;
+        case 'notifications':
+          loadNotificationsPanel();
+          break;
+        case 'settings':
+          loadSettingsPanel();
+          break;
+      }
+    }
+
+    /* ========================================================================
+       SYNC NAVBAR STATS & INITIAL GREETINGS
+       ======================================================================== */
+    function syncNavbarDetails() {
+      if (!currentSession) return;
+
+      const userName = currentSession.name || 'Support Staff';
+      const initials = userName.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+
+      const greetingNameEl = document.getElementById('greetingName');
+      if (greetingNameEl) greetingNameEl.textContent = userName;
+
+      const premiumGreetingEl = document.getElementById('premiumGreetingText');
+      if (premiumGreetingEl) premiumGreetingEl.textContent = `Welcome Back, ${userName}`;
+
+      const headerAvatarEl = document.getElementById('headerAvatar');
+      if (headerAvatarEl) headerAvatarEl.textContent = initials;
+
+      // Update stats and split-card values safely
+      const wallet = getWalletData();
+      
+      const homeMetricWalletEl = document.getElementById('homeMetricWallet');
+      if (homeMetricWalletEl) homeMetricWalletEl.textContent = `${wallet.balance} pts`;
+
+      const marketplaceWalletBalEl = document.getElementById('marketplaceWalletBal');
+      if (marketplaceWalletBalEl) marketplaceWalletBalEl.textContent = wallet.balance;
+
+      const homeSplitWalletBalEl = document.getElementById('homeSplitWalletBal');
+      if (homeSplitWalletBalEl) {
+        homeSplitWalletBalEl.innerHTML = `${wallet.balance}<small style="font-size: 0.9rem; color: #FBBF24; font-weight: 600;">pts</small>`;
+      }
+
+      const walletCardBalanceEl = document.getElementById('walletCardBalance');
+      if (walletCardBalanceEl) {
+        walletCardBalanceEl.innerHTML = `${wallet.balance} <small>Points</small>`;
+      }
+
+      const homeSplitCardHolderEl = document.getElementById('homeSplitCardHolder');
+      if (homeSplitCardHolderEl) homeSplitCardHolderEl.textContent = userName;
+
+      const walletCardHolderEl = document.getElementById('walletCardHolder');
+      if (walletCardHolderEl) walletCardHolderEl.textContent = userName;
+
+      const activeTasksCount = getActiveTasksCount();
+      const homeMetricTasksEl = document.getElementById('homeMetricTasks');
+      if (homeMetricTasksEl) homeMetricTasksEl.textContent = activeTasksCount;
+
+      const activeShiftText = currentSession.shiftTiming || 'Not Assigned';
+      const homeMetricShiftEl = document.getElementById('homeMetricShift');
+      if (homeMetricShiftEl) homeMetricShiftEl.textContent = activeShiftText;
+
+      const attendanceActiveShiftLabelEl = document.getElementById('attendanceActiveShiftLabel');
+      if (attendanceActiveShiftLabelEl) attendanceActiveShiftLabelEl.textContent = activeShiftText;
+    }
+
+    function getActiveTasksCount() {
+      const raw = localStorage.getItem('supportstaff_tasks');
+      if (!raw) return 0;
+      try {
+        const tasks = JSON.parse(raw);
+        return tasks.filter(t => t.status !== 'Completed').length;
+      } catch(e) {
+        return 0;
+      }
+    }
+
+    /* ========================================================================
+       VIEW MODULE 1: HOME VIEW & ACTIONS
+       ======================================================================== */
+    function loadHomeStats(searchQuery = '') {
+      const container = document.getElementById('homeTaskSummaryContainer');
+      const raw = localStorage.getItem('supportstaff_tasks');
+      let tasks = [];
+      try { if (raw) tasks = JSON.parse(raw); } catch(e) {}
+
+      let pendingTasks = tasks.filter(t => t.status !== 'Completed');
+
+      // If query is provided, filter tasks
+      if (searchQuery) {
+        pendingTasks = pendingTasks.filter(t => 
+          t.title.toLowerCase().includes(searchQuery) || 
+          (t.description && t.description.toLowerCase().includes(searchQuery)) ||
+          (t.workArea && t.workArea.toLowerCase().includes(searchQuery))
+        );
+      }
+
+      if (pendingTasks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="clipboard-list" class="empty-icon"></i>
+            <h3>${searchQuery ? 'No Matching Tasks Found' : 'No Pending Checklist Tasks'}</h3>
+            <p>${searchQuery ? 'Try refining your search terms.' : 'You have resolved all operational responsibilities for today. Submit a request to receive new assignments.'}</p>
+            ${!searchQuery ? `
+            <button class="btn-submit" onclick="switchActiveView('tasks')" style="height: 32px; font-size: 0.8rem; box-shadow: none; margin-top: 0.5rem;">
+              View All Tasks
+            </button>` : ''}
+          </div>
+        `;
+      } else {
+        let html = '<div class="task-cards-list" style="margin-top: 0.5rem;">';
+        pendingTasks.slice(0, 2).forEach(t => {
+          const statusClass = t.status.toLowerCase().replace(' ', '-');
+          html += `
+            <div class="task-card-item" style="padding: 1rem;">
+              <div class="task-header-row">
+                <div class="task-info-col">
+                  <h4 style="font-size: 0.95rem;">${escapeHtml(t.title)}</h4>
+                  <p style="font-size: 0.75rem;">Deadline: ${escapeHtml(t.deadline || 'Today')} · Area: ${escapeHtml(t.workArea || 'General')}</p>
+                </div>
+                <span class="status-badge ${statusClass}">${escapeHtml(t.status)}</span>
+              </div>
+              <div class="task-actions-row" style="margin-top: 0.25rem;">
+                <span style="font-size: 0.8rem; font-weight: 700; color: var(--green-accent);">${t.points} Reward Points</span>
+                <button class="btn-action-small success-action" onclick="switchActiveView('tasks')">Update Task</button>
+              </div>
+            </div>
+          `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // Only update other stats and widgets when not searching
+      if (!searchQuery) {
+        updateOperationsSpendingPlan(tasks);
+        
+        // Calculate attendance rate for Punctuality Gauge
+        const rawAtt = localStorage.getItem('supportstaff_attendance');
+        let logs = [];
+        try { if (rawAtt) logs = JSON.parse(rawAtt); } catch(e) {}
+        
+        const onTimeLogs = logs.filter(l => l.punctuality === 'On Time');
+        const rate = logs.length > 0 ? Math.round((onTimeLogs.length / logs.length) * 100) : 0;
+        updatePunctualityGauge(rate);
+
+        // Draw dynamic curves
+        drawDynamicCharts();
+      }
+    }
+
+    function handleHomeQuickSearch() {
+      const query = document.getElementById('homeQuickSearch').value.toLowerCase().trim();
+      loadHomeStats(query);
+    }
+
+    function updateOperationsSpendingPlan(tasks) {
+      const total = tasks.length;
+      let completedCount = 0;
+      let activeCount = 0;
+      let pendingCount = 0;
+
+      if (total > 0) {
+        completedCount = tasks.filter(t => t.status === 'Completed').length;
+        activeCount = tasks.filter(t => t.status === 'In Progress').length;
+        pendingCount = tasks.filter(t => t.status === 'Pending').length;
+      }
+
+      const completedPct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+      const activePct = total > 0 ? Math.round((activeCount / total) * 100) : 0;
+      const pendingPct = total > 0 ? Math.round((pendingCount / total) * 100) : 0;
+
+      const compBar = document.getElementById('spendingCompletedBar');
+      const compVal = document.getElementById('spendingCompletedPercent');
+      if (compBar) compBar.style.width = `${completedPct}%`;
+      if (compVal) compVal.textContent = `${completedPct}%`;
+
+      const actBar = document.getElementById('spendingActiveBar');
+      const actVal = document.getElementById('spendingActivePercent');
+      if (actBar) actBar.style.width = `${activePct}%`;
+      if (actVal) actVal.textContent = `${activePct}%`;
+
+      const pendBar = document.getElementById('spendingPendingBar');
+      const pendVal = document.getElementById('spendingPendingPercent');
+      if (pendBar) pendBar.style.width = `${pendingPct}%`;
+      if (pendVal) pendVal.textContent = `${pendingPct}%`;
+    }
+
+    function updatePunctualityGauge(rate) {
+      const fillArc = document.getElementById('attendanceGaugeFill');
+      const valText = document.getElementById('homeGaugePunctualityVal');
+      if (fillArc) {
+        const offset = Math.max(0, Math.min(110, 110 - (rate / 100) * 110));
+        fillArc.style.strokeDashoffset = offset;
+      }
+      if (valText) {
+        valText.textContent = `${rate}%`;
+      }
+    }
+
+    function drawDynamicCharts() {
+      const wallet = getWalletData();
+      const pointsVal = document.getElementById('homeChartPointsVal');
+      if (pointsVal) {
+        pointsVal.textContent = `${wallet.balance} pts`;
+      }
+
+      const rawAtt = localStorage.getItem('supportstaff_attendance');
+      let logs = [];
+      try { if (rawAtt) logs = JSON.parse(rawAtt); } catch(e) {}
+      const hours = logs.length * 8;
+      const hoursVal = document.getElementById('homeChartHoursVal');
+      if (hoursVal) {
+        hoursVal.textContent = `${hours.toFixed(1)}h`;
+      }
+
+      // Draw Accrual points curve (0-300 scale)
+      const maxPoints = Math.max(1000, wallet.balance * 1.2);
+      const p1 = Math.round(wallet.balance * 0.2);
+      const p2 = Math.round(wallet.balance * 0.4);
+      const p3 = Math.round(wallet.balance * 0.7);
+      const p4 = wallet.balance;
+
+      const y0 = 90;
+      const y1 = 90 - (p1 / maxPoints) * 70;
+      const y2 = 90 - (p2 / maxPoints) * 70;
+      const y3 = 90 - (p3 / maxPoints) * 70;
+      const y4 = 90 - (p4 / maxPoints) * 70;
+
+      const pointsPath = document.getElementById('pointsChartPath');
+      if (pointsPath) {
+        const d = `M 0 ${y0} C 75 ${y0}, 75 ${y1}, 150 ${y2} S 225 ${y3}, 300 ${y4}`;
+        pointsPath.setAttribute('d', d);
+
+        const fillPath = pointsPath.nextElementSibling;
+        if (fillPath && fillPath.tagName === 'path') {
+          fillPath.setAttribute('d', `${d} L 300 100 L 0 100 Z`);
+        }
+      }
+
+      // Draw Weekly active shift hours curve
+      const maxHours = 40;
+      const h4 = hours;
+      const h3 = Math.max(0, hours - 8);
+      const h2 = Math.max(0, hours - 16);
+      const h1 = Math.max(0, hours - 24);
+
+      const yh0 = 90;
+      const yh1 = 90 - (h1 / maxHours) * 70;
+      const yh2 = 90 - (h2 / maxHours) * 70;
+      const yh3 = 90 - (h3 / maxHours) * 70;
+      const yh4 = 90 - (h4 / maxHours) * 70;
+
+      const hoursPath = document.getElementById('hoursChartPath');
+      if (hoursPath) {
+        const d = `M 0 ${yh0} C 75 ${yh0}, 75 ${yh1}, 150 ${yh2} S 225 ${yh3}, 300 ${yh4}`;
+        hoursPath.setAttribute('d', d);
+
+        const fillPath = hoursPath.nextElementSibling;
+        if (fillPath && fillPath.tagName === 'path') {
+          fillPath.setAttribute('d', `${d} L 300 100 L 0 100 Z`);
+        }
+      }
+    }
+
+    /* ========================================================================
+       VIEW MODULE 2: DAILY TASKS ACTIONS
+       ======================================================================== */
+    function loadTasksPanel() {
+      const container = document.getElementById('tasksListContainer');
+      const raw = localStorage.getItem('supportstaff_tasks');
+      let tasks = [];
+      try { if (raw) tasks = JSON.parse(raw); } catch(e) {}
+
+      // Apply filtering
+      let filteredTasks = tasks;
+      if (tasksFilter !== 'all') {
+        filteredTasks = tasks.filter(t => t.status === tasksFilter);
+      }
+
+      if (filteredTasks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="clipboard-list" class="empty-icon"></i>
+            <h3>No tasks assigned.</h3>
+            <p>There are currently no tasks listed under the "${tasksFilter}" filter. Request a task assignment from your supervisor to start earning points.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = '';
+      filteredTasks.forEach((task, idx) => {
+        const statusClass = task.status.toLowerCase().replace(' ', '-');
+        const progressPercent = task.status === 'Completed' ? 100 : (task.status === 'In Progress' ? 50 : 15);
+        
+        html += `
+          <div class="task-card-item">
+            <div class="task-header-row">
+              <div class="task-info-col">
+                <h4>${escapeHtml(task.title)}</h4>
+                <p>Area: ${escapeHtml(task.workArea || 'General Operations')} · Priority: <strong style="color: ${task.priority === 'High' ? '#EF4444' : '#FBBF24'};">${task.priority || 'Medium'}</strong></p>
+              </div>
+              <span class="status-badge ${statusClass}">${escapeHtml(task.status)}</span>
+            </div>
+
+            <div class="task-description-box">
+              ${escapeHtml(task.description)}
+            </div>
+
+            <div class="task-progress-section">
+              <div class="progress-label-row">
+                <span>Task Resolution</span>
+                <span>${progressPercent}%</span>
+              </div>
+              <div class="progress-bar-outer">
+                <div class="progress-bar-inner" style="width: ${progressPercent}%;"></div>
+              </div>
+            </div>
+
+            <div class="task-actions-row">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--green-accent); display: flex; align-items: center; gap: 0.25rem;">
+                <i data-lucide="award" style="width: 16px; height: 16px;"></i> +${task.points} Points
+              </div>
+              
+              <div class="task-action-controls">
+                ${task.status !== 'Completed' ? `
+                  <select onchange="updateTaskProgressState('${task.id}', this.value)" class="form-control" style="height: 32px; font-size: 0.8rem; padding: 0 0.5rem; border-radius: 8px;">
+                    <option value="" disabled selected>Update Progress</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                ` : ''}
+
+                ${task.status === 'Completed' && !task.proofUploaded ? `
+                  <button class="btn-action-small" onclick="triggerProofSimulator('${task.id}')">
+                    <i data-lucide="camera"></i> Submit Proof
+                  </button>
+                ` : ''}
+
+                ${task.proofUploaded ? `
+                  <span class="proof-status-label">
+                    <i data-lucide="check-circle"></i> Proof Verified
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterTasks(filterVal) {
+      tasksFilter = filterVal;
+      document.querySelectorAll('.task-filters .filter-btn').forEach(btn => {
+        if (btn.textContent.toLowerCase().includes(filterVal.toLowerCase()) || (filterVal === 'all' && btn.textContent.includes('All'))) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      loadTasksPanel();
+    }
+
+    function simulateTaskAssignment() {
+      const raw = localStorage.getItem('supportstaff_tasks');
+      let tasks = [];
+      try { if (raw) tasks = JSON.parse(raw); } catch(e) {}
+
+      const standardTasks = [
+        { id: 't1', title: 'IT Systems Diagnostics check', description: 'Run complete hardware diagnostic and connectivity check on Academic block B computers.', points: 150, workArea: 'IT Block B', priority: 'High', status: 'Pending', proofUploaded: false },
+        { id: 't2', title: 'Science Lab Inventory update', description: 'Sort and log chemicals, equipment counts, and resource checklists in physical laboratory registers.', points: 100, workArea: 'Chemistry Lab B', priority: 'Medium', status: 'Pending', proofUploaded: false },
+        { id: 't3', title: 'HVAC Air Purification service', description: 'Replace air-vent filters and clean system vents across Seminar Hall floors.', points: 200, workArea: 'Main Hall', priority: 'High', status: 'Pending', proofUploaded: false },
+        { id: 't4', title: 'Main Library Archives organization', description: 'Categorize newly arrived reference books and index research folders.', points: 80, workArea: 'Library Room 4', priority: 'Low', status: 'Pending', proofUploaded: false }
+      ];
+
+      // Assign the first one that doesn't exist
+      const unassigned = standardTasks.find(st => !tasks.some(t => t.title === st.title));
+      if (!unassigned) {
+        showToast('All standard operational tasks have already been assigned.', false);
+        return;
+      }
+
+      unassigned.id = 'task_' + Date.now();
+      tasks.unshift(unassigned);
+      localStorage.setItem('supportstaff_tasks', JSON.stringify(tasks));
+      showToast(`New Task Assigned: "${unassigned.title}"!`);
+
+      // Add Notification
+      addSystemNotification('Task Assigned', `You have been assigned: "${unassigned.title}" worth +${unassigned.points} pts.`, 'clipboard-list');
+
+      loadTasksPanel();
+      syncNavbarDetails();
+    }
+
+    function updateTaskProgressState(taskId, newState) {
+      const raw = localStorage.getItem('supportstaff_tasks');
+      let tasks = [];
+      try { if (raw) tasks = JSON.parse(raw); } catch(e) {}
+
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const oldState = task.status;
+      task.status = newState;
+
+      // If completed, award points!
+      if (newState === 'Completed' && oldState !== 'Completed') {
+        const wallet = getWalletData();
+        wallet.balance += task.points;
+        wallet.earned += task.points;
+        
+        // Log Transaction
+        const timestamp = new Date().toISOString();
+        wallet.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          description: `Completed Task: ${task.title}`,
+          points: task.points,
+          type: 'earned',
+          date: timestamp
+        });
+
+        saveWalletData(wallet);
+        showToast(`Task completed! +${task.points} points awarded!`);
+        addSystemNotification('Task Completed', `You earned +${task.points} pts for completing: "${task.title}".`, 'award');
+      } else {
+        showToast(`Task progress updated to: ${newState}`);
+      }
+
+      localStorage.setItem('supportstaff_tasks', JSON.stringify(tasks));
+      loadTasksPanel();
+      syncNavbarDetails();
+    }
+
+    function triggerProofSimulator(taskId) {
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.onchange = function(e) {
+        if (e.target.files.length > 0) {
+          const filename = e.target.files[0].name;
+          
+          // Update Task Proof
+          const raw = localStorage.getItem('supportstaff_tasks');
+          let tasks = [];
+          try { if (raw) tasks = JSON.parse(raw); } catch(e) {}
+
+          const task = tasks.find(t => t.id === taskId);
+          if (task) {
+            task.proofUploaded = true;
+            task.proofFile = filename;
+            localStorage.setItem('supportstaff_tasks', JSON.stringify(tasks));
+            showToast(`Proof "${filename}" successfully uploaded and verified!`);
+            addSystemNotification('Proof Verified', `Operational proof file "${filename}" was approved for: "${task.title}".`, 'check');
+            loadTasksPanel();
+          }
+        }
+      };
+      fileInput.click();
+    }
+
+    /* ========================================================================
+       VIEW MODULE 3: ATTENDANCE ACTIONS
+       ======================================================================== */
+    function loadAttendanceLogs() {
+      const container = document.getElementById('attendanceTableContainer');
+      const raw = localStorage.getItem('supportstaff_attendance');
+      let logs = [];
+      try { if (raw) logs = JSON.parse(raw); } catch(e) {}
+
+      // Update button state based on last clock in status
+      const btn = document.getElementById('attendanceClockBtn');
+      const text = document.getElementById('attendanceClockBtnText');
+      
+      const lastLog = logs[0];
+      const isClockedIn = lastLog && !lastLog.clockOut;
+
+      if (isClockedIn) {
+        btn.classList.add('clocked-in');
+        text.textContent = 'Clock Out';
+      } else {
+        btn.classList.remove('clocked-in');
+        text.textContent = 'Clock In';
+      }
+
+      if (logs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="calendar" class="empty-icon"></i>
+            <h3>No attendance data available.</h3>
+            <p>You have not logged any work hours for today. Press the "Clock In" button to activate your shift registry.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = `
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Clock In</th>
+              <th>Clock Out</th>
+              <th>Punctuality</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      logs.forEach(log => {
+        const inTime = log.clockIn ? new Date(log.clockIn).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--';
+        const outTime = log.clockOut ? new Date(log.clockOut).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--';
+        
+        let punctualityClass = 'status-badge ';
+        if (log.punctuality === 'On Time') punctualityClass += 'completed';
+        else if (log.punctuality === 'Late') punctualityClass += 'pending';
+        else punctualityClass += 'inactive';
+
+        html += `
+          <tr>
+            <td>${new Date(log.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+            <td style="font-weight: 700; color: var(--green-accent);">${inTime}</td>
+            <td style="font-weight: 700; color: #EF4444;">${outTime}</td>
+            <td><span class="${punctualityClass}">${log.punctuality}</span></td>
+          </tr>
+        `;
+      });
+
+      html += `
+          </tbody>
+        </table>
+      `;
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleAttendanceClock() {
+      const raw = localStorage.getItem('supportstaff_attendance');
+      let logs = [];
+      try { if (raw) logs = JSON.parse(raw); } catch(e) {}
+
+      const lastLog = logs[0];
+      const isClockedIn = lastLog && !lastLog.clockOut;
+
+      const now = new Date();
+      
+      if (!isClockedIn) {
+        // Clock In
+        const shiftStartHour = 8; // Assumed shift starts at 08:00 AM
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+
+        let punctuality = 'On Time';
+        if (currentHour > shiftStartHour || (currentHour === shiftStartHour && currentMinute > 15)) {
+          punctuality = 'Late';
+        }
+
+        const newLog = {
+          id: 'att_' + Date.now(),
+          date: now.toISOString().split('T')[0],
+          clockIn: now.toISOString(),
+          clockOut: null,
+          punctuality: punctuality
+        };
+
+        logs.unshift(newLog);
+        localStorage.setItem('supportstaff_attendance', JSON.stringify(logs));
+        
+        showToast(punctuality === 'On Time' ? 'Successfully Clocked In! Have a great shift!' : 'Clocked In. Status logged as: LATE (Shift starts at 08:00 AM).', punctuality === 'On Time');
+        addSystemNotification('Attendance Check-In', `Shift activated at ${now.toLocaleTimeString()}. Status: ${punctuality}.`, punctuality === 'On Time' ? 'check' : 'alert-triangle');
+      } else {
+        // Clock Out
+        lastLog.clockOut = now.toISOString();
+        localStorage.setItem('supportstaff_attendance', JSON.stringify(logs));
+        showToast('Successfully Clocked Out! Thank you for your work!');
+        addSystemNotification('Attendance Check-Out', `Shift deactivated at ${now.toLocaleTimeString()}. Hours recorded.`, 'log-out');
+      }
+
+      loadAttendanceLogs();
+      syncNavbarDetails();
+    }
+
+    /* ========================================================================
+       VIEW MODULE 4: WORK PROGRESS ACTIONS
+       ======================================================================== */
+    function loadWorkProgress() {
+      const rawTasks = localStorage.getItem('supportstaff_tasks');
+      let tasks = [];
+      try { if (rawTasks) tasks = JSON.parse(rawTasks); } catch(e) {}
+
+      const rawAtt = localStorage.getItem('supportstaff_attendance');
+      let logs = [];
+      try { if (rawAtt) logs = JSON.parse(rawAtt); } catch(e) {}
+
+      const completed = tasks.filter(t => t.status === 'Completed');
+      const totalTasks = tasks.length;
+      
+      // Calculate indicators
+      document.getElementById('progressMetricCompleted').textContent = completed.length;
+
+      // Hours simulator (4h per attendance log)
+      const hours = logs.length * 8;
+      document.getElementById('progressMetricHours').textContent = `${hours.toFixed(1)}h`;
+
+      // On-time Rate
+      const onTimeLogs = logs.filter(l => l.punctuality === 'On Time');
+      const rate = logs.length > 0 ? Math.round((onTimeLogs.length / logs.length) * 100) : 0;
+      document.getElementById('progressMetricIndex').textContent = `${rate}%`;
+
+      const progressContainer = document.getElementById('progressMainContainer');
+
+      if (completed.length === 0 && logs.length === 0) {
+        progressContainer.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="bar-chart-2" class="empty-icon"></i>
+            <h3>Work progress will appear after activity tracking.</h3>
+            <p>To populate your progress indicators, begin completing checklist tasks and registering clock-in sessions.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = `
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0.5rem;">
+          <!-- Task Resolution Progress Bar -->
+          <div>
+            <div class="progress-label-row" style="margin-bottom: 0.35rem;">
+              <span>Operational Task Resolution Rate</span>
+              <span>${totalTasks > 0 ? Math.round((completed.length / totalTasks) * 100) : 0}%</span>
+            </div>
+            <div class="progress-bar-outer" style="height: 12px;">
+              <div class="progress-bar-inner" style="width: ${totalTasks > 0 ? Math.round((completed.length / totalTasks) * 100) : 0}%;"></div>
+            </div>
+          </div>
+
+          <!-- Chronology List of Achievements -->
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-main);">Performance Timeline Highlights</h4>
+            <div class="task-cards-list">
+      `;
+
+      if (completed.length > 0) {
+        completed.forEach(c => {
+          html += `
+            <div class="task-card-item" style="padding: 1rem; border-color: rgba(34, 197, 94, 0.2);">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="stat-icon-container si-green" style="width: 32px; height: 32px;"><i data-lucide="award" style="width: 16px; height: 16px;"></i></div>
+                <div>
+                  <h5 style="font-size: 0.88rem; font-weight: 700;">Earned +${c.points} Points</h5>
+                  <p style="font-size: 0.75rem; color: var(--text-muted);">Successfully completed task: "${c.title}"</p>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (onTimeLogs.length > 0) {
+        onTimeLogs.slice(0, 2).forEach(l => {
+          html += `
+            <div class="task-card-item" style="padding: 1rem; border-color: rgba(59, 130, 246, 0.2);">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="stat-icon-container si-blue" style="width: 32px; height: 32px;"><i data-lucide="calendar" style="width: 16px; height: 16px;"></i></div>
+                <div>
+                  <h5 style="font-size: 0.88rem; font-weight: 700;">On-Time Shift Log</h5>
+                  <p style="font-size: 0.75rem; color: var(--text-muted);">Clocked in on time for registered shift on ${l.date}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += `
+            </div>
+          </div>
+        </div>
+      `;
+
+      progressContainer.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    /* ========================================================================
+       VIEW MODULE 5: REWARD WALLET ACTIONS
+       ======================================================================== */
+    function loadWalletView() {
+      const wallet = getWalletData();
+      
+      document.getElementById('walletCardBalance').innerHTML = `${wallet.balance} <small>Points</small>`;
+      document.getElementById('walletPointsEarnedLbl').textContent = `${wallet.earned} pts`;
+      document.getElementById('walletPointsRedeemedLbl').textContent = `${wallet.redeemed} pts`;
+      document.getElementById('walletCardHolder').textContent = currentSession ? currentSession.name : 'Support Staff';
+
+      const container = document.getElementById('walletTransactionsContainer');
+      
+      if (wallet.transactions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="wallet" class="empty-icon"></i>
+            <h3>No reward points earned yet.</h3>
+            <p>Your transactions ledger is currently empty. Complete tasks or clock in regularly to start building points.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = `
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>Date</th>
+              <th>Transaction</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      wallet.transactions.forEach(t => {
+        const dateStr = new Date(t.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+        const valColor = t.type === 'earned' ? 'var(--green-accent)' : '#EF4444';
+        const valPrefix = t.type === 'earned' ? '+' : '-';
+
+        html += `
+          <tr>
+            <td>${escapeHtml(t.description)}</td>
+            <td>${dateStr}</td>
+            <td style="font-weight: 700; color: ${valColor};">${valPrefix}${t.points} pts</td>
+          </tr>
+        `;
+      });
+
+      html += `
+          </tbody>
+        </table>
+      `;
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function addWalletTransaction(description, points, type) {
+      const wallet = getWalletData();
+      const now = new Date().toISOString();
+
+      if (type === 'earned') {
+        wallet.balance += points;
+        wallet.earned += points;
+      } else {
+        wallet.balance -= points;
+        wallet.redeemed += points;
+      }
+
+      wallet.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        description,
+        points,
+        type,
+        date: now
+      });
+
+      saveWalletData(wallet);
+      syncNavbarDetails();
+    }
+
+    /* ========================================================================
+       VIEW MODULE 6: SHIFT MANAGEMENT MODULE
+       ======================================================================== */
+    function loadShiftsPanel() {
+      const detailBox = document.getElementById('shiftDetailsBox');
+      if (!currentSession) return;
+
+      const timing = currentSession.shiftTiming || 'Not Assigned';
+      const dept = currentSession.workArea || 'Operations Dept';
+      const sup = currentSession.supervisorName || 'HR Administrator';
+
+      if (timing === 'Not Assigned') {
+        detailBox.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="clock" class="empty-icon"></i>
+            <h3>No shifts assigned.</h3>
+            <p>You do not have any registered shifts scheduled. Update your shifts or consult with HR.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      detailBox.innerHTML = `
+        <div class="shift-field-item">
+          <h5>Active Shift Timings</h5>
+          <p>${timing}</p>
+        </div>
+        <div class="shift-field-item" style="border-top: 1px solid var(--dash-card-border); padding-top: 0.75rem;">
+          <h5>Active Department Block</h5>
+          <p>${dept}</p>
+        </div>
+        <div class="shift-field-item" style="border-top: 1px solid var(--dash-card-border); padding-top: 0.75rem;">
+          <h5>Assigned Supervisor</h5>
+          <p>${sup}</p>
+        </div>
+        <div class="shift-field-item" style="border-top: 1px solid var(--dash-card-border); padding-top: 0.75rem;">
+          <h5>Shift Schedule Status</h5>
+          <span class="status-badge completed" style="align-self: flex-start; margin-top: 4px;">Active</span>
+        </div>
+      `;
+
+      loadShiftRequestsTable();
+    }
+
+    function loadShiftRequestsTable() {
+      const container = document.getElementById('shiftRequestsHistoryContainer');
+      const raw = localStorage.getItem('supportstaff_shifts');
+      let requests = [];
+      try { if (raw) requests = JSON.parse(raw); } catch(e) {}
+
+      if (requests.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="clock" class="empty-icon"></i>
+            <h3>No shift requests submitted.</h3>
+            <p>You have not filed any shift modification requests.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = `
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>Requested Schedule</th>
+              <th>Department</th>
+              <th>Date Filed</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      requests.forEach(r => {
+        let statusClass = 'status-badge ';
+        if (r.status === 'Approved') statusClass += 'completed';
+        else if (r.status === 'Pending') statusClass += 'pending';
+        else statusClass += 'rejected';
+
+        html += `
+          <tr>
+            <td style="font-weight: 700;">${escapeHtml(r.preferredShift)}</td>
+            <td>${escapeHtml(r.department)}</td>
+            <td>${new Date(r.timestamp).toLocaleDateString()}</td>
+            <td><span class="${statusClass}">${r.status}</span></td>
+          </tr>
+        `;
+      });
+
+      html += `
+          </tbody>
+        </table>
+      `;
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function handleShiftChangeSubmit(e) {
+      e.preventDefault();
+      const preferredShift = document.getElementById('shiftTargetOption').value;
+      const department = document.getElementById('shiftTargetDept').value.trim();
+      const reason = document.getElementById('shiftReasonField').value.trim();
+
+      if (!preferredShift || !department || !reason) {
+        showToast('Please fulfill all required fields.', false);
+        return;
+      }
+
+      const raw = localStorage.getItem('supportstaff_shifts');
+      let requests = [];
+      try { if (raw) requests = JSON.parse(raw); } catch(e) {}
+
+      const newRequest = {
+        id: 'shift_' + Date.now(),
+        preferredShift,
+        department,
+        reason,
+        status: 'Pending',
+        timestamp: new Date().toISOString()
+      };
+
+      requests.unshift(newRequest);
+      localStorage.setItem('supportstaff_shifts', JSON.stringify(requests));
+      
+      showToast('Shift adjustment request submitted to HR.');
+      document.getElementById('shiftChangeRequestForm').reset();
+      
+      addSystemNotification('Shift Request Filed', `Your request to change to: "${preferredShift}" was submitted.`, 'clock');
+
+      loadShiftsPanel();
+    }
+
+    /* ========================================================================
+       VIEW MODULE 7: SUPERVISOR FEEDBACK MODULE
+       ======================================================================== */
+    function loadSupervisorFeedback() {
+      const container = document.getElementById('feedbackListContainer');
+      const raw = localStorage.getItem('supportstaff_feedback');
+      let reviews = [];
+      try { if (raw) reviews = JSON.parse(raw); } catch(e) {}
+
+      if (reviews.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="message-square" class="empty-icon"></i>
+            <h3>No supervisor feedback available.</h3>
+            <p>You have not received any official performance feedback evaluations from your supervisor yet.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = '';
+      reviews.forEach(rev => {
+        let stars = '';
+        for (let i = 1; i <= 5; i++) {
+          stars += `<i data-lucide="star" style="fill: ${i <= rev.rating ? '#FBBF24' : 'none'};"></i>`;
+        }
+
+        html += `
+          <div class="feedback-card">
+            <div class="feedback-header">
+              <div class="supervisor-info">
+                <h4>${escapeHtml(rev.supervisorName)}</h4>
+                <p>Operations Manager · Filed: ${new Date(rev.timestamp).toLocaleDateString()}</p>
+              </div>
+              <div class="feedback-rating">
+                ${stars}
+                <span style="font-weight: 700; margin-left: 0.25rem;">${rev.rating}.0</span>
+              </div>
+            </div>
+            
+            <div class="feedback-comment">
+              "${escapeHtml(rev.comment)}"
+            </div>
+
+            <div class="improvement-tags">
+              <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Acknowledge Areas:</span>
+              ${rev.tags.map(t => `<span class="improvement-tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // Mock initial feedback for testing if desired (Cleaned for zero-fake data requirement)
+    function seedMockFeedbackIfNecessary() {
+      // Intentionally left empty to support realistic empty states
+    }
+    seedMockFeedbackIfNecessary();
+
+    /* ========================================================================
+       VIEW MODULE 8: REWARD MARKETPLACE
+       ======================================================================== */
+    const rewardProducts = [
+      { id: 'p1', title: 'Leave Without Salary Deduction', cost: 500, icon: 'calendar-off', desc: 'Acquire one fully authorized, paid emergency leave day.' },
+      { id: 'p2', title: 'Flexible Shift Timing Hour', cost: 600, icon: 'clock', desc: 'Allows adjustments to your standard clock in boundaries.' },
+      { id: 'p3', title: 'Priority Leave Approval', cost: 700, icon: 'badge-check', desc: 'Get guaranteed swift approvals on peak holiday requests.' },
+      { id: 'p4', title: 'Appreciation Certificate', cost: 400, icon: 'award', desc: 'Official HR recognition certificate from dean office.' },
+      { id: 'p5', title: 'Support Staff Excellence Badge', cost: 800, icon: 'shield-check', desc: 'Exclusive digital profile badge recognizing excellence.' },
+      { id: 'p6', title: 'Premium Training Access', cost: 300, icon: 'graduation-cap', desc: 'Full funded entries to career-building IT skill sessions.' }
+    ];
+
+    function loadMarketplacePanel() {
+      const container = document.getElementById('marketplaceCardsContainer');
+      const wallet = getWalletData();
+      const balance = wallet.balance;
+
+      let html = '';
+      rewardProducts.forEach(item => {
+        const canRedeem = balance >= item.cost;
+        
+        html += `
+          <div class="reward-card">
+            <div class="reward-card-header">
+              <div class="reward-card-icon"><i data-lucide="${item.icon}"></i></div>
+              <span class="reward-points-badge">${item.cost} pts</span>
+            </div>
+            
+            <div class="reward-details">
+              <h4>${escapeHtml(item.title)}</h4>
+              <p>${escapeHtml(item.desc)}</p>
+            </div>
+
+            <div style="margin-top: 0.5rem;">
+              ${canRedeem ? `
+                <button class="redeem-btn active-redeem" onclick="redeemRewardItem('${item.id}')">
+                  <i data-lucide="shopping-bag"></i> Redeem Now
+                </button>
+              ` : `
+                <button class="redeem-btn disabled-redeem" disabled>
+                  Insufficient Points
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function redeemRewardItem(itemId) {
+      const item = rewardProducts.find(p => p.id === itemId);
+      if (!item) return;
+
+      const wallet = getWalletData();
+      if (wallet.balance < item.cost) {
+        showToast('Insufficient points balance to redeem this item.', false);
+        return;
+      }
+
+      if (confirm(`Confirm redemption of "${item.title}" for ${item.cost} Points?`)) {
+        wallet.balance -= item.cost;
+        wallet.redeemed += item.cost;
+        
+        // Log transaction
+        const timestamp = new Date().toISOString();
+        wallet.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          description: `Redeemed: ${item.title}`,
+          points: item.cost,
+          type: 'redeemed',
+          date: timestamp
+        });
+
+        saveWalletData(wallet);
+        showToast(`Redemption successful! Enjoy your "${item.title}" perk.`);
+        addSystemNotification('Reward Redeemed', `You redeemed: "${item.title}" for -${item.cost} pts.`, 'shopping-bag');
+
+        loadViewData(activeView);
+      }
+    }
+
+    /* ========================================================================
+       VIEW MODULE 9: COMPLAINTS & GRIEVANCE SUPPORT PORTAL
+       ======================================================================== */
+    function loadComplaintsPortal() {
+      const container = document.getElementById('grievanceHistoryContainer');
+      const raw = localStorage.getItem('supportstaff_complaints');
+      let items = [];
+      try { if (raw) items = JSON.parse(raw); } catch(e) {}
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="alert-triangle" class="empty-icon"></i>
+            <h3>No complaints submitted.</h3>
+            <p>You have not filed any workplace issues or operational support tickets.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = '';
+      items.forEach(c => {
+        let statusClass = 'status-badge ';
+        if (c.status === 'Resolved') statusClass += 'completed';
+        else if (c.status === 'Under Review') statusClass += 'in-progress';
+        else statusClass += 'pending';
+
+        html += `
+          <div class="complaint-card">
+            <div class="complaint-header-row">
+              <h4>${escapeHtml(c.subject)}</h4>
+              <span class="${statusClass}">${c.status}</span>
+            </div>
+            
+            <div class="complaint-meta-row">
+              <span>Category: <strong>${escapeHtml(c.category)}</strong></span>
+              <span>·</span>
+              <span>ID: ${escapeHtml(c.id)}</span>
+              <span>·</span>
+              <span>${new Date(c.timestamp).toLocaleDateString()}</span>
+            </div>
+
+            <div class="complaint-body-text">
+              "${escapeHtml(c.description)}"
+            </div>
+
+            ${c.hrReply ? `
+              <div class="complaint-response-box">
+                <strong>HR Administrative Response:</strong>
+                "${escapeHtml(c.hrReply)}"
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function handleComplaintSubmit(e) {
+      e.preventDefault();
+      const category = document.getElementById('grievanceCategory').value;
+      const subject = document.getElementById('grievanceSubject').value.trim();
+      const description = document.getElementById('grievanceDescription').value.trim();
+
+      if (!category || !subject || !description) {
+        showToast('Please fulfill all required fields.', false);
+        return;
+      }
+
+      const raw = localStorage.getItem('supportstaff_complaints');
+      let items = [];
+      try {
+        if (raw) {
+          items = JSON.parse(raw);
+          if (!Array.isArray(items)) items = [];
+        }
+      } catch(e) {
+        items = [];
+      }
+
+      const ticketId = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
+      const newTicket = {
+        id: ticketId,
+        category,
+        subject,
+        description,
+        status: 'Pending',
+        timestamp: new Date().toISOString(),
+        hrReply: null,
+        isCustomData: true,
+        email: (currentSession && currentSession.email) ? currentSession.email : 'supportstaff@edureward.com',
+        name: (currentSession && currentSession.name) ? currentSession.name : 'Support Staff',
+        role: (currentSession && currentSession.facultyCategory) ? currentSession.facultyCategory : 'Support Staff'
+      };
+
+      items.unshift(newTicket);
+      localStorage.setItem('supportstaff_complaints', JSON.stringify(items));
+
+      // PROPAGATE TO GLOBAL HR GRIEVANCE LIST
+      try {
+        let globalGrievances = [];
+        try {
+          globalGrievances = JSON.parse(localStorage.getItem("edureward_grievances") || "[]");
+          if (!Array.isArray(globalGrievances)) globalGrievances = [];
+        } catch (err) {
+          globalGrievances = [];
+        }
+        const newGlobalGrievance = {
+          id: ticketId,
+          name: (currentSession && currentSession.name) ? currentSession.name : 'Support Staff',
+          email: (currentSession && currentSession.email) ? currentSession.email : 'supportstaff@edureward.com',
+          role: (currentSession && currentSession.facultyCategory) ? currentSession.facultyCategory : 'Support Staff',
+          category: category,
+          subject: subject,
+          grievance: description,
+          description: description,
+          date: new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }),
+          timestamp: new Date().toISOString(),
+          status: 'pending',
+          reply: '',
+          hrReply: '',
+          dashboardKey: 'supportstaff_complaints',
+          isCustomData: true
+        };
+        globalGrievances.unshift(newGlobalGrievance);
+        localStorage.setItem("edureward_grievances", JSON.stringify(globalGrievances));
+      } catch (e) {
+        console.error("Error saving global grievance:", e);
+      }
+
+      showToast('Support ticket filed successfully.');
+      document.getElementById('grievanceSubmitForm').reset();
+      
+      addSystemNotification('Support Ticket Filed', `Grievance ticket ${ticketId} filed under: "${category}".`, 'alert-triangle');
+
+      loadComplaintsPortal();
+    }
+
+    /* ========================================================================
+       VIEW MODULE 10: SYSTEM NOTIFICATIONS MODULE
+       ======================================================================== */
+    function loadNotificationsPanel() {
+      const container = document.getElementById('notificationsContainer');
+      const raw = localStorage.getItem('supportstaff_notifications');
+      let list = [];
+      try { if (raw) list = JSON.parse(raw); } catch(e) {}
+
+      // Update navbar indicator
+      const badge = document.getElementById('notifBadgeDot');
+      if (badge) {
+        badge.style.display = list.length > 0 ? 'block' : 'none';
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <i data-lucide="bell" class="empty-icon"></i>
+            <h3>No notifications available.</h3>
+            <p>You have resolved all recent workplace bulletins and announcements.</p>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = '';
+      list.forEach(n => {
+        html += `
+          <div class="notification-list-card">
+            <div class="notif-card-icon"><i data-lucide="${n.icon || 'bell'}"></i></div>
+            <div class="notif-card-info">
+              <h5>${escapeHtml(n.title)}</h5>
+              <p>${escapeHtml(n.message)}</p>
+              <span class="notif-time-lbl">${new Date(n.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${new Date(n.timestamp).toLocaleDateString()}</span>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function addSystemNotification(title, message, icon = 'bell') {
+      const raw = localStorage.getItem('supportstaff_notifications');
+      let list = [];
+      try { if (raw) list = JSON.parse(raw); } catch(e) {}
+
+      const newNotif = {
+        id: 'notif_' + Date.now(),
+        title,
+        message,
+        icon,
+        timestamp: new Date().toISOString()
+      };
+
+      list.unshift(newNotif);
+      localStorage.setItem('supportstaff_notifications', JSON.stringify(list));
+      
+      const badge = document.getElementById('notifBadgeDot');
+      if (badge) badge.style.display = 'block';
+    }
+
+    function clearAllNotifications() {
+      if (confirm('Clear all recent notifications log?')) {
+        localStorage.setItem('supportstaff_notifications', JSON.stringify([]));
+        showToast('All notifications cleared.');
+        loadNotificationsPanel();
+      }
+    }
+
+    /* ========================================================================
+       VIEW MODULE 11: SETTINGS
+       ======================================================================== */
+    function loadSettingsPanel() {
+      if (!currentSession) return;
+
+      document.getElementById('settingsName').value = currentSession.name || '';
+      document.getElementById('settingsEmail').value = currentSession.email || '';
+      document.getElementById('settingsInstitution').value = currentSession.institution || 'EduReward Academy';
+      document.getElementById('settingsWorkArea').value = currentSession.workArea || 'Operations Dept';
+      document.getElementById('settingsShift').value = currentSession.shiftTiming || '08:00 AM - 04:00 PM';
+      document.getElementById('settingsSupervisor').value = currentSession.supervisorName || 'HR Administrator';
+      document.getElementById('settingsPassword').value = '';
+    }
+
+    async function handleSettingsSave(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('settingsName').value.trim();
+      const institution = document.getElementById('settingsInstitution').value.trim();
+      const workArea = document.getElementById('settingsWorkArea').value.trim();
+      const shiftTiming = document.getElementById('settingsShift').value.trim();
+      const supervisorName = document.getElementById('settingsSupervisor').value.trim();
+      const password = document.getElementById('settingsPassword').value;
+
+      if (!name || !institution || !workArea || !shiftTiming || !supervisorName) {
+        showToast('Please fulfill all profile details.', false);
+        return;
+      }
+
+      currentSession.name = name;
+      currentSession.institution = institution;
+      currentSession.workArea = workArea;
+      currentSession.shiftTiming = shiftTiming;
+      currentSession.supervisorName = supervisorName;
+
+      // Update global user database so login recognizes modified settings
+      const usersRaw = localStorage.getItem('edureward_users');
+      if (usersRaw) {
+        try {
+          const users = JSON.parse(usersRaw);
+          const idx = users.findIndex(u => u.email === currentSession.email);
+          if (idx !== -1) {
+            users[idx].name = name;
+            users[idx].institution = institution;
+            users[idx].workArea = workArea;
+            users[idx].shiftTiming = shiftTiming;
+            users[idx].supervisorName = supervisorName;
+            if (password) {
+              const hashed = await hashPassword(password);
+              users[idx].password = hashed;
+              currentSession.password = hashed;
+            }
+            localStorage.setItem('edureward_users', JSON.stringify(users));
+          }
+        } catch(err) {
+          console.error(err);
+        }
+      }
+
+      localStorage.setItem('current_faculty_session', JSON.stringify(currentSession));
+      showToast('Profile credentials successfully updated!');
+
+      syncNavbarDetails();
+      switchActiveView('home');
+    }
+
+    /* ========================================================================
+       ACCOUNT WORKSPACE EXIT ACTIONS
+       ======================================================================== */
+    function triggerAccountLogout() {
+      if (confirm('Are you sure you want to log out of your Support Staff workspace?')) {
+        localStorage.removeItem('current_faculty_session');
+        showToast('Signing out...');
+        setTimeout(() => {
+          window.location.href = 'index.html#login';
+        }, 1000);
+      }
+    }
+
+    /* ========================================================================
+       SEARCH FILTER FUNCTIONALITY
+       ======================================================================== */
+    function handleSearch() {
+      const query = document.getElementById('mainNavbarSearch').value.toLowerCase().trim();
+      if (!query) {
+        // Clear search effects
+        if (activeView === 'tasks') loadTasksPanel();
+        else if (activeView === 'marketplace') loadMarketplacePanel();
+        return;
+      }
+
+      if (activeView === 'tasks') {
+        const container = document.getElementById('tasksListContainer');
+        const raw = localStorage.getItem('supportstaff_tasks');
+        let tasks = [];
+        try { if (raw) tasks = JSON.parse(raw); } catch(e) {}
+
+        const matched = tasks.filter(t => t.title.toLowerCase().includes(query) || t.description.toLowerCase().includes(query));
+        renderSearchedTasks(matched);
+      } else if (activeView === 'marketplace') {
+        const container = document.getElementById('marketplaceCardsContainer');
+        const wallet = getWalletData();
+        const balance = wallet.balance;
+
+        const matched = rewardProducts.filter(r => r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query));
+        
+        let html = '';
+        if (matched.length === 0) {
+          container.innerHTML = `<div class="empty-state-box" style="grid-column: span 3;"><i data-lucide="search" class="empty-icon"></i><h3>No Perks Match</h3></div>`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+          return;
+        }
+
+        matched.forEach(item => {
+          const canRedeem = balance >= item.cost;
+          html += `
+            <div class="reward-card">
+              <div class="reward-card-header">
+                <div class="reward-card-icon"><i data-lucide="${item.icon}"></i></div>
+                <span class="reward-points-badge">${item.cost} pts</span>
+              </div>
+              <div class="reward-details">
+                <h4>${escapeHtml(item.title)}</h4>
+                <p>${escapeHtml(item.desc)}</p>
+              </div>
+              <div style="margin-top: 0.5rem;">
+                ${canRedeem ? `
+                  <button class="redeem-btn active-redeem" onclick="redeemRewardItem('${item.id}')">
+                    <i data-lucide="shopping-bag"></i> Redeem Now
+                  </button>
+                ` : `
+                  <button class="redeem-btn disabled-redeem" disabled>
+                    Insufficient Points
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
+    function renderSearchedTasks(filteredTasks) {
+      const container = document.getElementById('tasksListContainer');
+      if (filteredTasks.length === 0) {
+        container.innerHTML = `<div class="empty-state-box"><i data-lucide="search" class="empty-icon"></i><h3>No Tasks Found</h3></div>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = '';
+      filteredTasks.forEach((task, idx) => {
+        const statusClass = task.status.toLowerCase().replace(' ', '-');
+        const progressPercent = task.status === 'Completed' ? 100 : (task.status === 'In Progress' ? 50 : 15);
+        html += `
+          <div class="task-card-item">
+            <div class="task-header-row">
+              <div class="task-info-col">
+                <h4>${escapeHtml(task.title)}</h4>
+                <p>Area: ${escapeHtml(task.workArea || 'General Operations')} · Priority: <strong style="color: ${task.priority === 'High' ? '#EF4444' : '#FBBF24'};">${task.priority || 'Medium'}</strong></p>
+              </div>
+              <span class="status-badge ${statusClass}">${escapeHtml(task.status)}</span>
+            </div>
+            <div class="task-description-box">${escapeHtml(task.description)}</div>
+            <div class="task-progress-section">
+              <div class="progress-label-row"><span>Task Resolution</span><span>${progressPercent}%</span></div>
+              <div class="progress-bar-outer"><div class="progress-bar-inner" style="width: ${progressPercent}%;"></div></div>
+            </div>
+            <div class="task-actions-row">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--green-accent); display: flex; align-items: center; gap: 0.25rem;">
+                <i data-lucide="award" style="width: 16px; height: 16px;"></i> +${task.points} Points
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    /* ========================================================================
+       UTILITY MODULES & INITIAL RUNS
+       ======================================================================== */
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /* ========================================================================
+       ORIGIN PROTOCOL DIAGNOSTIC WARNING
+       ======================================================================== */
+    function checkProtocolDiagnostics() {
+      if (window.location.protocol === 'file:') {
+        const viewComplaints = document.getElementById("complaintsViewPanel");
+        if (viewComplaints && !document.getElementById("originWarningBanner")) {
+          const banner = document.createElement("div");
+          banner.id = "originWarningBanner";
+          banner.style.cssText = "display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem; border-radius: 16px; background: rgba(245, 158, 11, 0.08); border: 1px dashed rgba(245, 158, 11, 0.3); margin-bottom: 1.5rem; margin-top: 0.5rem; text-align: left;";
+          banner.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle" style="flex-shrink: 0; margin-top: 0.1rem;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 0.25rem;">
+              <span style="color: #F59E0B; font-weight: 600; font-size: 0.95rem;">Same-Origin Policy Isolation Detected</span>
+              <span style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.5;">
+                Because of this, complaints submitted here will NOT show up on local servers (like localhost:3000). 
+                To test synchronization, please open all dashboards on the exact same port/server 
+                (e.g., serve this directory using a local server, and open <a href="./index.html" style="color: var(--gold-primary); text-decoration: underline; font-weight: 600;">index.html</a> at <span style="font-family: monospace; background: rgba(255,255,255,0.05); padding: 0.1rem 0.3rem; border-radius: 4px;">http://localhost:3000/</span>).
+              </span>
+            </div>
+          `;
+          const firstCard = viewComplaints.querySelector(".shift-grid") || viewComplaints.querySelector(".dashboard-inner-card");
+          if (firstCard) {
+            viewComplaints.insertBefore(banner, firstCard);
+          }
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sync navbar greetings
+      syncNavbarDetails();
+      
+      // Initialize view
+      loadViewData('home');
+      checkProtocolDiagnostics();
+
+      // Initialize notifications
+      const notifsRaw = localStorage.getItem('supportstaff_notifications');
+      let notifs = [];
+      try { if (notifsRaw) notifs = JSON.parse(notifsRaw); } catch(e) {}
+      
+      // Seed welcome notification if empty
+      if (notifs.length === 0) {
+        addSystemNotification(
+          'Welcome to EduReward AI!',
+          'Your premium Support Staff workspace dashboard is ready. Complete tasks and log shifts to earn points.',
+          'sparkles'
+        );
+        loadNotificationsPanel();
+      }
+
+      // Check badge visibility
+      const finalNotifs = JSON.parse(localStorage.getItem('supportstaff_notifications') || '[]');
+      document.getElementById('notifBadgeDot').style.display = finalNotifs.length > 0 ? 'block' : 'none';
+
+      // Load Lucide icons
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
